@@ -1,0 +1,2917 @@
+[
+  {
+    "file": "digital_01_classic_usd.pdf",
+    "category": "digital_pdf",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "SI-2024-41570",
+        "invoice_date": "2024-12-28",
+        "supplier_name": "TechNova Components Ltd",
+        "customer_name": "Prime Mart Bangladesh Ltd",
+        "subtotal": 2301.78,
+        "tax": 345.27,
+        "total": 2647.05,
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "LED panel light 60x60",
+            "quantity": 10,
+            "unit_price": 38.19,
+            "amount": 381.9
+          },
+          {
+            "description": "Hydraulic pump service",
+            "quantity": 4,
+            "unit_price": 479.97,
+            "amount": 1919.88
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "digital_02_modern_eur.pdf",
+    "category": "digital_pdf",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "BILL-2024-43661",
+        "invoice_date": "2024-12-04",
+        "supplier_name": "Pacific Coast Logistics Co",
+        "customer_name": "Soylent Foods Inc",
+        "subtotal": 7067.39,
+        "tax": 1060.11,
+        "total": 8127.5,
+        "currency": "EUR",
+        "line_items": [
+          {
+            "description": "A4 copy paper (ream)",
+            "quantity": 2,
+            "unit_price": 4.48,
+            "amount": 8.96
+          },
+          {
+            "description": "Hydraulic pump service",
+            "quantity": 10,
+            "unit_price": 580.32,
+            "amount": 5803.2
+          },
+          {
+            "description": "Packaging boxes (bundle)",
+            "quantity": 5,
+            "unit_price": 26.19,
+            "amount": 130.95
+          },
+          {
+            "description": "CNC machining - part A12",
+            "quantity": 12,
+            "unit_price": 65.73,
+            "amount": 788.76
+          },
+          {
+            "description": "Frozen shrimp 10kg carton",
+            "quantity": 2,
+            "unit_price": 167.76,
+            "amount": 335.52
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "digital_03_receipt_gbp.pdf",
+    "category": "digital_pdf",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "IN-2025-48934",
+        "invoice_date": "2024-08-24",
+        "supplier_name": "Pacific Coast Logistics Co",
+        "customer_name": null,
+        "subtotal": 4296.33,
+        "tax": 859.27,
+        "total": 5155.6,
+        "currency": "GBP",
+        "line_items": [
+          {
+            "description": "Hydraulic pump service",
+            "quantity": 3,
+            "unit_price": 531.43,
+            "amount": 1594.29
+          },
+          {
+            "description": "Ergonomic office chair",
+            "quantity": 4,
+            "unit_price": 232.16,
+            "amount": 928.64
+          },
+          {
+            "description": "Freight charges - pallet",
+            "quantity": 5,
+            "unit_price": 142.34,
+            "amount": 711.7
+          },
+          {
+            "description": "Laser printer toner cartridge",
+            "quantity": 10,
+            "unit_price": 98.51,
+            "amount": 985.1
+          },
+          {
+            "description": "Steel bolts M8 x 40 (box of 100)",
+            "quantity": 5,
+            "unit_price": 15.32,
+            "amount": 76.6
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "digital_04_classic_bdt.pdf",
+    "category": "digital_pdf",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "IN-2024-13843",
+        "invoice_date": "2024-12-05",
+        "supplier_name": "M\u00fcller Maschinenbau GmbH",
+        "customer_name": "Umbrella Retail Group",
+        "subtotal": 3806.52,
+        "tax": 285.49,
+        "total": 4092.01,
+        "currency": "BDT",
+        "line_items": [
+          {
+            "description": "CNC machining - part A12",
+            "quantity": 10,
+            "unit_price": 84.78,
+            "amount": 847.8
+          },
+          {
+            "description": "Network switch 24-port",
+            "quantity": 5,
+            "unit_price": 311.16,
+            "amount": 1555.8
+          },
+          {
+            "description": "Consulting hours",
+            "quantity": 12,
+            "unit_price": 116.91,
+            "amount": 1402.92
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "digital_05_modern_cad.pdf",
+    "category": "digital_pdf",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "INV-2025-40649",
+        "invoice_date": "2024-07-24",
+        "supplier_name": "Bengal Textiles Pvt Ltd",
+        "customer_name": "Wayne Enterprises",
+        "subtotal": 2103.07,
+        "tax": 315.46,
+        "total": 2418.53,
+        "currency": "CAD",
+        "line_items": [
+          {
+            "description": "Freight charges - pallet",
+            "quantity": 3,
+            "unit_price": 144.18,
+            "amount": 432.54
+          },
+          {
+            "description": "Frozen shrimp 10kg carton",
+            "quantity": 3,
+            "unit_price": 162.95,
+            "amount": 488.85
+          },
+          {
+            "description": "Diesel generator rental (day)",
+            "quantity": 4,
+            "unit_price": 270.67,
+            "amount": 1082.68
+          },
+          {
+            "description": "Industrial safety gloves",
+            "quantity": 10,
+            "unit_price": 9.9,
+            "amount": 99.0
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "digital_06_receipt_usd.pdf",
+    "category": "digital_pdf",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "INV-2024-31966",
+        "invoice_date": "2025-10-12",
+        "supplier_name": "Blue Ocean Seafood Exports",
+        "customer_name": null,
+        "subtotal": 4291.8,
+        "tax": 321.89,
+        "total": 4613.69,
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Consulting hours",
+            "quantity": 10,
+            "unit_price": 84.37,
+            "amount": 843.7
+          },
+          {
+            "description": "Cleaning supplies kit",
+            "quantity": 3,
+            "unit_price": 39.65,
+            "amount": 118.95
+          },
+          {
+            "description": "Laser printer toner cartridge",
+            "quantity": 1,
+            "unit_price": 96.96,
+            "amount": 96.96
+          },
+          {
+            "description": "Freight charges - pallet",
+            "quantity": 25,
+            "unit_price": 118.62,
+            "amount": 2965.5
+          },
+          {
+            "description": "CNC machining - part A12",
+            "quantity": 1,
+            "unit_price": 65.52,
+            "amount": 65.52
+          },
+          {
+            "description": "Ergonomic office chair",
+            "quantity": 1,
+            "unit_price": 201.17,
+            "amount": 201.17
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "digital_07_classic_eur.pdf",
+    "category": "digital_pdf",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "IN-2025-42112",
+        "invoice_date": "2025-04-17",
+        "supplier_name": "Blue Ocean Seafood Exports",
+        "customer_name": "Wayne Enterprises",
+        "subtotal": 10766.29,
+        "tax": 807.47,
+        "total": 11573.76,
+        "currency": "EUR",
+        "line_items": [
+          {
+            "description": "Cotton fabric roll 50m",
+            "quantity": 25,
+            "unit_price": 373.93,
+            "amount": 9348.25
+          },
+          {
+            "description": "Diesel generator rental (day)",
+            "quantity": 1,
+            "unit_price": 285.4,
+            "amount": 285.4
+          },
+          {
+            "description": "A4 copy paper (ream)",
+            "quantity": 25,
+            "unit_price": 3.74,
+            "amount": 93.5
+          },
+          {
+            "description": "CNC machining - part A12",
+            "quantity": 5,
+            "unit_price": 61.02,
+            "amount": 305.1
+          },
+          {
+            "description": "LED panel light 60x60",
+            "quantity": 4,
+            "unit_price": 26.39,
+            "amount": 105.56
+          },
+          {
+            "description": "Industrial safety gloves",
+            "quantity": 1,
+            "unit_price": 7.45,
+            "amount": 7.45
+          },
+          {
+            "description": "Ergonomic office chair",
+            "quantity": 3,
+            "unit_price": 207.01,
+            "amount": 621.03
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "digital_08_modern_gbp.pdf",
+    "category": "digital_pdf",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "SI-2024-29073",
+        "invoice_date": "2024-08-16",
+        "supplier_name": "TechNova Components Ltd",
+        "customer_name": "Contoso Pharmaceuticals",
+        "subtotal": 4862.6,
+        "tax": 243.13,
+        "total": 5105.73,
+        "currency": "GBP",
+        "line_items": [
+          {
+            "description": "Packaging boxes (bundle)",
+            "quantity": 10,
+            "unit_price": 25.78,
+            "amount": 257.8
+          },
+          {
+            "description": "Hydraulic pump service",
+            "quantity": 2,
+            "unit_price": 558.54,
+            "amount": 1117.08
+          },
+          {
+            "description": "Software license (annual)",
+            "quantity": 2,
+            "unit_price": 1146.99,
+            "amount": 2293.98
+          },
+          {
+            "description": "LED panel light 60x60",
+            "quantity": 3,
+            "unit_price": 38.11,
+            "amount": 114.33
+          },
+          {
+            "description": "Ergonomic office chair",
+            "quantity": 5,
+            "unit_price": 195.25,
+            "amount": 976.25
+          },
+          {
+            "description": "Freight charges - pallet",
+            "quantity": 1,
+            "unit_price": 103.16,
+            "amount": 103.16
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "digital_09_receipt_bdt.pdf",
+    "category": "digital_pdf",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "INV-2024-23931",
+        "invoice_date": "2025-03-17",
+        "supplier_name": "Delta Engineering Services",
+        "customer_name": null,
+        "subtotal": 1982.64,
+        "tax": 99.13,
+        "total": 2081.77,
+        "currency": "BDT",
+        "line_items": [
+          {
+            "description": "Diesel generator rental (day)",
+            "quantity": 1,
+            "unit_price": 274.28,
+            "amount": 274.28
+          },
+          {
+            "description": "Industrial safety gloves",
+            "quantity": 25,
+            "unit_price": 11.26,
+            "amount": 281.5
+          },
+          {
+            "description": "Ergonomic office chair",
+            "quantity": 4,
+            "unit_price": 215.27,
+            "amount": 861.08
+          },
+          {
+            "description": "Cotton fabric roll 50m",
+            "quantity": 2,
+            "unit_price": 282.89,
+            "amount": 565.78
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "digital_10_classic_cad.pdf",
+    "category": "digital_pdf",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "BILL-2025-84449",
+        "invoice_date": "2024-05-02",
+        "supplier_name": "Pacific Coast Logistics Co",
+        "customer_name": "Umbrella Retail Group",
+        "subtotal": 2911.75,
+        "tax": 145.59,
+        "total": 3057.34,
+        "currency": "CAD",
+        "line_items": [
+          {
+            "description": "Consulting hours",
+            "quantity": 5,
+            "unit_price": 115.55,
+            "amount": 577.75
+          },
+          {
+            "description": "CNC machining - part A12",
+            "quantity": 10,
+            "unit_price": 97.0,
+            "amount": 970.0
+          },
+          {
+            "description": "Cotton fabric roll 50m",
+            "quantity": 5,
+            "unit_price": 272.8,
+            "amount": 1364.0
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "digital_11_modern_usd.pdf",
+    "category": "digital_pdf",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "INV-2025-72225",
+        "invoice_date": "2024-08-24",
+        "supplier_name": "Northwind Traders Inc",
+        "customer_name": "Contoso Pharmaceuticals",
+        "subtotal": 228.96,
+        "tax": 22.9,
+        "total": 251.86,
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Ergonomic office chair",
+            "quantity": 1,
+            "unit_price": 228.96,
+            "amount": 228.96
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "digital_12_receipt_eur.pdf",
+    "category": "digital_pdf",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "IN-2025-37230",
+        "invoice_date": "2025-10-22",
+        "supplier_name": "M\u00fcller Maschinenbau GmbH",
+        "customer_name": null,
+        "subtotal": 2634.52,
+        "tax": 197.59,
+        "total": 2832.11,
+        "currency": "EUR",
+        "line_items": [
+          {
+            "description": "Laser printer toner cartridge",
+            "quantity": 4,
+            "unit_price": 90.51,
+            "amount": 362.04
+          },
+          {
+            "description": "Ergonomic office chair",
+            "quantity": 2,
+            "unit_price": 224.55,
+            "amount": 449.1
+          },
+          {
+            "description": "Diesel generator rental (day)",
+            "quantity": 1,
+            "unit_price": 274.86,
+            "amount": 274.86
+          },
+          {
+            "description": "LED panel light 60x60",
+            "quantity": 3,
+            "unit_price": 32.04,
+            "amount": 96.12
+          },
+          {
+            "description": "Frozen shrimp 10kg carton",
+            "quantity": 10,
+            "unit_price": 145.24,
+            "amount": 1452.4
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "digital_error_total_mismatch.pdf",
+    "category": "digital_pdf_planted_error",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "BILL-2025-86347",
+        "invoice_date": "2024-02-25",
+        "supplier_name": "Pacific Coast Logistics Co",
+        "customer_name": "Stark Manufacturing",
+        "subtotal": 10120.6,
+        "tax": 2024.12,
+        "total": 12145.22,
+        "currency": "BDT",
+        "line_items": [
+          {
+            "description": "Laser printer toner cartridge",
+            "quantity": 25,
+            "unit_price": 94.43,
+            "amount": 2360.75
+          },
+          {
+            "description": "Software license (annual)",
+            "quantity": 3,
+            "unit_price": 1453.61,
+            "amount": 4360.83
+          },
+          {
+            "description": "Cleaning supplies kit",
+            "quantity": 5,
+            "unit_price": 37.73,
+            "amount": 188.65
+          },
+          {
+            "description": "CNC machining - part A12",
+            "quantity": 12,
+            "unit_price": 82.85,
+            "amount": 994.2
+          },
+          {
+            "description": "Network switch 24-port",
+            "quantity": 4,
+            "unit_price": 313.6,
+            "amount": 1254.4
+          },
+          {
+            "description": "Cotton fabric roll 50m",
+            "quantity": 3,
+            "unit_price": 320.59,
+            "amount": 961.77
+          }
+        ],
+        "planted_errors": [
+          "total_mismatch"
+        ]
+      }
+    ],
+    "note": null,
+    "planted_errors": [
+      "total_mismatch"
+    ]
+  },
+  {
+    "file": "digital_error_line_items_mismatch.pdf",
+    "category": "digital_pdf_planted_error",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "IN-2024-56511",
+        "invoice_date": "2024-03-06",
+        "supplier_name": "Delta Engineering Services",
+        "customer_name": "Contoso Pharmaceuticals",
+        "subtotal": 12649.67,
+        "tax": 1895.2,
+        "total": 14544.87,
+        "currency": "GBP",
+        "line_items": [
+          {
+            "description": "Organic coffee beans 1kg",
+            "quantity": 3,
+            "unit_price": 19.5,
+            "amount": 58.5
+          },
+          {
+            "description": "LED panel light 60x60",
+            "quantity": 4,
+            "unit_price": 30.73,
+            "amount": 122.92
+          },
+          {
+            "description": "Network switch 24-port",
+            "quantity": 25,
+            "unit_price": 243.7,
+            "amount": 6092.5
+          },
+          {
+            "description": "Software license (annual)",
+            "quantity": 4,
+            "unit_price": 1532.5,
+            "amount": 6130.0
+          },
+          {
+            "description": "Industrial safety gloves",
+            "quantity": 12,
+            "unit_price": 10.53,
+            "amount": 126.36
+          },
+          {
+            "description": "Consulting hours",
+            "quantity": 1,
+            "unit_price": 104.39,
+            "amount": 104.39
+          }
+        ],
+        "planted_errors": [
+          "line_items_mismatch"
+        ]
+      }
+    ],
+    "note": null,
+    "planted_errors": [
+      "line_items_mismatch"
+    ]
+  },
+  {
+    "file": "digital_error_missing_invoice_number.pdf",
+    "category": "digital_pdf_planted_error",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": null,
+        "invoice_date": "2025-08-30",
+        "supplier_name": "Northwind Traders Inc",
+        "customer_name": "Soylent Foods Inc",
+        "subtotal": 1924.12,
+        "tax": 96.21,
+        "total": 2020.33,
+        "currency": "CAD",
+        "line_items": [
+          {
+            "description": "Industrial safety gloves",
+            "quantity": 10,
+            "unit_price": 7.73,
+            "amount": 77.3
+          },
+          {
+            "description": "Consulting hours",
+            "quantity": 12,
+            "unit_price": 115.24,
+            "amount": 1382.88
+          },
+          {
+            "description": "Hydraulic pump service",
+            "quantity": 1,
+            "unit_price": 463.94,
+            "amount": 463.94
+          }
+        ],
+        "planted_errors": [
+          "missing_invoice_number"
+        ]
+      }
+    ],
+    "note": null,
+    "planted_errors": [
+      "missing_invoice_number"
+    ]
+  },
+  {
+    "file": "multi_4_invoices_5_pages.pdf",
+    "category": "multi_invoice_pdf",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "SI-2024-17459",
+        "invoice_date": "2024-05-15",
+        "supplier_name": "Northwind Traders Inc",
+        "customer_name": "Umbrella Retail Group",
+        "subtotal": 4089.8,
+        "tax": 817.96,
+        "total": 4907.76,
+        "currency": "GBP",
+        "line_items": [
+          {
+            "description": "Freight charges - pallet",
+            "quantity": 1,
+            "unit_price": 154.57,
+            "amount": 154.57
+          },
+          {
+            "description": "Cotton fabric roll 50m",
+            "quantity": 5,
+            "unit_price": 311.92,
+            "amount": 1559.6
+          },
+          {
+            "description": "LED panel light 60x60",
+            "quantity": 5,
+            "unit_price": 34.78,
+            "amount": 173.9
+          },
+          {
+            "description": "Organic coffee beans 1kg",
+            "quantity": 3,
+            "unit_price": 15.31,
+            "amount": 45.93
+          },
+          {
+            "description": "A4 copy paper (ream)",
+            "quantity": 4,
+            "unit_price": 4.16,
+            "amount": 16.64
+          },
+          {
+            "description": "Frozen shrimp 10kg carton",
+            "quantity": 4,
+            "unit_price": 125.74,
+            "amount": 502.96
+          },
+          {
+            "description": "Hydraulic pump service",
+            "quantity": 4,
+            "unit_price": 409.05,
+            "amount": 1636.2
+          }
+        ],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "IN-2025-94437",
+        "invoice_date": "2025-05-01",
+        "supplier_name": "M\u00fcller Maschinenbau GmbH",
+        "customer_name": "Hooli Cloud Services",
+        "subtotal": 948.4,
+        "tax": 47.42,
+        "total": 995.82,
+        "currency": "EUR",
+        "line_items": [
+          {
+            "description": "Laser printer toner cartridge",
+            "quantity": 10,
+            "unit_price": 94.84,
+            "amount": 948.4
+          }
+        ],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "IN-2024-58622",
+        "invoice_date": "2024-10-01",
+        "supplier_name": "Pacific Coast Logistics Co",
+        "customer_name": null,
+        "subtotal": 1233.98,
+        "tax": 246.8,
+        "total": 1480.78,
+        "currency": "EUR",
+        "line_items": [
+          {
+            "description": "Packaging boxes (bundle)",
+            "quantity": 10,
+            "unit_price": 26.45,
+            "amount": 264.5
+          },
+          {
+            "description": "Industrial safety gloves",
+            "quantity": 12,
+            "unit_price": 9.79,
+            "amount": 117.48
+          },
+          {
+            "description": "LED panel light 60x60",
+            "quantity": 25,
+            "unit_price": 33.8,
+            "amount": 845.0
+          },
+          {
+            "description": "A4 copy paper (ream)",
+            "quantity": 2,
+            "unit_price": 3.5,
+            "amount": 7.0
+          }
+        ],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "INV-2024-88955",
+        "invoice_date": "2025-11-04",
+        "supplier_name": "Pacific Coast Logistics Co",
+        "customer_name": "Vandelay Industries",
+        "subtotal": 247.83,
+        "tax": 24.78,
+        "total": 272.61,
+        "currency": "CAD",
+        "line_items": [
+          {
+            "description": "Network switch 24-port",
+            "quantity": 1,
+            "unit_price": 247.83,
+            "amount": 247.83
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "multi_6_invoices.pdf",
+    "category": "multi_invoice_pdf",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "BILL-2025-46255",
+        "invoice_date": "2025-07-06",
+        "supplier_name": "M\u00fcller Maschinenbau GmbH",
+        "customer_name": "Umbrella Retail Group",
+        "subtotal": 2135.43,
+        "tax": 427.09,
+        "total": 2562.52,
+        "currency": "CAD",
+        "line_items": [
+          {
+            "description": "Freight charges - pallet",
+            "quantity": 1,
+            "unit_price": 136.61,
+            "amount": 136.61
+          },
+          {
+            "description": "Organic coffee beans 1kg",
+            "quantity": 25,
+            "unit_price": 19.6,
+            "amount": 490.0
+          },
+          {
+            "description": "LED panel light 60x60",
+            "quantity": 3,
+            "unit_price": 30.92,
+            "amount": 92.76
+          },
+          {
+            "description": "Diesel generator rental (day)",
+            "quantity": 5,
+            "unit_price": 240.58,
+            "amount": 1202.9
+          },
+          {
+            "description": "Network switch 24-port",
+            "quantity": 1,
+            "unit_price": 213.16,
+            "amount": 213.16
+          }
+        ],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "INV-2025-48229",
+        "invoice_date": "2025-01-07",
+        "supplier_name": "Pacific Coast Logistics Co",
+        "customer_name": "Soylent Foods Inc",
+        "subtotal": 7600.39,
+        "tax": 570.03,
+        "total": 8170.42,
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Organic coffee beans 1kg",
+            "quantity": 12,
+            "unit_price": 20.14,
+            "amount": 241.68
+          },
+          {
+            "description": "Diesel generator rental (day)",
+            "quantity": 2,
+            "unit_price": 220.96,
+            "amount": 441.92
+          },
+          {
+            "description": "Hydraulic pump service",
+            "quantity": 12,
+            "unit_price": 503.67,
+            "amount": 6044.04
+          },
+          {
+            "description": "A4 copy paper (ream)",
+            "quantity": 10,
+            "unit_price": 3.47,
+            "amount": 34.7
+          },
+          {
+            "description": "Network switch 24-port",
+            "quantity": 3,
+            "unit_price": 279.35,
+            "amount": 838.05
+          }
+        ],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "BILL-2024-49456",
+        "invoice_date": "2024-03-18",
+        "supplier_name": "Northwind Traders Inc",
+        "customer_name": "Prime Mart Bangladesh Ltd",
+        "subtotal": 3923.54,
+        "tax": 784.71,
+        "total": 4708.25,
+        "currency": "EUR",
+        "line_items": [
+          {
+            "description": "Packaging boxes (bundle)",
+            "quantity": 10,
+            "unit_price": 27.2,
+            "amount": 272.0
+          },
+          {
+            "description": "Organic coffee beans 1kg",
+            "quantity": 12,
+            "unit_price": 17.03,
+            "amount": 204.36
+          },
+          {
+            "description": "Steel bolts M8 x 40 (box of 100)",
+            "quantity": 1,
+            "unit_price": 13.18,
+            "amount": 13.18
+          },
+          {
+            "description": "Frozen shrimp 10kg carton",
+            "quantity": 10,
+            "unit_price": 148.76,
+            "amount": 1487.6
+          },
+          {
+            "description": "Cleaning supplies kit",
+            "quantity": 10,
+            "unit_price": 43.29,
+            "amount": 432.9
+          },
+          {
+            "description": "LED panel light 60x60",
+            "quantity": 3,
+            "unit_price": 40.9,
+            "amount": 122.7
+          },
+          {
+            "description": "Consulting hours",
+            "quantity": 12,
+            "unit_price": 115.9,
+            "amount": 1390.8
+          }
+        ],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "BILL-2024-21339",
+        "invoice_date": "2024-08-31",
+        "supplier_name": "Northwind Traders Inc",
+        "customer_name": "Globex Corporation",
+        "subtotal": 6603.59,
+        "tax": 495.27,
+        "total": 7098.86,
+        "currency": "EUR",
+        "line_items": [
+          {
+            "description": "CNC machining - part A12",
+            "quantity": 25,
+            "unit_price": 85.42,
+            "amount": 2135.5
+          },
+          {
+            "description": "Diesel generator rental (day)",
+            "quantity": 1,
+            "unit_price": 210.41,
+            "amount": 210.41
+          },
+          {
+            "description": "Consulting hours",
+            "quantity": 25,
+            "unit_price": 118.78,
+            "amount": 2969.5
+          },
+          {
+            "description": "Organic coffee beans 1kg",
+            "quantity": 10,
+            "unit_price": 16.67,
+            "amount": 166.7
+          },
+          {
+            "description": "Hydraulic pump service",
+            "quantity": 2,
+            "unit_price": 402.49,
+            "amount": 804.98
+          },
+          {
+            "description": "Frozen shrimp 10kg carton",
+            "quantity": 1,
+            "unit_price": 132.76,
+            "amount": 132.76
+          },
+          {
+            "description": "Ergonomic office chair",
+            "quantity": 1,
+            "unit_price": 183.74,
+            "amount": 183.74
+          }
+        ],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "INV-2025-32755",
+        "invoice_date": "2024-09-29",
+        "supplier_name": "Pacific Coast Logistics Co",
+        "customer_name": "Hooli Cloud Services",
+        "subtotal": 10949.78,
+        "tax": 1094.98,
+        "total": 12044.76,
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Frozen shrimp 10kg carton",
+            "quantity": 1,
+            "unit_price": 170.98,
+            "amount": 170.98
+          },
+          {
+            "description": "Cotton fabric roll 50m",
+            "quantity": 25,
+            "unit_price": 365.68,
+            "amount": 9142.0
+          },
+          {
+            "description": "Laser printer toner cartridge",
+            "quantity": 10,
+            "unit_price": 91.02,
+            "amount": 910.2
+          },
+          {
+            "description": "Cleaning supplies kit",
+            "quantity": 3,
+            "unit_price": 49.2,
+            "amount": 147.6
+          },
+          {
+            "description": "Network switch 24-port",
+            "quantity": 2,
+            "unit_price": 289.5,
+            "amount": 579.0
+          }
+        ],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "SI-2024-92925",
+        "invoice_date": "2024-06-14",
+        "supplier_name": "Acme Industrial Supplies Ltd",
+        "customer_name": "Stark Manufacturing",
+        "subtotal": 23.31,
+        "tax": 1.17,
+        "total": 24.48,
+        "currency": "GBP",
+        "line_items": [
+          {
+            "description": "Organic coffee beans 1kg",
+            "quantity": 1,
+            "unit_price": 19.47,
+            "amount": 19.47
+          },
+          {
+            "description": "A4 copy paper (ream)",
+            "quantity": 1,
+            "unit_price": 3.84,
+            "amount": 3.84
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "scanned_01_light.pdf",
+    "category": "scanned_pdf_light",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "SI-2025-59302",
+        "invoice_date": "2024-06-10",
+        "supplier_name": "TechNova Components Ltd",
+        "customer_name": "Contoso Pharmaceuticals",
+        "subtotal": 2902.21,
+        "tax": 435.33,
+        "total": 3337.54,
+        "currency": "BDT",
+        "line_items": [
+          {
+            "description": "A4 copy paper (ream)",
+            "quantity": 2,
+            "unit_price": 3.87,
+            "amount": 7.74
+          },
+          {
+            "description": "Ergonomic office chair",
+            "quantity": 3,
+            "unit_price": 166.73,
+            "amount": 500.19
+          },
+          {
+            "description": "Software license (annual)",
+            "quantity": 1,
+            "unit_price": 1377.18,
+            "amount": 1377.18
+          },
+          {
+            "description": "Consulting hours",
+            "quantity": 2,
+            "unit_price": 89.09,
+            "amount": 178.18
+          },
+          {
+            "description": "Network switch 24-port",
+            "quantity": 3,
+            "unit_price": 279.64,
+            "amount": 838.92
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "scanned_02_light.pdf",
+    "category": "scanned_pdf_light",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "SI-2025-95448",
+        "invoice_date": "2025-09-13",
+        "supplier_name": "Blue Ocean Seafood Exports",
+        "customer_name": "Contoso Pharmaceuticals",
+        "subtotal": 843.5,
+        "tax": 42.18,
+        "total": 885.68,
+        "currency": "GBP",
+        "line_items": [
+          {
+            "description": "Laser printer toner cartridge",
+            "quantity": 5,
+            "unit_price": 93.17,
+            "amount": 465.85
+          },
+          {
+            "description": "Frozen shrimp 10kg carton",
+            "quantity": 3,
+            "unit_price": 122.51,
+            "amount": 367.53
+          },
+          {
+            "description": "A4 copy paper (ream)",
+            "quantity": 2,
+            "unit_price": 5.06,
+            "amount": 10.12
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "scanned_03_medium.pdf",
+    "category": "scanned_pdf_medium",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "IN-2024-75488",
+        "invoice_date": "2024-10-07",
+        "supplier_name": "TechNova Components Ltd",
+        "customer_name": null,
+        "subtotal": 2876.7,
+        "tax": 575.34,
+        "total": 3452.04,
+        "currency": "EUR",
+        "line_items": [
+          {
+            "description": "Organic coffee beans 1kg",
+            "quantity": 3,
+            "unit_price": 20.92,
+            "amount": 62.76
+          },
+          {
+            "description": "Cleaning supplies kit",
+            "quantity": 10,
+            "unit_price": 33.6,
+            "amount": 336.0
+          },
+          {
+            "description": "Freight charges - pallet",
+            "quantity": 12,
+            "unit_price": 140.61,
+            "amount": 1687.32
+          },
+          {
+            "description": "Ergonomic office chair",
+            "quantity": 5,
+            "unit_price": 156.2,
+            "amount": 781.0
+          },
+          {
+            "description": "A4 copy paper (ream)",
+            "quantity": 2,
+            "unit_price": 4.81,
+            "amount": 9.62
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "scanned_04_medium.pdf",
+    "category": "scanned_pdf_medium",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "BILL-2024-21093",
+        "invoice_date": "2025-05-29",
+        "supplier_name": "TechNova Components Ltd",
+        "customer_name": "Stark Manufacturing",
+        "subtotal": 1074.04,
+        "tax": 107.4,
+        "total": 1181.44,
+        "currency": "EUR",
+        "line_items": [
+          {
+            "description": "A4 copy paper (ream)",
+            "quantity": 3,
+            "unit_price": 4.93,
+            "amount": 14.79
+          },
+          {
+            "description": "Packaging boxes (bundle)",
+            "quantity": 3,
+            "unit_price": 26.36,
+            "amount": 79.08
+          },
+          {
+            "description": "LED panel light 60x60",
+            "quantity": 12,
+            "unit_price": 32.84,
+            "amount": 394.08
+          },
+          {
+            "description": "Cotton fabric roll 50m",
+            "quantity": 1,
+            "unit_price": 270.59,
+            "amount": 270.59
+          },
+          {
+            "description": "Steel bolts M8 x 40 (box of 100)",
+            "quantity": 25,
+            "unit_price": 12.62,
+            "amount": 315.5
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "scanned_05_medium.pdf",
+    "category": "scanned_pdf_medium",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "IN-2024-15189",
+        "invoice_date": "2024-06-21",
+        "supplier_name": "TechNova Components Ltd",
+        "customer_name": "Contoso Pharmaceuticals",
+        "subtotal": 10379.99,
+        "tax": 1038.0,
+        "total": 11417.99,
+        "currency": "GBP",
+        "line_items": [
+          {
+            "description": "Cotton fabric roll 50m",
+            "quantity": 5,
+            "unit_price": 296.25,
+            "amount": 1481.25
+          },
+          {
+            "description": "Diesel generator rental (day)",
+            "quantity": 5,
+            "unit_price": 293.62,
+            "amount": 1468.1
+          },
+          {
+            "description": "A4 copy paper (ream)",
+            "quantity": 5,
+            "unit_price": 4.39,
+            "amount": 21.95
+          },
+          {
+            "description": "Network switch 24-port",
+            "quantity": 2,
+            "unit_price": 249.98,
+            "amount": 499.96
+          },
+          {
+            "description": "Hydraulic pump service",
+            "quantity": 10,
+            "unit_price": 461.34,
+            "amount": 4613.4
+          },
+          {
+            "description": "CNC machining - part A12",
+            "quantity": 25,
+            "unit_price": 88.7,
+            "amount": 2217.5
+          },
+          {
+            "description": "Consulting hours",
+            "quantity": 1,
+            "unit_price": 77.83,
+            "amount": 77.83
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "scanned_06_heavy.pdf",
+    "category": "scanned_pdf_heavy",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "SI-2024-63532",
+        "invoice_date": "2024-08-25",
+        "supplier_name": "Bengal Textiles Pvt Ltd",
+        "customer_name": null,
+        "subtotal": 21.97,
+        "tax": 4.39,
+        "total": 26.36,
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Organic coffee beans 1kg",
+            "quantity": 1,
+            "unit_price": 21.97,
+            "amount": 21.97
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "scanned_07_heavy.pdf",
+    "category": "scanned_pdf_heavy",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "IN-2025-20526",
+        "invoice_date": "2025-07-08",
+        "supplier_name": "Sunrise Office Solutions LLC",
+        "customer_name": "Initech Systems Ltd",
+        "subtotal": 488.4,
+        "tax": 73.26,
+        "total": 561.66,
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cleaning supplies kit",
+            "quantity": 12,
+            "unit_price": 40.7,
+            "amount": 488.4
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "scanned_multi_3_invoices.pdf",
+    "category": "scanned_pdf_medium",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "INV-2024-66146",
+        "invoice_date": "2024-11-03",
+        "supplier_name": "M\u00fcller Maschinenbau GmbH",
+        "customer_name": "Hooli Cloud Services",
+        "subtotal": 1484.17,
+        "tax": 74.21,
+        "total": 1558.38,
+        "currency": "CAD",
+        "line_items": [
+          {
+            "description": "Cleaning supplies kit",
+            "quantity": 2,
+            "unit_price": 50.98,
+            "amount": 101.96
+          },
+          {
+            "description": "Freight charges - pallet",
+            "quantity": 3,
+            "unit_price": 103.89,
+            "amount": 311.67
+          },
+          {
+            "description": "Software license (annual)",
+            "quantity": 1,
+            "unit_price": 1070.54,
+            "amount": 1070.54
+          }
+        ],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "IN-2024-76276",
+        "invoice_date": "2025-04-02",
+        "supplier_name": "Greenleaf Organic Foods",
+        "customer_name": "Stark Manufacturing",
+        "subtotal": 31.8,
+        "tax": 3.18,
+        "total": 34.98,
+        "currency": "GBP",
+        "line_items": [
+          {
+            "description": "Industrial safety gloves",
+            "quantity": 4,
+            "unit_price": 7.95,
+            "amount": 31.8
+          }
+        ],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "IN-2025-88741",
+        "invoice_date": "2024-03-23",
+        "supplier_name": "Delta Engineering Services",
+        "customer_name": "Contoso Pharmaceuticals",
+        "subtotal": 8898.5,
+        "tax": 444.93,
+        "total": 9343.43,
+        "currency": "GBP",
+        "line_items": [
+          {
+            "description": "Consulting hours",
+            "quantity": 25,
+            "unit_price": 93.45,
+            "amount": 2336.25
+          },
+          {
+            "description": "CNC machining - part A12",
+            "quantity": 25,
+            "unit_price": 91.41,
+            "amount": 2285.25
+          },
+          {
+            "description": "Cotton fabric roll 50m",
+            "quantity": 12,
+            "unit_price": 348.4,
+            "amount": 4180.8
+          },
+          {
+            "description": "Organic coffee beans 1kg",
+            "quantity": 5,
+            "unit_price": 19.24,
+            "amount": 96.2
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "image_01_none.png",
+    "category": "image_none",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "BILL-2024-64009",
+        "invoice_date": "2024-05-18",
+        "supplier_name": "M\u00fcller Maschinenbau GmbH",
+        "customer_name": "Hooli Cloud Services",
+        "subtotal": 4084.73,
+        "tax": 408.47,
+        "total": 4493.2,
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cotton fabric roll 50m",
+            "quantity": 1,
+            "unit_price": 307.59,
+            "amount": 307.59
+          },
+          {
+            "description": "Software license (annual)",
+            "quantity": 2,
+            "unit_price": 1496.13,
+            "amount": 2992.26
+          },
+          {
+            "description": "Frozen shrimp 10kg carton",
+            "quantity": 5,
+            "unit_price": 156.21,
+            "amount": 781.05
+          },
+          {
+            "description": "A4 copy paper (ream)",
+            "quantity": 1,
+            "unit_price": 3.83,
+            "amount": 3.83
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "image_02_light.png",
+    "category": "image_light",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "INV-2024-65101",
+        "invoice_date": "2024-04-10",
+        "supplier_name": "Greenleaf Organic Foods",
+        "customer_name": "Globex Corporation",
+        "subtotal": 4422.07,
+        "tax": 221.1,
+        "total": 4643.17,
+        "currency": "EUR",
+        "line_items": [
+          {
+            "description": "Industrial safety gloves",
+            "quantity": 1,
+            "unit_price": 10.82,
+            "amount": 10.82
+          },
+          {
+            "description": "Steel bolts M8 x 40 (box of 100)",
+            "quantity": 25,
+            "unit_price": 11.18,
+            "amount": 279.5
+          },
+          {
+            "description": "Consulting hours",
+            "quantity": 3,
+            "unit_price": 100.0,
+            "amount": 300.0
+          },
+          {
+            "description": "Cleaning supplies kit",
+            "quantity": 2,
+            "unit_price": 45.0,
+            "amount": 90.0
+          },
+          {
+            "description": "Freight charges - pallet",
+            "quantity": 25,
+            "unit_price": 149.67,
+            "amount": 3741.75
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "image_03_medium.png",
+    "category": "image_medium",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "SI-2024-8308",
+        "invoice_date": "2025-08-07",
+        "supplier_name": "Blue Ocean Seafood Exports",
+        "customer_name": null,
+        "subtotal": 44.16,
+        "tax": 3.31,
+        "total": 47.47,
+        "currency": "CAD",
+        "line_items": [
+          {
+            "description": "Cleaning supplies kit",
+            "quantity": 1,
+            "unit_price": 44.16,
+            "amount": 44.16
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "image_04_light_lowres.png",
+    "category": "image_lowres",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "SI-2024-59283",
+        "invoice_date": "2024-11-01",
+        "supplier_name": "Greenleaf Organic Foods",
+        "customer_name": "Hooli Cloud Services",
+        "subtotal": 14518.38,
+        "tax": 2903.68,
+        "total": 17422.06,
+        "currency": "EUR",
+        "line_items": [
+          {
+            "description": "A4 copy paper (ream)",
+            "quantity": 1,
+            "unit_price": 5.23,
+            "amount": 5.23
+          },
+          {
+            "description": "Laser printer toner cartridge",
+            "quantity": 12,
+            "unit_price": 115.38,
+            "amount": 1384.56
+          },
+          {
+            "description": "Ergonomic office chair",
+            "quantity": 1,
+            "unit_price": 188.24,
+            "amount": 188.24
+          },
+          {
+            "description": "Consulting hours",
+            "quantity": 25,
+            "unit_price": 82.72,
+            "amount": 2068.0
+          },
+          {
+            "description": "Software license (annual)",
+            "quantity": 10,
+            "unit_price": 1065.49,
+            "amount": 10654.9
+          },
+          {
+            "description": "CNC machining - part A12",
+            "quantity": 2,
+            "unit_price": 68.69,
+            "amount": 137.38
+          },
+          {
+            "description": "LED panel light 60x60",
+            "quantity": 3,
+            "unit_price": 26.69,
+            "amount": 80.07
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "image_05_light.jpg",
+    "category": "image_light",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "BILL-2024-99215",
+        "invoice_date": "2025-02-10",
+        "supplier_name": "Acme Industrial Supplies Ltd",
+        "customer_name": "Vandelay Industries",
+        "subtotal": 5068.33,
+        "tax": 1013.67,
+        "total": 6082.0,
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Organic coffee beans 1kg",
+            "quantity": 3,
+            "unit_price": 19.26,
+            "amount": 57.78
+          },
+          {
+            "description": "Network switch 24-port",
+            "quantity": 2,
+            "unit_price": 232.65,
+            "amount": 465.3
+          },
+          {
+            "description": "Frozen shrimp 10kg carton",
+            "quantity": 25,
+            "unit_price": 181.81,
+            "amount": 4545.25
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "image_06_medium.jpg",
+    "category": "image_medium",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "IN-2025-57304",
+        "invoice_date": "2024-09-04",
+        "supplier_name": "Acme Industrial Supplies Ltd",
+        "customer_name": null,
+        "subtotal": 1368.73,
+        "tax": 205.31,
+        "total": 1574.04,
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Software license (annual)",
+            "quantity": 1,
+            "unit_price": 1368.73,
+            "amount": 1368.73
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "image_07_heavy.jpg",
+    "category": "image_heavy",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "SI-2025-10712",
+        "invoice_date": "2024-02-07",
+        "supplier_name": "TechNova Components Ltd",
+        "customer_name": "Hooli Cloud Services",
+        "subtotal": 1303.17,
+        "tax": 97.74,
+        "total": 1400.91,
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Packaging boxes (bundle)",
+            "quantity": 1,
+            "unit_price": 24.67,
+            "amount": 24.67
+          },
+          {
+            "description": "Frozen shrimp 10kg carton",
+            "quantity": 10,
+            "unit_price": 127.85,
+            "amount": 1278.5
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "image_08_medium_lowres.jpg",
+    "category": "image_lowres",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "INV-2025-94403",
+        "invoice_date": "2024-04-04",
+        "supplier_name": "Sunrise Office Solutions LLC",
+        "customer_name": "Hooli Cloud Services",
+        "subtotal": 20964.67,
+        "tax": 1048.23,
+        "total": 22012.9,
+        "currency": "BDT",
+        "line_items": [
+          {
+            "description": "Laser printer toner cartridge",
+            "quantity": 10,
+            "unit_price": 92.86,
+            "amount": 928.6
+          },
+          {
+            "description": "LED panel light 60x60",
+            "quantity": 4,
+            "unit_price": 38.33,
+            "amount": 153.32
+          },
+          {
+            "description": "CNC machining - part A12",
+            "quantity": 12,
+            "unit_price": 74.18,
+            "amount": 890.16
+          },
+          {
+            "description": "Industrial safety gloves",
+            "quantity": 1,
+            "unit_price": 7.38,
+            "amount": 7.38
+          },
+          {
+            "description": "Software license (annual)",
+            "quantity": 12,
+            "unit_price": 1419.16,
+            "amount": 17029.92
+          },
+          {
+            "description": "Cotton fabric roll 50m",
+            "quantity": 5,
+            "unit_price": 322.43,
+            "amount": 1612.15
+          },
+          {
+            "description": "Frozen shrimp 10kg carton",
+            "quantity": 3,
+            "unit_price": 114.38,
+            "amount": 343.14
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "image_09_light.tiff",
+    "category": "image_light",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "SI-2025-90213",
+        "invoice_date": "2024-09-01",
+        "supplier_name": "Acme Industrial Supplies Ltd",
+        "customer_name": null,
+        "subtotal": 2750.43,
+        "tax": 275.04,
+        "total": 3025.47,
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "A4 copy paper (ream)",
+            "quantity": 3,
+            "unit_price": 4.6,
+            "amount": 13.8
+          },
+          {
+            "description": "Laser printer toner cartridge",
+            "quantity": 4,
+            "unit_price": 71.88,
+            "amount": 287.52
+          },
+          {
+            "description": "Frozen shrimp 10kg carton",
+            "quantity": 10,
+            "unit_price": 147.47,
+            "amount": 1474.7
+          },
+          {
+            "description": "Steel bolts M8 x 40 (box of 100)",
+            "quantity": 1,
+            "unit_price": 14.11,
+            "amount": 14.11
+          },
+          {
+            "description": "LED panel light 60x60",
+            "quantity": 25,
+            "unit_price": 32.96,
+            "amount": 824.0
+          },
+          {
+            "description": "Packaging boxes (bundle)",
+            "quantity": 5,
+            "unit_price": 27.26,
+            "amount": 136.3
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "image_multipage_2.tiff",
+    "category": "image_multipage_tiff",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "INV-2025-99325",
+        "invoice_date": "2024-01-02",
+        "supplier_name": "Northwind Traders Inc",
+        "customer_name": "Globex Corporation",
+        "subtotal": 1622.44,
+        "tax": 243.37,
+        "total": 1865.81,
+        "currency": "BDT",
+        "line_items": [
+          {
+            "description": "Cotton fabric roll 50m",
+            "quantity": 2,
+            "unit_price": 277.62,
+            "amount": 555.24
+          },
+          {
+            "description": "Diesel generator rental (day)",
+            "quantity": 5,
+            "unit_price": 213.44,
+            "amount": 1067.2
+          }
+        ],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "SI-2025-33085",
+        "invoice_date": "2025-04-19",
+        "supplier_name": "Acme Industrial Supplies Ltd",
+        "customer_name": "Umbrella Retail Group",
+        "subtotal": 2800.72,
+        "tax": 280.07,
+        "total": 3080.79,
+        "currency": "EUR",
+        "line_items": [
+          {
+            "description": "Consulting hours",
+            "quantity": 10,
+            "unit_price": 107.21,
+            "amount": 1072.1
+          },
+          {
+            "description": "Frozen shrimp 10kg carton",
+            "quantity": 2,
+            "unit_price": 114.48,
+            "amount": 228.96
+          },
+          {
+            "description": "Hydraulic pump service",
+            "quantity": 2,
+            "unit_price": 495.79,
+            "amount": 991.58
+          },
+          {
+            "description": "Freight charges - pallet",
+            "quantity": 4,
+            "unit_price": 127.02,
+            "amount": 508.08
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "register_lines_2_sheets.xlsx",
+    "category": "xlsx_register",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "BILL-2024-32567",
+        "invoice_date": "2024-04-26",
+        "supplier_name": "Northwind Traders Inc",
+        "customer_name": "Vandelay Industries",
+        "subtotal": 11530.2,
+        "tax": 864.77,
+        "total": 12394.97,
+        "currency": "EUR",
+        "line_items": [
+          {
+            "description": "Software license (annual)",
+            "quantity": 10,
+            "unit_price": 1153.02,
+            "amount": 11530.2
+          }
+        ],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "BILL-2024-21220",
+        "invoice_date": "2024-12-10",
+        "supplier_name": "Pacific Coast Logistics Co",
+        "customer_name": null,
+        "subtotal": 13939.98,
+        "tax": 1045.5,
+        "total": 14985.48,
+        "currency": "CAD",
+        "line_items": [
+          {
+            "description": "Organic coffee beans 1kg",
+            "quantity": 10,
+            "unit_price": 24.02,
+            "amount": 240.2
+          },
+          {
+            "description": "Packaging boxes (bundle)",
+            "quantity": 10,
+            "unit_price": 23.28,
+            "amount": 232.8
+          },
+          {
+            "description": "Ergonomic office chair",
+            "quantity": 5,
+            "unit_price": 238.29,
+            "amount": 1191.45
+          },
+          {
+            "description": "A4 copy paper (ream)",
+            "quantity": 1,
+            "unit_price": 4.88,
+            "amount": 4.88
+          },
+          {
+            "description": "Software license (annual)",
+            "quantity": 10,
+            "unit_price": 1088.42,
+            "amount": 10884.2
+          },
+          {
+            "description": "Cotton fabric roll 50m",
+            "quantity": 5,
+            "unit_price": 277.29,
+            "amount": 1386.45
+          }
+        ],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "SI-2025-3561",
+        "invoice_date": "2025-07-15",
+        "supplier_name": "Blue Ocean Seafood Exports",
+        "customer_name": null,
+        "subtotal": 404.99,
+        "tax": 60.75,
+        "total": 465.74,
+        "currency": "GBP",
+        "line_items": [
+          {
+            "description": "Freight charges - pallet",
+            "quantity": 1,
+            "unit_price": 123.79,
+            "amount": 123.79
+          },
+          {
+            "description": "Frozen shrimp 10kg carton",
+            "quantity": 1,
+            "unit_price": 138.51,
+            "amount": 138.51
+          },
+          {
+            "description": "Cleaning supplies kit",
+            "quantity": 3,
+            "unit_price": 41.83,
+            "amount": 125.49
+          },
+          {
+            "description": "A4 copy paper (ream)",
+            "quantity": 5,
+            "unit_price": 3.44,
+            "amount": 17.2
+          }
+        ],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "IN-2024-62451",
+        "invoice_date": "2025-10-15",
+        "supplier_name": "M\u00fcller Maschinenbau GmbH",
+        "customer_name": "Contoso Pharmaceuticals",
+        "subtotal": 2089.45,
+        "tax": 208.95,
+        "total": 2298.4,
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Cotton fabric roll 50m",
+            "quantity": 5,
+            "unit_price": 382.27,
+            "amount": 1911.35
+          },
+          {
+            "description": "LED panel light 60x60",
+            "quantity": 4,
+            "unit_price": 40.63,
+            "amount": 162.52
+          },
+          {
+            "description": "Industrial safety gloves",
+            "quantity": 2,
+            "unit_price": 7.79,
+            "amount": 15.58
+          }
+        ],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "INV-2025-40494",
+        "invoice_date": "2025-03-25",
+        "supplier_name": "Northwind Traders Inc",
+        "customer_name": "Umbrella Retail Group",
+        "subtotal": 498.15,
+        "tax": 74.72,
+        "total": 572.87,
+        "currency": "CAD",
+        "line_items": [
+          {
+            "description": "Laser printer toner cartridge",
+            "quantity": 5,
+            "unit_price": 99.63,
+            "amount": 498.15
+          }
+        ],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "INV-2024-25433",
+        "invoice_date": "2024-05-08",
+        "supplier_name": "Greenleaf Organic Foods",
+        "customer_name": "Soylent Foods Inc",
+        "subtotal": 260.65,
+        "tax": 19.55,
+        "total": 280.2,
+        "currency": "CAD",
+        "line_items": [
+          {
+            "description": "Cleaning supplies kit",
+            "quantity": 5,
+            "unit_price": 47.38,
+            "amount": 236.9
+          },
+          {
+            "description": "A4 copy paper (ream)",
+            "quantity": 5,
+            "unit_price": 4.75,
+            "amount": 23.75
+          }
+        ],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "INV-2025-2296",
+        "invoice_date": "2024-07-11",
+        "supplier_name": "Delta Engineering Services",
+        "customer_name": null,
+        "subtotal": 1181.5,
+        "tax": 177.23,
+        "total": 1358.73,
+        "currency": "BDT",
+        "line_items": [
+          {
+            "description": "LED panel light 60x60",
+            "quantity": 5,
+            "unit_price": 37.14,
+            "amount": 185.7
+          },
+          {
+            "description": "Industrial safety gloves",
+            "quantity": 4,
+            "unit_price": 9.75,
+            "amount": 39.0
+          },
+          {
+            "description": "Laser printer toner cartridge",
+            "quantity": 1,
+            "unit_price": 74.84,
+            "amount": 74.84
+          },
+          {
+            "description": "Network switch 24-port",
+            "quantity": 1,
+            "unit_price": 281.55,
+            "amount": 281.55
+          },
+          {
+            "description": "Cleaning supplies kit",
+            "quantity": 1,
+            "unit_price": 39.11,
+            "amount": 39.11
+          },
+          {
+            "description": "CNC machining - part A12",
+            "quantity": 1,
+            "unit_price": 66.05,
+            "amount": 66.05
+          },
+          {
+            "description": "Organic coffee beans 1kg",
+            "quantity": 25,
+            "unit_price": 19.81,
+            "amount": 495.25
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "register_headers.xlsx",
+    "category": "xlsx_register",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "BILL-2024-71100",
+        "invoice_date": "2025-09-11",
+        "supplier_name": "Bengal Textiles Pvt Ltd",
+        "customer_name": "Globex Corporation",
+        "subtotal": 146.72,
+        "tax": 22.01,
+        "total": 168.73,
+        "currency": "EUR",
+        "line_items": [],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "INV-2025-35621",
+        "invoice_date": "2025-02-06",
+        "supplier_name": "M\u00fcller Maschinenbau GmbH",
+        "customer_name": null,
+        "subtotal": 500.17,
+        "tax": 25.01,
+        "total": 525.18,
+        "currency": "USD",
+        "line_items": [],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "SI-2025-74343",
+        "invoice_date": "2025-03-14",
+        "supplier_name": "Greenleaf Organic Foods",
+        "customer_name": null,
+        "subtotal": 8983.29,
+        "tax": 673.75,
+        "total": 9657.04,
+        "currency": "GBP",
+        "line_items": [],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "INV-2024-97956",
+        "invoice_date": "2025-07-25",
+        "supplier_name": "TechNova Components Ltd",
+        "customer_name": null,
+        "subtotal": 91.36,
+        "tax": 6.85,
+        "total": 98.21,
+        "currency": "GBP",
+        "line_items": [],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "IN-2024-90701",
+        "invoice_date": "2025-10-06",
+        "supplier_name": "Pacific Coast Logistics Co",
+        "customer_name": "Stark Manufacturing",
+        "subtotal": 19011.33,
+        "tax": 2851.7,
+        "total": 21863.03,
+        "currency": "CAD",
+        "line_items": [],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "form_invoice_1.xlsx",
+    "category": "xlsx_form",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "IN-2024-62811",
+        "invoice_date": "2024-12-10",
+        "supplier_name": "Delta Engineering Services",
+        "customer_name": "Soylent Foods Inc",
+        "subtotal": 7635.2,
+        "tax": 381.76,
+        "total": 8016.96,
+        "currency": "GBP",
+        "line_items": [
+          {
+            "description": "Software license (annual)",
+            "quantity": 4,
+            "unit_price": 1017.8,
+            "amount": 4071.2
+          },
+          {
+            "description": "Cotton fabric roll 50m",
+            "quantity": 12,
+            "unit_price": 297.0,
+            "amount": 3564.0
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "form_invoice_2.xlsx",
+    "category": "xlsx_form",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "INV-2024-26458",
+        "invoice_date": "2025-02-13",
+        "supplier_name": "M\u00fcller Maschinenbau GmbH",
+        "customer_name": "Soylent Foods Inc",
+        "subtotal": 3296.79,
+        "tax": 164.84,
+        "total": 3461.63,
+        "currency": "GBP",
+        "line_items": [
+          {
+            "description": "Diesel generator rental (day)",
+            "quantity": 1,
+            "unit_price": 217.76,
+            "amount": 217.76
+          },
+          {
+            "description": "Frozen shrimp 10kg carton",
+            "quantity": 12,
+            "unit_price": 118.95,
+            "amount": 1427.4
+          },
+          {
+            "description": "Consulting hours",
+            "quantity": 10,
+            "unit_price": 115.77,
+            "amount": 1157.7
+          },
+          {
+            "description": "Organic coffee beans 1kg",
+            "quantity": 25,
+            "unit_price": 17.55,
+            "amount": 438.75
+          },
+          {
+            "description": "LED panel light 60x60",
+            "quantity": 2,
+            "unit_price": 27.59,
+            "amount": 55.18
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "legacy_register.xls",
+    "category": "xls_register",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "IN-2025-88999",
+        "invoice_date": "2024-05-29",
+        "supplier_name": "M\u00fcller Maschinenbau GmbH",
+        "customer_name": "Globex Corporation",
+        "subtotal": 422.75,
+        "tax": 63.41,
+        "total": 486.16,
+        "currency": "EUR",
+        "line_items": [],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "SI-2024-86437",
+        "invoice_date": "2024-02-20",
+        "supplier_name": "M\u00fcller Maschinenbau GmbH",
+        "customer_name": "Globex Corporation",
+        "subtotal": 279.64,
+        "tax": 13.98,
+        "total": 293.62,
+        "currency": "EUR",
+        "line_items": [],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "IN-2025-1688",
+        "invoice_date": "2025-09-05",
+        "supplier_name": "Bengal Textiles Pvt Ltd",
+        "customer_name": "Prime Mart Bangladesh Ltd",
+        "subtotal": 4004.5,
+        "tax": 200.23,
+        "total": 4204.73,
+        "currency": "GBP",
+        "line_items": [],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "SI-2025-59220",
+        "invoice_date": "2025-07-09",
+        "supplier_name": "Sunrise Office Solutions LLC",
+        "customer_name": "Globex Corporation",
+        "subtotal": 6328.05,
+        "tax": 1265.61,
+        "total": 7593.66,
+        "currency": "EUR",
+        "line_items": [],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "register_us.csv",
+    "category": "csv",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "BILL-2024-81806",
+        "invoice_date": "2025-01-16",
+        "supplier_name": "Northwind Traders Inc",
+        "customer_name": "Prime Mart Bangladesh Ltd",
+        "subtotal": 297.09,
+        "tax": 22.28,
+        "total": 319.37,
+        "currency": "GBP",
+        "line_items": [
+          {
+            "description": "Diesel generator rental (day)",
+            "quantity": 1,
+            "unit_price": 272.23,
+            "amount": 272.23
+          },
+          {
+            "description": "Steel bolts M8 x 40 (box of 100)",
+            "quantity": 2,
+            "unit_price": 12.43,
+            "amount": 24.86
+          }
+        ],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "SI-2025-51368",
+        "invoice_date": "2025-04-30",
+        "supplier_name": "Bengal Textiles Pvt Ltd",
+        "customer_name": null,
+        "subtotal": 784.47,
+        "tax": 39.22,
+        "total": 823.69,
+        "currency": "GBP",
+        "line_items": [
+          {
+            "description": "Diesel generator rental (day)",
+            "quantity": 3,
+            "unit_price": 227.41,
+            "amount": 682.23
+          },
+          {
+            "description": "Laser printer toner cartridge",
+            "quantity": 1,
+            "unit_price": 102.24,
+            "amount": 102.24
+          }
+        ],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "IN-2024-68640",
+        "invoice_date": "2024-04-07",
+        "supplier_name": "Sunrise Office Solutions LLC",
+        "customer_name": null,
+        "subtotal": 10361.53,
+        "tax": 2072.31,
+        "total": 12433.84,
+        "currency": "USD",
+        "line_items": [
+          {
+            "description": "Software license (annual)",
+            "quantity": 2,
+            "unit_price": 1186.81,
+            "amount": 2373.62
+          },
+          {
+            "description": "Packaging boxes (bundle)",
+            "quantity": 1,
+            "unit_price": 25.75,
+            "amount": 25.75
+          },
+          {
+            "description": "Laser printer toner cartridge",
+            "quantity": 25,
+            "unit_price": 108.31,
+            "amount": 2707.75
+          },
+          {
+            "description": "CNC machining - part A12",
+            "quantity": 1,
+            "unit_price": 85.25,
+            "amount": 85.25
+          },
+          {
+            "description": "Consulting hours",
+            "quantity": 3,
+            "unit_price": 102.45,
+            "amount": 307.35
+          },
+          {
+            "description": "Cotton fabric roll 50m",
+            "quantity": 12,
+            "unit_price": 390.55,
+            "amount": 4686.6
+          },
+          {
+            "description": "Frozen shrimp 10kg carton",
+            "quantity": 1,
+            "unit_price": 175.21,
+            "amount": 175.21
+          }
+        ],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "IN-2024-8471",
+        "invoice_date": "2024-08-07",
+        "supplier_name": "Bengal Textiles Pvt Ltd",
+        "customer_name": "Soylent Foods Inc",
+        "subtotal": 731.39,
+        "tax": 109.71,
+        "total": 841.1,
+        "currency": "EUR",
+        "line_items": [
+          {
+            "description": "Network switch 24-port",
+            "quantity": 1,
+            "unit_price": 282.59,
+            "amount": 282.59
+          },
+          {
+            "description": "LED panel light 60x60",
+            "quantity": 1,
+            "unit_price": 37.42,
+            "amount": 37.42
+          },
+          {
+            "description": "Frozen shrimp 10kg carton",
+            "quantity": 2,
+            "unit_price": 153.78,
+            "amount": 307.56
+          },
+          {
+            "description": "Laser printer toner cartridge",
+            "quantity": 1,
+            "unit_price": 103.82,
+            "amount": 103.82
+          }
+        ],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "SI-2025-16445",
+        "invoice_date": "2024-07-02",
+        "supplier_name": "Northwind Traders Inc",
+        "customer_name": "Soylent Foods Inc",
+        "subtotal": 13431.45,
+        "tax": 2014.72,
+        "total": 15446.17,
+        "currency": "GBP",
+        "line_items": [
+          {
+            "description": "Hydraulic pump service",
+            "quantity": 25,
+            "unit_price": 521.27,
+            "amount": 13031.75
+          },
+          {
+            "description": "LED panel light 60x60",
+            "quantity": 1,
+            "unit_price": 37.8,
+            "amount": 37.8
+          },
+          {
+            "description": "Laser printer toner cartridge",
+            "quantity": 5,
+            "unit_price": 72.38,
+            "amount": 361.9
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "register_eu_semicolon_latin1.csv",
+    "category": "csv",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "INV-2024-7795",
+        "invoice_date": "2025-08-25",
+        "supplier_name": "M\u00fcller Maschinenbau GmbH",
+        "customer_name": "Umbrella Retail Group",
+        "subtotal": 3694.4,
+        "tax": 554.16,
+        "total": 4248.56,
+        "currency": "EUR",
+        "line_items": [
+          {
+            "description": "Hydraulic pump service",
+            "quantity": 4,
+            "unit_price": 577.25,
+            "amount": 2309.0
+          },
+          {
+            "description": "Cleaning supplies kit",
+            "quantity": 1,
+            "unit_price": 47.29,
+            "amount": 47.29
+          },
+          {
+            "description": "CNC machining - part A12",
+            "quantity": 12,
+            "unit_price": 91.83,
+            "amount": 1101.96
+          },
+          {
+            "description": "Freight charges - pallet",
+            "quantity": 1,
+            "unit_price": 142.43,
+            "amount": 142.43
+          },
+          {
+            "description": "Organic coffee beans 1kg",
+            "quantity": 2,
+            "unit_price": 20.81,
+            "amount": 41.62
+          },
+          {
+            "description": "A4 copy paper (ream)",
+            "quantity": 10,
+            "unit_price": 5.21,
+            "amount": 52.1
+          }
+        ],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "SI-2025-6076",
+        "invoice_date": "2025-07-26",
+        "supplier_name": "M\u00fcller Maschinenbau GmbH",
+        "customer_name": "Wayne Enterprises",
+        "subtotal": 1979.96,
+        "tax": 99.0,
+        "total": 2078.96,
+        "currency": "EUR",
+        "line_items": [
+          {
+            "description": "LED panel light 60x60",
+            "quantity": 12,
+            "unit_price": 26.33,
+            "amount": 315.96
+          },
+          {
+            "description": "Hydraulic pump service",
+            "quantity": 4,
+            "unit_price": 412.28,
+            "amount": 1649.12
+          },
+          {
+            "description": "A4 copy paper (ream)",
+            "quantity": 3,
+            "unit_price": 4.96,
+            "amount": 14.88
+          }
+        ],
+        "planted_errors": []
+      },
+      {
+        "invoice_number": "BILL-2025-20103",
+        "invoice_date": "2025-09-08",
+        "supplier_name": "M\u00fcller Maschinenbau GmbH",
+        "customer_name": "Prime Mart Bangladesh Ltd",
+        "subtotal": 3401.12,
+        "tax": 510.17,
+        "total": 3911.29,
+        "currency": "EUR",
+        "line_items": [
+          {
+            "description": "Organic coffee beans 1kg",
+            "quantity": 1,
+            "unit_price": 15.82,
+            "amount": 15.82
+          },
+          {
+            "description": "Freight charges - pallet",
+            "quantity": 12,
+            "unit_price": 98.58,
+            "amount": 1182.96
+          },
+          {
+            "description": "Hydraulic pump service",
+            "quantity": 4,
+            "unit_price": 396.04,
+            "amount": 1584.16
+          },
+          {
+            "description": "Consulting hours",
+            "quantity": 4,
+            "unit_price": 84.92,
+            "amount": 339.68
+          },
+          {
+            "description": "A4 copy paper (ream)",
+            "quantity": 1,
+            "unit_price": 4.8,
+            "amount": 4.8
+          },
+          {
+            "description": "LED panel light 60x60",
+            "quantity": 10,
+            "unit_price": 27.37,
+            "amount": 273.7
+          }
+        ],
+        "planted_errors": []
+      }
+    ],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "zz_duplicate_of_digital_01.pdf",
+    "category": "duplicate",
+    "expect": "success",
+    "invoices": [
+      {
+        "invoice_number": "SI-2024-41570",
+        "invoice_date": "2024-05-23",
+        "supplier_name": "TechNova Components Ltd",
+        "customer_name": "Contoso Pharmaceuticals",
+        "subtotal": 4416.75,
+        "tax": 441.68,
+        "total": 4858.43,
+        "currency": "BDT",
+        "line_items": [
+          {
+            "description": "Cleaning supplies kit",
+            "quantity": 4,
+            "unit_price": 53.03,
+            "amount": 212.12
+          },
+          {
+            "description": "CNC machining - part A12",
+            "quantity": 5,
+            "unit_price": 83.24,
+            "amount": 416.2
+          },
+          {
+            "description": "Software license (annual)",
+            "quantity": 3,
+            "unit_price": 1262.81,
+            "amount": 3788.43
+          }
+        ],
+        "planted_errors": [
+          "duplicate_invoice"
+        ]
+      }
+    ],
+    "note": null,
+    "planted_errors": [
+      "duplicate_invoice"
+    ]
+  },
+  {
+    "file": "corrupt_truncated.pdf",
+    "category": "corrupted",
+    "expect": "failure_or_partial",
+    "invoices": [],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "corrupt_garbage.pdf",
+    "category": "corrupted",
+    "expect": "failure",
+    "invoices": [],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "corrupt_image.png",
+    "category": "corrupted",
+    "expect": "failure",
+    "invoices": [],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "corrupt_workbook.xlsx",
+    "category": "corrupted",
+    "expect": "rejected",
+    "invoices": [],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "empty.csv",
+    "category": "corrupted",
+    "expect": "rejected",
+    "invoices": [],
+    "note": null,
+    "planted_errors": []
+  },
+  {
+    "file": "pdf_renamed_as.png",
+    "category": "corrupted",
+    "expect": "rejected",
+    "invoices": [],
+    "note": null,
+    "planted_errors": []
+  }
+]

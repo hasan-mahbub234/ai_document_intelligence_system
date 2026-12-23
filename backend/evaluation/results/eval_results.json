@@ -1,0 +1,3146 @@
+{
+  "summary": {
+    "headline": {
+      "documents_evaluated": 49,
+      "valid_documents": 43,
+      "invalid_documents": 6,
+      "document_success_rate": 1.0,
+      "document_failure_rate": 0.0,
+      "invalid_documents_correctly_handled": 1.0,
+      "invoice_detection_recall": 1.0,
+      "invoice_detection_precision": 1.0,
+      "field_accuracy_micro": 0.9794520547945206,
+      "invoice_all_fields_correct": 0.8493150684931506,
+      "line_item_count_accuracy": 1.0,
+      "line_item_amount_f1": 1.0,
+      "no_invention_rate": 1.0,
+      "planted_error_detection_rate": 1.0,
+      "clean_invoices_flagged_for_review": 0.17391304347826086,
+      "mean_seconds_per_document": 10.141069767441861,
+      "p50_seconds_per_document": 3.806,
+      "p95_seconds_per_document": 27.945999999999998,
+      "seconds_per_page": 7.786892857142857,
+      "total_wall_seconds": 436.80372508500113,
+      "ocr_model_load_seconds": 1.172882775999824
+    },
+    "field_accuracy": {
+      "invoice_number": 0.8904109589041096,
+      "invoice_date": 0.9452054794520548,
+      "supplier_name": 1.0,
+      "customer_name": 1.0,
+      "subtotal": 1.0,
+      "tax": 1.0,
+      "total": 1.0,
+      "currency": 1.0
+    },
+    "stage_ms_total": {
+      "parse": 119855,
+      "extract": 106795,
+      "validate": 434,
+      "index": 23610,
+      "ocr": 182380
+    },
+    "by_category": {
+      "csv": {
+        "files": 2,
+        "ok": 2,
+        "inv_exp": 8,
+        "inv_match": 8,
+        "fields": [
+          64,
+          64
+        ],
+        "all": [
+          8,
+          8
+        ],
+        "mean_seconds": 0.5974999999999999
+      },
+      "digital_pdf": {
+        "files": 12,
+        "ok": 12,
+        "inv_exp": 12,
+        "inv_match": 12,
+        "fields": [
+          95,
+          96
+        ],
+        "all": [
+          11,
+          12
+        ],
+        "mean_seconds": 3.231333333333333
+      },
+      "digital_pdf_planted_error": {
+        "files": 3,
+        "ok": 3,
+        "inv_exp": 3,
+        "inv_match": 3,
+        "fields": [
+          24,
+          24
+        ],
+        "all": [
+          3,
+          3
+        ],
+        "mean_seconds": 3.4283333333333332
+      },
+      "duplicate": {
+        "files": 1,
+        "ok": 1,
+        "inv_exp": 1,
+        "inv_match": 1,
+        "fields": [
+          8,
+          8
+        ],
+        "all": [
+          1,
+          1
+        ],
+        "mean_seconds": 4.479
+      },
+      "image_heavy": {
+        "files": 1,
+        "ok": 1,
+        "inv_exp": 1,
+        "inv_match": 1,
+        "fields": [
+          6,
+          8
+        ],
+        "all": [
+          0,
+          1
+        ],
+        "mean_seconds": 12.42
+      },
+      "image_light": {
+        "files": 3,
+        "ok": 3,
+        "inv_exp": 3,
+        "inv_match": 3,
+        "fields": [
+          23,
+          24
+        ],
+        "all": [
+          2,
+          3
+        ],
+        "mean_seconds": 14.640333333333334
+      },
+      "image_lowres": {
+        "files": 2,
+        "ok": 2,
+        "inv_exp": 2,
+        "inv_match": 2,
+        "fields": [
+          15,
+          16
+        ],
+        "all": [
+          1,
+          2
+        ],
+        "mean_seconds": 16.822
+      },
+      "image_medium": {
+        "files": 2,
+        "ok": 2,
+        "inv_exp": 2,
+        "inv_match": 2,
+        "fields": [
+          14,
+          16
+        ],
+        "all": [
+          0,
+          2
+        ],
+        "mean_seconds": 11.161000000000001
+      },
+      "image_multipage_tiff": {
+        "files": 1,
+        "ok": 1,
+        "inv_exp": 2,
+        "inv_match": 2,
+        "fields": [
+          15,
+          16
+        ],
+        "all": [
+          1,
+          2
+        ],
+        "mean_seconds": 25.783
+      },
+      "image_none": {
+        "files": 1,
+        "ok": 1,
+        "inv_exp": 1,
+        "inv_match": 1,
+        "fields": [
+          8,
+          8
+        ],
+        "all": [
+          1,
+          1
+        ],
+        "mean_seconds": 15.172
+      },
+      "multi_invoice_pdf": {
+        "files": 2,
+        "ok": 2,
+        "inv_exp": 10,
+        "inv_match": 10,
+        "fields": [
+          80,
+          80
+        ],
+        "all": [
+          10,
+          10
+        ],
+        "mean_seconds": 3.8355
+      },
+      "scanned_pdf_heavy": {
+        "files": 2,
+        "ok": 2,
+        "inv_exp": 2,
+        "inv_match": 2,
+        "fields": [
+          15,
+          16
+        ],
+        "all": [
+          1,
+          2
+        ],
+        "mean_seconds": 17.817
+      },
+      "scanned_pdf_light": {
+        "files": 2,
+        "ok": 2,
+        "inv_exp": 2,
+        "inv_match": 2,
+        "fields": [
+          14,
+          16
+        ],
+        "all": [
+          0,
+          2
+        ],
+        "mean_seconds": 23.9265
+      },
+      "scanned_pdf_medium": {
+        "files": 4,
+        "ok": 4,
+        "inv_exp": 6,
+        "inv_match": 6,
+        "fields": [
+          47,
+          48
+        ],
+        "all": [
+          5,
+          6
+        ],
+        "mean_seconds": 32.0405
+      },
+      "xls_register": {
+        "files": 1,
+        "ok": 1,
+        "inv_exp": 4,
+        "inv_match": 4,
+        "fields": [
+          32,
+          32
+        ],
+        "all": [
+          4,
+          4
+        ],
+        "mean_seconds": 0.514
+      },
+      "xlsx_form": {
+        "files": 2,
+        "ok": 2,
+        "inv_exp": 2,
+        "inv_match": 2,
+        "fields": [
+          16,
+          16
+        ],
+        "all": [
+          2,
+          2
+        ],
+        "mean_seconds": 3.527
+      },
+      "xlsx_register": {
+        "files": 2,
+        "ok": 2,
+        "inv_exp": 12,
+        "inv_match": 12,
+        "fields": [
+          96,
+          96
+        ],
+        "all": [
+          12,
+          12
+        ],
+        "mean_seconds": 0.5905
+      }
+    },
+    "environment": {
+      "date": "2026-12-22T14:23:40+00:00",
+      "llm": "gpt-4o",
+      "embeddings": "text-embedding-3-small",
+      "ocr": "PaddleOCR 3 (PP-OCRv5 mobile det + en rec), CPU",
+      "python": "3.12.16",
+      "machine": "x86_64 \u00b7 4 CPU threads \u00b7 Linux",
+      "mode": "in-process pipeline, one document at a time"
+    },
+    "counts": {
+      "planted_errors": 4,
+      "planted_detected": 4,
+      "clean_invoices": 69,
+      "expected_invoices": 73,
+      "matched_invoices": 73,
+      "predicted_invoices": 73,
+      "null_gold_fields": 19
+    }
+  },
+  "files": [
+    {
+      "file": "digital_01_classic_usd.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 3.059,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 17,
+        "extract": 2401,
+        "validate": 7,
+        "index": 582
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "SI-2024-41570",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_02_modern_eur.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 3.391,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 11,
+        "extract": 2918,
+        "validate": 4,
+        "index": 400
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "BILL-2024-43661",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_03_receipt_gbp.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 3.192,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 7,
+        "extract": 2748,
+        "validate": 6,
+        "index": 391
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "IN-2025-48934",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_04_classic_bdt.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 2.448,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 10,
+        "extract": 1967,
+        "validate": 3,
+        "index": 430
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "IN-2024-13843",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_05_modern_cad.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 2.799,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 10,
+        "extract": 2207,
+        "validate": 18,
+        "index": 453
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "INV-2025-40649",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_06_receipt_usd.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 3.933,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 32,
+        "extract": 3027,
+        "validate": 8,
+        "index": 743
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "INV-2024-31966",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_07_classic_eur.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 3.767,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 17,
+        "extract": 3116,
+        "validate": 6,
+        "index": 501
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "IN-2025-42112",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_08_modern_gbp.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 3.283,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 53,
+        "extract": 2687,
+        "validate": 5,
+        "index": 406
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "SI-2024-29073",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_09_receipt_bdt.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 3.561,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 11,
+        "extract": 3083,
+        "validate": 9,
+        "index": 395
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "INV-2024-23931",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_10_classic_cad.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 3.234,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 12,
+        "extract": 2648,
+        "validate": 21,
+        "index": 455
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "BILL-2025-84449",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": false,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_date": {
+              "pred": "2024-02-05",
+              "gold": "2024-05-02"
+            }
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "LOW_CONFIDENCE"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_11_modern_usd.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 2.53,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 39,
+        "extract": 1948,
+        "validate": 4,
+        "index": 391
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "INV-2025-72225",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_12_receipt_eur.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 3.579,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 10,
+        "extract": 3132,
+        "validate": 12,
+        "index": 380
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "IN-2025-37230",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_error_total_mismatch.pdf",
+      "category": "digital_pdf_planted_error",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 3.623,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 10,
+        "extract": 3131,
+        "validate": 6,
+        "index": 418
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "BILL-2025-86347",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "TOTAL_MISMATCH"
+          ],
+          "needs_review": true,
+          "planted_errors": [
+            "total_mismatch"
+          ],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_error_line_items_mismatch.pdf",
+      "category": "digital_pdf_planted_error",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 3.593,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 17,
+        "extract": 3023,
+        "validate": 14,
+        "index": 459
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "IN-2024-56511",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "LINE_ITEMS_SUBTOTAL_MISMATCH"
+          ],
+          "needs_review": true,
+          "planted_errors": [
+            "line_items_mismatch"
+          ],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_error_missing_invoice_number.pdf",
+      "category": "digital_pdf_planted_error",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 3.069,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 10,
+        "extract": 2577,
+        "validate": 12,
+        "index": 393
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": null,
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [
+            "missing_invoice_number"
+          ],
+          "null_fields_gold": [
+            "invoice_number"
+          ],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "multi_4_invoices_5_pages.pdf",
+      "category": "multi_invoice_pdf",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 3.765,
+      "pages": 5,
+      "stage_ms": {
+        "parse": 61,
+        "extract": 3099,
+        "validate": 22,
+        "index": 477
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 4,
+      "invoices_predicted": 4,
+      "invoices_matched": 4,
+      "comparisons": [
+        {
+          "gold_invoice_number": "SI-2024-17459",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "LOW_CONFIDENCE"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "IN-2025-94437",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "IN-2024-58622",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "INV-2024-88955",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "multi_6_invoices.pdf",
+      "category": "multi_invoice_pdf",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 3.906,
+      "pages": 6,
+      "stage_ms": {
+        "parse": 31,
+        "extract": 3248,
+        "validate": 25,
+        "index": 555
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 6,
+      "invoices_predicted": 6,
+      "invoices_matched": 6,
+      "comparisons": [
+        {
+          "gold_invoice_number": "BILL-2025-46255",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "INV-2025-48229",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "BILL-2024-49456",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "BILL-2024-21339",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "INV-2025-32755",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "SI-2024-92925",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "scanned_01_light.pdf",
+      "category": "scanned_pdf_light",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 23.105,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 4,
+        "ocr": 20083,
+        "extract": 2463,
+        "validate": 19,
+        "index": 426
+      },
+      "ocr_mean_conf": 0.9874,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "SI-2025-59302",
+          "matched": true,
+          "fields": {
+            "invoice_number": false,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_number": {
+              "pred": "Sl-2025-59302",
+              "gold": "SI-2025-59302"
+            }
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "scanned_02_light.pdf",
+      "category": "scanned_pdf_light",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 24.748,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 8,
+        "ocr": 20431,
+        "extract": 3534,
+        "validate": 9,
+        "index": 686
+      },
+      "ocr_mean_conf": 0.993,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "SI-2025-95448",
+          "matched": true,
+          "fields": {
+            "invoice_number": false,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_number": {
+              "pred": "Sl-2025-95448",
+              "gold": "SI-2025-95448"
+            }
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "scanned_03_medium.pdf",
+      "category": "scanned_pdf_medium",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 26.83,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 6,
+        "ocr": 22927,
+        "extract": 3173,
+        "validate": 8,
+        "index": 610
+      },
+      "ocr_mean_conf": 0.9904,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "IN-2024-75488",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "scanned_04_medium.pdf",
+      "category": "scanned_pdf_medium",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 28.07,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 6,
+        "ocr": 24749,
+        "extract": 2734,
+        "validate": 16,
+        "index": 448
+      },
+      "ocr_mean_conf": 0.9871,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "BILL-2024-21093",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "scanned_05_medium.pdf",
+      "category": "scanned_pdf_medium",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 30.261,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 27,
+        "ocr": 26766,
+        "extract": 2833,
+        "validate": 8,
+        "index": 530
+      },
+      "ocr_mean_conf": 0.9927,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "IN-2024-15189",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "scanned_06_heavy.pdf",
+      "category": "scanned_pdf_heavy",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 21.389,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 11,
+        "ocr": 17538,
+        "extract": 2030,
+        "validate": 9,
+        "index": 1720
+      },
+      "ocr_mean_conf": 0.9912,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "SI-2024-63532",
+          "matched": true,
+          "fields": {
+            "invoice_number": false,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_number": {
+              "pred": "Sl-2024-63532",
+              "gold": "SI-2024-63532"
+            }
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "scanned_07_heavy.pdf",
+      "category": "scanned_pdf_heavy",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 14.245,
+      "pages": 1,
+      "stage_ms": {
+        "index": 462,
+        "parse": 3,
+        "ocr": 11612,
+        "extract": 2108,
+        "validate": 5
+      },
+      "ocr_mean_conf": 0.9914,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "IN-2025-20526",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "scanned_multi_3_invoices.pdf",
+      "category": "scanned_pdf_medium",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 43.001,
+      "pages": 3,
+      "stage_ms": {
+        "parse": 5,
+        "ocr": 38274,
+        "extract": 4184,
+        "validate": 10,
+        "index": 472
+      },
+      "ocr_mean_conf": 0.9888,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 3,
+      "invoices_predicted": 3,
+      "invoices_matched": 3,
+      "comparisons": [
+        {
+          "gold_invoice_number": "INV-2024-66146",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": false,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_date": {
+              "pred": "2024-03-11",
+              "gold": "2024-11-03"
+            }
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "LOW_CONFIDENCE"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "IN-2024-76276",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "IN-2025-88741",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "image_01_none.png",
+      "category": "image_none",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 15.172,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 11586,
+        "extract": 3116,
+        "validate": 5,
+        "index": 414
+      },
+      "ocr_mean_conf": 0.9931,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "BILL-2024-64009",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "image_02_light.png",
+      "category": "image_light",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 14.932,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 11441,
+        "extract": 2909,
+        "validate": 4,
+        "index": 532
+      },
+      "ocr_mean_conf": 0.9888,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "INV-2024-65101",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "image_03_medium.png",
+      "category": "image_medium",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 11.24,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 8058,
+        "extract": 2683,
+        "validate": 6,
+        "index": 447
+      },
+      "ocr_mean_conf": 0.9855,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "SI-2024-8308",
+          "matched": true,
+          "fields": {
+            "invoice_number": false,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_number": {
+              "pred": "Sl-2024-8308",
+              "gold": "SI-2024-8308"
+            }
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "image_04_light_lowres.png",
+      "category": "image_lowres",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 16.566,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 12679,
+        "extract": 3361,
+        "validate": 8,
+        "index": 457
+      },
+      "ocr_mean_conf": 0.9835,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "SI-2024-59283",
+          "matched": true,
+          "fields": {
+            "invoice_number": false,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_number": {
+              "pred": "Sl-2024-59283",
+              "gold": "SI-2024-59283"
+            }
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "image_05_light.jpg",
+      "category": "image_light",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 13.654,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 10641,
+        "extract": 2419,
+        "validate": 7,
+        "index": 510
+      },
+      "ocr_mean_conf": 0.9899,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "BILL-2024-99215",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "image_06_medium.jpg",
+      "category": "image_medium",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 11.082,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 8129,
+        "extract": 2466,
+        "validate": 10,
+        "index": 428
+      },
+      "ocr_mean_conf": 0.9907,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "IN-2025-57304",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": false,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_date": {
+              "pred": "2024-04-09",
+              "gold": "2024-09-04"
+            }
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "image_07_heavy.jpg",
+      "category": "image_heavy",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 12.42,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 9418,
+        "extract": 2466,
+        "validate": 8,
+        "index": 480
+      },
+      "ocr_mean_conf": 0.9893,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "SI-2025-10712",
+          "matched": true,
+          "fields": {
+            "invoice_number": false,
+            "invoice_date": false,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_number": {
+              "pred": "Sl-2025-10712",
+              "gold": "SI-2025-10712"
+            },
+            "invoice_date": {
+              "pred": "2024-07-02",
+              "gold": "2024-02-07"
+            }
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "LOW_CONFIDENCE"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "image_08_medium_lowres.jpg",
+      "category": "image_lowres",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 17.078,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 12994,
+        "extract": 3544,
+        "validate": 6,
+        "index": 470
+      },
+      "ocr_mean_conf": 0.9866,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "INV-2025-94403",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "image_09_light.tiff",
+      "category": "image_light",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 15.335,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 11618,
+        "extract": 3129,
+        "validate": 4,
+        "index": 531
+      },
+      "ocr_mean_conf": 0.9898,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "SI-2025-90213",
+          "matched": true,
+          "fields": {
+            "invoice_number": false,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_number": {
+              "pred": "Sl-2025-90213",
+              "gold": "SI-2025-90213"
+            }
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "image_multipage_2.tiff",
+      "category": "image_multipage_tiff",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 25.783,
+      "pages": 2,
+      "stage_ms": {
+        "parse": 22763,
+        "extract": 2337,
+        "validate": 7,
+        "index": 637
+      },
+      "ocr_mean_conf": 0.9912,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 2,
+      "invoices_predicted": 2,
+      "invoices_matched": 2,
+      "comparisons": [
+        {
+          "gold_invoice_number": "INV-2025-99325",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "SI-2025-33085",
+          "matched": true,
+          "fields": {
+            "invoice_number": false,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_number": {
+              "pred": "Sl-2025-33085",
+              "gold": "SI-2025-33085"
+            }
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "register_lines_2_sheets.xlsx",
+      "category": "xlsx_register",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.635,
+      "pages": 2,
+      "stage_ms": {
+        "parse": 27,
+        "extract": 57,
+        "validate": 27,
+        "index": 488
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "spreadsheet"
+      ],
+      "invoices_expected": 7,
+      "invoices_predicted": 7,
+      "invoices_matched": 7,
+      "comparisons": [
+        {
+          "gold_invoice_number": "BILL-2024-32567",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "BILL-2024-21220",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "SI-2025-3561",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "IN-2024-62451",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "INV-2025-40494",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "INV-2024-25433",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "INV-2025-2296",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "register_headers.xlsx",
+      "category": "xlsx_register",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.546,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 9,
+        "extract": 19,
+        "validate": 19,
+        "index": 455
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "spreadsheet"
+      ],
+      "invoices_expected": 5,
+      "invoices_predicted": 5,
+      "invoices_matched": 5,
+      "comparisons": [
+        {
+          "gold_invoice_number": "BILL-2024-71100",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "INV-2025-35621",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "SI-2025-74343",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "INV-2024-97956",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "IN-2024-90701",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "form_invoice_1.xlsx",
+      "category": "xlsx_form",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 3.806,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 9,
+        "extract": 2838,
+        "validate": 4,
+        "index": 905
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "IN-2024-62811",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "form_invoice_2.xlsx",
+      "category": "xlsx_form",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 3.248,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 10,
+        "extract": 2785,
+        "validate": 6,
+        "index": 393
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "INV-2024-26458",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "legacy_register.xls",
+      "category": "xls_register",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 0.514,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 16,
+        "extract": 19,
+        "validate": 14,
+        "index": 422
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "spreadsheet"
+      ],
+      "invoices_expected": 4,
+      "invoices_predicted": 4,
+      "invoices_matched": 4,
+      "comparisons": [
+        {
+          "gold_invoice_number": "IN-2025-88999",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "SI-2024-86437",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "IN-2025-1688",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "SI-2025-59220",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "register_us.csv",
+      "category": "csv",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.603,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 11,
+        "extract": 21,
+        "validate": 17,
+        "index": 515
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "spreadsheet"
+      ],
+      "invoices_expected": 5,
+      "invoices_predicted": 5,
+      "invoices_matched": 5,
+      "comparisons": [
+        {
+          "gold_invoice_number": "BILL-2024-81806",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "SI-2025-51368",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "IN-2024-68640",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "IN-2024-8471",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "SI-2025-16445",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "register_eu_semicolon_latin1.csv",
+      "category": "csv",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 0.592,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 11,
+        "extract": 17,
+        "validate": 8,
+        "index": 518
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "spreadsheet"
+      ],
+      "invoices_expected": 3,
+      "invoices_predicted": 3,
+      "invoices_matched": 3,
+      "comparisons": [
+        {
+          "gold_invoice_number": "INV-2024-7795",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "SI-2025-6076",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "BILL-2025-20103",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "zz_duplicate_of_digital_01.pdf",
+      "category": "duplicate",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 4.479,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 7,
+        "extract": 2590,
+        "validate": 8,
+        "index": 1825
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "llm"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "SI-2024-41570",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "DUPLICATE_INVOICE"
+          ],
+          "needs_review": true,
+          "planted_errors": [
+            "duplicate_invoice"
+          ],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "corrupt_truncated.pdf",
+      "category": "corrupted",
+      "expect": "failure_or_partial",
+      "outcome": "failed",
+      "error": "Corrupted or unreadable PDF: Failed to open file '/home/mahbub/task/ai_document_intelligence_system/backend/evaluation/.eval_storage/uploads/044.pdf' as type pdf.",
+      "seconds": 0.019,
+      "pages": null,
+      "stage_ms": {},
+      "ocr_mean_conf": null,
+      "extraction_methods": [],
+      "invoices_expected": 0,
+      "invoices_predicted": 0,
+      "invoices_matched": 0,
+      "comparisons": []
+    },
+    {
+      "file": "corrupt_garbage.pdf",
+      "category": "corrupted",
+      "expect": "failure",
+      "outcome": "failed",
+      "error": "Corrupted or unreadable PDF: Failed to open file '/home/mahbub/task/ai_document_intelligence_system/backend/evaluation/.eval_storage/uploads/045.pdf' as type pdf.",
+      "seconds": 0.011,
+      "pages": null,
+      "stage_ms": {},
+      "ocr_mean_conf": null,
+      "extraction_methods": [],
+      "invoices_expected": 0,
+      "invoices_predicted": 0,
+      "invoices_matched": 0,
+      "comparisons": []
+    },
+    {
+      "file": "corrupt_image.png",
+      "category": "corrupted",
+      "expect": "failure",
+      "outcome": "failed",
+      "error": "Corrupted or unreadable image: Truncated File Read",
+      "seconds": 0.014,
+      "pages": 1,
+      "stage_ms": {},
+      "ocr_mean_conf": null,
+      "extraction_methods": [],
+      "invoices_expected": 0,
+      "invoices_predicted": 0,
+      "invoices_matched": 0,
+      "comparisons": []
+    },
+    {
+      "file": "corrupt_workbook.xlsx",
+      "category": "corrupted",
+      "expect": "rejected",
+      "outcome": "rejected",
+      "reason": "File content does not match a supported xlsx format",
+      "seconds": 0.0
+    },
+    {
+      "file": "empty.csv",
+      "category": "corrupted",
+      "expect": "rejected",
+      "outcome": "rejected",
+      "reason": "File is empty",
+      "seconds": 0.0
+    },
+    {
+      "file": "pdf_renamed_as.png",
+      "category": "corrupted",
+      "expect": "rejected",
+      "outcome": "rejected",
+      "reason": "File content looks like PDF but the extension is '.png'",
+      "seconds": 0.0
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+Invoice Number,Invoice Date,Supplier,Customer,Description,Qty,Unit Price,Amount,Subtotal,Tax,Total,Currency
+INV-2024-14143,2024-08-25,TechNova Components Ltd,Stark Manufacturing,Freight charges - pallet,1,100.85,100.85,1962.32,98.12,2060.44,USD
+INV-2024-14143,2024-08-25,TechNova Components Ltd,Stark Manufacturing,Laser printer toner cartridge,1,89.7,89.7,1962.32,98.12,2060.44,USD
+INV-2024-14143,2024-08-25,TechNova Components Ltd,Stark Manufacturing,LED panel light 60x60,5,38.81,194.05,1962.32,98.12,2060.44,USD
+INV-2024-14143,2024-08-25,TechNova Components Ltd,Stark Manufacturing,Ergonomic office chair,5,207.2,1036.0,1962.32,98.12,2060.44,USD
+INV-2024-14143,2024-08-25,TechNova Components Ltd,Stark Manufacturing,Packaging boxes (bundle),12,28.95,347.4,1962.32,98.12,2060.44,USD
+INV-2024-14143,2024-08-25,TechNova Components Ltd,Stark Manufacturing,Cleaning supplies kit,1,45.16,45.16,1962.32,98.12,2060.44,USD
+INV-2024-14143,2024-08-25,TechNova Components Ltd,Stark Manufacturing,Frozen shrimp 10kg carton,1,149.16,149.16,1962.32,98.12,2060.44,USD
+INV-2025-39644,2024-06-07,Acme Industrial Supplies Ltd,Contoso Pharmaceuticals,Organic coffee beans 1kg,1,20.76,20.76,3593.85,179.69,3773.54,GBP
+INV-2025-39644,2024-06-07,Acme Industrial Supplies Ltd,Contoso Pharmaceuticals,CNC machining - part A12,25,74.48,1862.0,3593.85,179.69,3773.54,GBP
+INV-2025-39644,2024-06-07,Acme Industrial Supplies Ltd,Contoso Pharmaceuticals,Cotton fabric roll 50m,5,282.13,1410.65,3593.85,179.69,3773.54,GBP
+INV-2025-39644,2024-06-07,Acme Industrial Supplies Ltd,Contoso Pharmaceuticals,Packaging boxes (bundle),4,22.65,90.6,3593.85,179.69,3773.54,GBP
+INV-2025-39644,2024-06-07,Acme Industrial Supplies Ltd,Contoso Pharmaceuticals,A4 copy paper (ream),2,4.29,8.58,3593.85,179.69,3773.54,GBP
+INV-2025-39644,2024-06-07,Acme Industrial Supplies Ltd,Contoso Pharmaceuticals,Ergonomic office chair,1,201.26,201.26,3593.85,179.69,3773.54,GBP
+BILL-2025-14445,2024-01-04,Delta Engineering Services,,Cleaning supplies kit,2,44.18,88.36,1440.98,288.2,1729.18,GBP
+BILL-2025-14445,2024-01-04,Delta Engineering Services,,Steel bolts M8 x 40 (box of 100),1,13.1,13.1,1440.98,288.2,1729.18,GBP
+BILL-2025-14445,2024-01-04,Delta Engineering Services,,Ergonomic office chair,3,192.58,577.74,1440.98,288.2,1729.18,GBP
+BILL-2025-14445,2024-01-04,Delta Engineering Services,,Cotton fabric roll 50m,2,380.89,761.78,1440.98,288.2,1729.18,GBP
+BILL-2025-80115,2025-01-11,Bengal Textiles Pvt Ltd,Globex Corporation,Steel bolts M8 x 40 (box of 100),4,14.33,57.32,67.14,13.43,80.57,CAD
+BILL-2025-80115,2025-01-11,Bengal Textiles Pvt Ltd,Globex Corporation,Industrial safety gloves,1,9.82,9.82,67.14,13.43,80.57,CAD

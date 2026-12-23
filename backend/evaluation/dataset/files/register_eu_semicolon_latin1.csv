@@ -1,0 +1,16 @@
+Invoice Number;Invoice Date;Supplier;Customer;Description;Qty;Unit Price;Amount;Subtotal;Tax;Total;Currency
+INV-2024-7795;2025-08-25;Müller Maschinenbau GmbH;Umbrella Retail Group;Hydraulic pump service;4;577,25;2309,00;3694,40;554,16;4248,56;EUR
+INV-2024-7795;2025-08-25;Müller Maschinenbau GmbH;Umbrella Retail Group;Cleaning supplies kit;1;47,29;47,29;3694,40;554,16;4248,56;EUR
+INV-2024-7795;2025-08-25;Müller Maschinenbau GmbH;Umbrella Retail Group;CNC machining - part A12;12;91,83;1101,96;3694,40;554,16;4248,56;EUR
+INV-2024-7795;2025-08-25;Müller Maschinenbau GmbH;Umbrella Retail Group;Freight charges - pallet;1;142,43;142,43;3694,40;554,16;4248,56;EUR
+INV-2024-7795;2025-08-25;Müller Maschinenbau GmbH;Umbrella Retail Group;Organic coffee beans 1kg;2;20,81;41,62;3694,40;554,16;4248,56;EUR
+INV-2024-7795;2025-08-25;Müller Maschinenbau GmbH;Umbrella Retail Group;A4 copy paper (ream);10;5,21;52,10;3694,40;554,16;4248,56;EUR
+SI-2025-6076;2025-07-26;Müller Maschinenbau GmbH;Wayne Enterprises;LED panel light 60x60;12;26,33;315,96;1979,96;99,00;2078,96;EUR
+SI-2025-6076;2025-07-26;Müller Maschinenbau GmbH;Wayne Enterprises;Hydraulic pump service;4;412,28;1649,12;1979,96;99,00;2078,96;EUR
+SI-2025-6076;2025-07-26;Müller Maschinenbau GmbH;Wayne Enterprises;A4 copy paper (ream);3;4,96;14,88;1979,96;99,00;2078,96;EUR
+BILL-2025-20103;2025-09-08;Müller Maschinenbau GmbH;Prime Mart Bangladesh Ltd;Organic coffee beans 1kg;1;15,82;15,82;3401,12;510,17;3911,29;EUR
+BILL-2025-20103;2025-09-08;Müller Maschinenbau GmbH;Prime Mart Bangladesh Ltd;Freight charges - pallet;12;98,58;1182,96;3401,12;510,17;3911,29;EUR
+BILL-2025-20103;2025-09-08;Müller Maschinenbau GmbH;Prime Mart Bangladesh Ltd;Hydraulic pump service;4;396,04;1584,16;3401,12;510,17;3911,29;EUR
+BILL-2025-20103;2025-09-08;Müller Maschinenbau GmbH;Prime Mart Bangladesh Ltd;Consulting hours;4;84,92;339,68;3401,12;510,17;3911,29;EUR
+BILL-2025-20103;2025-09-08;Müller Maschinenbau GmbH;Prime Mart Bangladesh Ltd;A4 copy paper (ream);1;4,80;4,80;3401,12;510,17;3911,29;EUR
+BILL-2025-20103;2025-09-08;Müller Maschinenbau GmbH;Prime Mart Bangladesh Ltd;LED panel light 60x60;10;27,37;273,70;3401,12;510,17;3911,29;EUR

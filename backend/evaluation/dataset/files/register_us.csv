@@ -1,0 +1,19 @@
+Invoice Number,Invoice Date,Supplier,Customer,Description,Qty,Unit Price,Amount,Subtotal,Tax,Total,Currency
+BILL-2024-81806,2025-01-16,Northwind Traders Inc,Prime Mart Bangladesh Ltd,Diesel generator rental (day),1,272.23,272.23,297.09,22.28,319.37,GBP
+BILL-2024-81806,2025-01-16,Northwind Traders Inc,Prime Mart Bangladesh Ltd,Steel bolts M8 x 40 (box of 100),2,12.43,24.86,297.09,22.28,319.37,GBP
+SI-2025-51368,2025-04-30,Bengal Textiles Pvt Ltd,,Diesel generator rental (day),3,227.41,682.23,784.47,39.22,823.69,GBP
+SI-2025-51368,2025-04-30,Bengal Textiles Pvt Ltd,,Laser printer toner cartridge,1,102.24,102.24,784.47,39.22,823.69,GBP
+IN-2024-68640,2024-04-07,Sunrise Office Solutions LLC,,Software license (annual),2,1186.81,2373.62,10361.53,2072.31,12433.84,USD
+IN-2024-68640,2024-04-07,Sunrise Office Solutions LLC,,Packaging boxes (bundle),1,25.75,25.75,10361.53,2072.31,12433.84,USD
+IN-2024-68640,2024-04-07,Sunrise Office Solutions LLC,,Laser printer toner cartridge,25,108.31,2707.75,10361.53,2072.31,12433.84,USD
+IN-2024-68640,2024-04-07,Sunrise Office Solutions LLC,,CNC machining - part A12,1,85.25,85.25,10361.53,2072.31,12433.84,USD
+IN-2024-68640,2024-04-07,Sunrise Office Solutions LLC,,Consulting hours,3,102.45,307.35,10361.53,2072.31,12433.84,USD
+IN-2024-68640,2024-04-07,Sunrise Office Solutions LLC,,Cotton fabric roll 50m,12,390.55,4686.6,10361.53,2072.31,12433.84,USD
+IN-2024-68640,2024-04-07,Sunrise Office Solutions LLC,,Frozen shrimp 10kg carton,1,175.21,175.21,10361.53,2072.31,12433.84,USD
+IN-2024-8471,2024-08-07,Bengal Textiles Pvt Ltd,Soylent Foods Inc,Network switch 24-port,1,282.59,282.59,731.39,109.71,841.1,EUR
+IN-2024-8471,2024-08-07,Bengal Textiles Pvt Ltd,Soylent Foods Inc,LED panel light 60x60,1,37.42,37.42,731.39,109.71,841.1,EUR
+IN-2024-8471,2024-08-07,Bengal Textiles Pvt Ltd,Soylent Foods Inc,Frozen shrimp 10kg carton,2,153.78,307.56,731.39,109.71,841.1,EUR
+IN-2024-8471,2024-08-07,Bengal Textiles Pvt Ltd,Soylent Foods Inc,Laser printer toner cartridge,1,103.82,103.82,731.39,109.71,841.1,EUR
+SI-2025-16445,2024-07-02,Northwind Traders Inc,Soylent Foods Inc,Hydraulic pump service,25,521.27,13031.75,13431.45,2014.72,15446.17,GBP
+SI-2025-16445,2024-07-02,Northwind Traders Inc,Soylent Foods Inc,LED panel light 60x60,1,37.8,37.8,13431.45,2014.72,15446.17,GBP
+SI-2025-16445,2024-07-02,Northwind Traders Inc,Soylent Foods Inc,Laser printer toner cartridge,5,72.38,361.9,13431.45,2014.72,15446.17,GBP

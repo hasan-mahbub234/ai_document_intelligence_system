@@ -1,0 +1,12 @@
+Invoice Number;Invoice Date;Supplier;Customer;Description;Qty;Unit Price;Amount;Subtotal;Tax;Total;Currency
+INV-2025-10194;2024-07-12;Müller Maschinenbau GmbH;Globex Corporation;CNC machining - part A12;1;76,77;76,77;76,77;5,76;82,53;EUR
+BILL-2025-50627;2024-01-25;Müller Maschinenbau GmbH;Vandelay Industries;Consulting hours;1;84,41;84,41;2003,54;200,35;2203,89;EUR
+BILL-2025-50627;2024-01-25;Müller Maschinenbau GmbH;Vandelay Industries;Laser printer toner cartridge;5;83,82;419,10;2003,54;200,35;2203,89;EUR
+BILL-2025-50627;2024-01-25;Müller Maschinenbau GmbH;Vandelay Industries;CNC machining - part A12;5;78,65;393,25;2003,54;200,35;2203,89;EUR
+BILL-2025-50627;2024-01-25;Müller Maschinenbau GmbH;Vandelay Industries;Network switch 24-port;3;264,98;794,94;2003,54;200,35;2203,89;EUR
+BILL-2025-50627;2024-01-25;Müller Maschinenbau GmbH;Vandelay Industries;Organic coffee beans 1kg;1;16,34;16,34;2003,54;200,35;2203,89;EUR
+BILL-2025-50627;2024-01-25;Müller Maschinenbau GmbH;Vandelay Industries;Packaging boxes (bundle);10;29,55;295,50;2003,54;200,35;2203,89;EUR
+SI-2024-28975;2025-07-23;Müller Maschinenbau GmbH;;Diesel generator rental (day);1;286,02;286,02;552,54;55,25;607,79;EUR
+SI-2024-28975;2025-07-23;Müller Maschinenbau GmbH;;Organic coffee beans 1kg;2;22,34;44,68;552,54;55,25;607,79;EUR
+SI-2024-28975;2025-07-23;Müller Maschinenbau GmbH;;Packaging boxes (bundle);5;28,76;143,80;552,54;55,25;607,79;EUR
+SI-2024-28975;2025-07-23;Müller Maschinenbau GmbH;;Laser printer toner cartridge;1;78,04;78,04;552,54;55,25;607,79;EUR

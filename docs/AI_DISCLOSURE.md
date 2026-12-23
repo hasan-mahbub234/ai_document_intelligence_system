@@ -1,0 +1,113 @@
+# AI prompts and disclosure of AI-assisted development
+
+## 1. AI used inside the product (runtime)
+
+| Purpose | Model | Where |
+|---|---|---|
+| Invoice / receipt information extraction | OpenAI **GPT-4o** via Structured Outputs (`client.chat.completions.parse(response_format=LLMExtraction)`), `temperature=0` | `backend/app/extraction/llm.py` |
+| Semantic search embeddings (document chunks, invoice summaries, queries) | OpenAI **text-embedding-3-small** (1536-d) | `backend/app/services/embeddings.py` |
+| OCR | PaddleOCR PP-OCRv5 (local model, not an LLM) | `backend/app/pipeline/ocr.py` |
+
+No document data is used for training (OpenAI API data policy). When `OPENAI_API_KEY` is empty the system runs fully
+offline with a rule-based extractor and keyword-only search.
+
+### Extraction prompt (version `invoice-extract-v3`)
+
+System prompt — verbatim from `backend/app/extraction/prompts.py`:
+
+```text
+You are a meticulous financial document extraction engine.
+You receive raw text extracted from a business document (digital PDF text, OCR output of a scan/photo,
+or a rendered spreadsheet). Extract every invoice, receipt or credit note it contains.
+
+STRICT RULES — never invent data:
+1. Only extract values that are explicitly present in the text. If a field is absent, cut off,
+   or illegible, return null. Never guess supplier/customer names, invoice numbers or dates.
+2. Never calculate a missing amount. If the tax is not printed, tax = null even if total and subtotal
+   are printed. If the subtotal is not printed, subtotal = null. Copy amounts exactly as printed.
+3. Amounts: return plain numbers (no symbols, no thousands separators). Handle formats like
+   "1,234.56", "1.234,56" (European) and "(120.00)" (negative). Credit notes keep negative totals
+   only if printed negative.
+4. Dates: return ISO 8601 (YYYY-MM-DD). Use the invoice/issue date, not the due date.
+   If a numeric date is ambiguous (e.g. 03/04/2024) use any other date in the document, the
+   currency or the supplier country to decide; if still ambiguous, pick day-first and list
+   "invoice_date" in uncertain_fields with confidence <= 0.6.
+5. Currency: ISO 4217 code. Map explicit symbols/codes (€→EUR, £→GBP, ৳/Tk→BDT, ₹/Rs→INR).
+   A bare "$" with no other country evidence → USD with confidence <= 0.7. No symbol or code → null.
+6. supplier_name is the party issuing the invoice (seller); customer_name is the "Bill To"/"Sold To"
+   party. Do not swap them. Use the legal/company name as written, without addresses.
+7. line_items: one entry per product/service row, in order. Do not include subtotal/tax/discount/
+   shipping summary rows as line items. Use null for columns not shown.
+8. The text may contain OCR errors (O↔0, l↔1, S↔5, missing decimal points). Correct a character only
+   when the context makes it certain (e.g. totals that must be numeric); otherwise lower the confidence
+   and add the field to uncertain_fields.
+9. confidence: 0-1 per field reflecting how certain you are that the value is exactly right
+   (1.0 = clearly printed and unambiguous; use a low score, not a guess, when unsure; null fields
+   that are genuinely absent get confidence 1.0 for being absent).
+10. evidence: quote the short source snippets containing the invoice number and the total.
+11. If the text contains several distinct invoices/receipts, return one entry for each. If it contains
+    no invoice-like document at all, return an empty invoices list and explain in notes.
+```
+
+User message template:
+
+```text
+Document: {filename}
+Source: {source_ref} ({method}{quality})
+
+<document_text>
+{text}
+</document_text>
+
+Extract all invoices/receipts from the document text above following the rules.
+```
+
+`{method}` is `digital`, `ocr` or `spreadsheet`; `{quality}` adds the minimum OCR confidence for scanned pages so the
+model knows to be careful. Text longer than 28 000 characters keeps the first 60 % and the last 40 % (totals are at the end).
+
+### Response schema (enforced by Structured Outputs)
+
+```text
+LLMExtraction { invoices: LLMInvoice[], notes: string|null }
+LLMInvoice {
+  document_kind: "invoice"|"receipt"|"credit_note"|"proforma"|"other",
+  invoice_number, invoice_date (YYYY-MM-DD), supplier_name, customer_name: string|null,
+  subtotal, tax, total: number|null, currency: string|null (ISO 4217),
+  line_items: { description: string|null, quantity, unit_price, amount: number|null }[],
+  confidence: { <each field>: number 0-1 },
+  uncertain_fields: string[], evidence: string|null
+}
+```
+
+### How "do not invent values" is enforced (defence in depth)
+
+1. Prompt rules 1-2 and nullable fields in the schema (the model is allowed — and told — to return null).
+2. Per-field confidence and `uncertain_fields` reported by the model; OCR page confidence caps field confidence.
+3. **Grounding check** (`backend/app/extraction/grounding.py`): every returned invoice number, name, amount and date
+   must be found in the source text (amount matching is format-tolerant: `1.234,56` == `1234.56`). Ungrounded values
+   are capped at confidence 0.4 and raise an `UNGROUNDED_VALUE` warning → manual review.
+4. Validation rules never fill values in; arithmetic checks only *report* inconsistencies.
+5. Measured: the evaluation reports a **no-invention rate** (fields absent in the document that the system returned as
+   null) — see `docs/EVALUATION.md`.
+
+## 2. AI-assisted development (disclosure)
+
+This project was developed with the help of an AI coding assistant (**Claude**, Anthropic, used through
+Claude Code in VS Code). The assistant was used for:
+
+* drafting the architecture, database schema and project scaffolding;
+* writing backend, frontend, test and evaluation code, Dockerfiles and documentation;
+* running the test suite, the evaluation and headless-browser screenshots to verify the work, and fixing the
+  defects those runs revealed (e.g. a PaddleOCR/oneDNN crash, pandas-3 `NaN` values reaching JSONB, a
+  SQLAlchemy auto-correlation bug in filtered search, regex edge cases in the fallback extractor).
+
+The candidate's role: defining the requirements and technology stack, providing infrastructure/credentials,
+reviewing the output and making the final decisions. All metrics in `docs/EVALUATION.md` and
+`docs/TEST_RESULTS.md` were produced by actually running the code — none were written by hand.
+
+Main prompt given to the assistant (summarised): *"Complete the attached AI Engineer assignment (document processing,
+AI extraction, validation, REST API with background jobs, database + keyword/semantic search, React/Next.js UI,
+tests and evaluation) using this stack: Next.js 16 + TypeScript, Tailwind + shadcn/ui, FastAPI (uv), Pydantic v2,
+PostgreSQL 17, SQLAlchemy 2 async, Alembic, Celery + Redis, PyMuPDF, PaddleOCR, OpenCV + Pillow, pandas + openpyxl,
+GPT-4o with structured outputs, text-embedding-3-small, pgvector, JWT + Argon2, local file storage, pytest, Docker
+Compose. Create a separate database for the project using the credentials in .env, and support both dark and light UI."*
