@@ -1,0 +1,3508 @@
+{
+  "summary": {
+    "headline": {
+      "documents_evaluated": 49,
+      "valid_documents": 43,
+      "invalid_documents": 6,
+      "document_success_rate": 1.0,
+      "document_failure_rate": 0.0,
+      "invalid_documents_correctly_handled": 1.0,
+      "invoice_detection_recall": 1.0,
+      "invoice_detection_precision": 1.0,
+      "field_accuracy_micro": 0.8852739726027398,
+      "invoice_all_fields_correct": 0.410958904109589,
+      "line_item_count_accuracy": 0.3287671232876712,
+      "line_item_amount_f1": 0.3287671232876712,
+      "no_invention_rate": 1.0,
+      "planted_error_detection_rate": 0.5,
+      "clean_invoices_flagged_for_review": 0.7681159420289855,
+      "mean_seconds_per_document": 6.659488372093024,
+      "p50_seconds_per_document": 0.127,
+      "p95_seconds_per_document": 15.8378,
+      "seconds_per_page": 5.113535714285715,
+      "total_wall_seconds": 286.8829745109997,
+      "ocr_model_load_seconds": 1.7416924529989046
+    },
+    "field_accuracy": {
+      "invoice_number": 0.863013698630137,
+      "invoice_date": 0.9178082191780822,
+      "supplier_name": 0.6712328767123288,
+      "customer_name": 0.6301369863013698,
+      "subtotal": 1.0,
+      "tax": 1.0,
+      "total": 1.0,
+      "currency": 1.0
+    },
+    "stage_ms_total": {
+      "parse": 147377,
+      "extract": 958,
+      "validate": 549,
+      "ocr": 135512
+    },
+    "by_category": {
+      "csv": {
+        "files": 2,
+        "ok": 2,
+        "inv_exp": 8,
+        "inv_match": 8,
+        "fields": [
+          64,
+          64
+        ],
+        "all": [
+          8,
+          8
+        ],
+        "mean_seconds": 0.128
+      },
+      "digital_pdf": {
+        "files": 12,
+        "ok": 12,
+        "inv_exp": 12,
+        "inv_match": 12,
+        "fields": [
+          87,
+          96
+        ],
+        "all": [
+          4,
+          12
+        ],
+        "mean_seconds": 0.08358333333333333
+      },
+      "digital_pdf_planted_error": {
+        "files": 3,
+        "ok": 3,
+        "inv_exp": 3,
+        "inv_match": 3,
+        "fields": [
+          21,
+          24
+        ],
+        "all": [
+          0,
+          3
+        ],
+        "mean_seconds": 0.052
+      },
+      "duplicate": {
+        "files": 1,
+        "ok": 1,
+        "inv_exp": 1,
+        "inv_match": 1,
+        "fields": [
+          7,
+          8
+        ],
+        "all": [
+          0,
+          1
+        ],
+        "mean_seconds": 0.079
+      },
+      "image_heavy": {
+        "files": 1,
+        "ok": 1,
+        "inv_exp": 1,
+        "inv_match": 1,
+        "fields": [
+          4,
+          8
+        ],
+        "all": [
+          0,
+          1
+        ],
+        "mean_seconds": 12.389
+      },
+      "image_light": {
+        "files": 3,
+        "ok": 3,
+        "inv_exp": 3,
+        "inv_match": 3,
+        "fields": [
+          21,
+          24
+        ],
+        "all": [
+          0,
+          3
+        ],
+        "mean_seconds": 14.337333333333333
+      },
+      "image_lowres": {
+        "files": 2,
+        "ok": 2,
+        "inv_exp": 2,
+        "inv_match": 2,
+        "fields": [
+          12,
+          16
+        ],
+        "all": [
+          0,
+          2
+        ],
+        "mean_seconds": 14.714
+      },
+      "image_medium": {
+        "files": 2,
+        "ok": 2,
+        "inv_exp": 2,
+        "inv_match": 2,
+        "fields": [
+          14,
+          16
+        ],
+        "all": [
+          0,
+          2
+        ],
+        "mean_seconds": 11.2375
+      },
+      "image_multipage_tiff": {
+        "files": 1,
+        "ok": 1,
+        "inv_exp": 2,
+        "inv_match": 2,
+        "fields": [
+          12,
+          16
+        ],
+        "all": [
+          0,
+          2
+        ],
+        "mean_seconds": 25.382
+      },
+      "image_none": {
+        "files": 1,
+        "ok": 1,
+        "inv_exp": 1,
+        "inv_match": 1,
+        "fields": [
+          6,
+          8
+        ],
+        "all": [
+          0,
+          1
+        ],
+        "mean_seconds": 15.237
+      },
+      "multi_invoice_pdf": {
+        "files": 2,
+        "ok": 2,
+        "inv_exp": 10,
+        "inv_match": 10,
+        "fields": [
+          71,
+          80
+        ],
+        "all": [
+          1,
+          10
+        ],
+        "mean_seconds": 0.10200000000000001
+      },
+      "scanned_pdf_heavy": {
+        "files": 2,
+        "ok": 2,
+        "inv_exp": 2,
+        "inv_match": 2,
+        "fields": [
+          13,
+          16
+        ],
+        "all": [
+          0,
+          2
+        ],
+        "mean_seconds": 11.399000000000001
+      },
+      "scanned_pdf_light": {
+        "files": 2,
+        "ok": 2,
+        "inv_exp": 2,
+        "inv_match": 2,
+        "fields": [
+          11,
+          16
+        ],
+        "all": [
+          0,
+          2
+        ],
+        "mean_seconds": 13.9175
+      },
+      "scanned_pdf_medium": {
+        "files": 4,
+        "ok": 4,
+        "inv_exp": 6,
+        "inv_match": 6,
+        "fields": [
+          38,
+          48
+        ],
+        "all": [
+          1,
+          6
+        ],
+        "mean_seconds": 21.37925
+      },
+      "xls_register": {
+        "files": 1,
+        "ok": 1,
+        "inv_exp": 4,
+        "inv_match": 4,
+        "fields": [
+          32,
+          32
+        ],
+        "all": [
+          4,
+          4
+        ],
+        "mean_seconds": 0.127
+      },
+      "xlsx_form": {
+        "files": 2,
+        "ok": 2,
+        "inv_exp": 2,
+        "inv_match": 2,
+        "fields": [
+          8,
+          16
+        ],
+        "all": [
+          0,
+          2
+        ],
+        "mean_seconds": 0.078
+      },
+      "xlsx_register": {
+        "files": 2,
+        "ok": 2,
+        "inv_exp": 12,
+        "inv_match": 12,
+        "fields": [
+          96,
+          96
+        ],
+        "all": [
+          12,
+          12
+        ],
+        "mean_seconds": 0.152
+      }
+    },
+    "environment": {
+      "date": "2026-12-26T06:35:32+00:00",
+      "llm": "disabled (heuristic)",
+      "embeddings": "disabled",
+      "ocr": "PaddleOCR 3 (PP-OCRv5 mobile det + en rec), CPU",
+      "python": "3.12.16",
+      "machine": "x86_64 \u00b7 4 CPU threads \u00b7 Linux",
+      "mode": "in-process pipeline, one document at a time"
+    },
+    "counts": {
+      "planted_errors": 4,
+      "planted_detected": 2,
+      "clean_invoices": 69,
+      "expected_invoices": 73,
+      "matched_invoices": 73,
+      "predicted_invoices": 73,
+      "null_gold_fields": 19
+    }
+  },
+  "files": [
+    {
+      "file": "digital_01_classic_usd.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.44,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 13,
+        "extract": 368,
+        "validate": 11
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "SI-2024-41570",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "customer_name": {
+              "pred": "Invoice Date: 12/28/2024",
+              "gold": "Prime Mart Bangladesh Ltd"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_02_modern_eur.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.053,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 9,
+        "extract": 6,
+        "validate": 7
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "BILL-2024-43661",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": false,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "supplier_name": {
+              "pred": "Pacific Coast Logistics Co                                                             TAX INVOICE",
+              "gold": "Pacific Coast Logistics Co"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_03_receipt_gbp.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.042,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 6,
+        "extract": 5,
+        "validate": 5
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "IN-2025-48934",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD",
+            "TOTAL_MISMATCH"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_04_classic_bdt.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.046,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 6,
+        "extract": 5,
+        "validate": 6
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "IN-2024-13843",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "customer_name": {
+              "pred": "Invoice Date: 2024-12-05",
+              "gold": "Umbrella Retail Group"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_05_modern_cad.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.05,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 7,
+        "extract": 6,
+        "validate": 7
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "INV-2025-40649",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": false,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "supplier_name": {
+              "pred": "Bengal Textiles Pvt Ltd                                                                TAX INVOICE",
+              "gold": "Bengal Textiles Pvt Ltd"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD",
+            "TOTAL_MISMATCH"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_06_receipt_usd.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.049,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 7,
+        "extract": 6,
+        "validate": 6
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "INV-2024-31966",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD",
+            "TOTAL_MISMATCH"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_07_classic_eur.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.054,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 9,
+        "extract": 6,
+        "validate": 6
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "IN-2025-42112",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "customer_name": {
+              "pred": "Invoice Date: 17.04.2025",
+              "gold": "Wayne Enterprises"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_08_modern_gbp.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.053,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 7,
+        "extract": 6,
+        "validate": 7
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "SI-2024-29073",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": false,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "supplier_name": {
+              "pred": "TechNova Components Ltd                                                                TAX INVOICE",
+              "gold": "TechNova Components Ltd"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD",
+            "TOTAL_MISMATCH"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_09_receipt_bdt.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.053,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 7,
+        "extract": 6,
+        "validate": 8
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "INV-2024-23931",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_10_classic_cad.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.047,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 7,
+        "extract": 5,
+        "validate": 6
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "BILL-2025-84449",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": false,
+            "supplier_name": true,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_date": {
+              "pred": "2024-02-05",
+              "gold": "2024-05-02"
+            },
+            "customer_name": {
+              "pred": "Invoice Date: 05/02/2024",
+              "gold": "Umbrella Retail Group"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_11_modern_usd.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.053,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 7,
+        "extract": 6,
+        "validate": 8
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "INV-2025-72225",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": false,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "supplier_name": {
+              "pred": "Northwind Traders Inc                                                                  TAX INVOICE",
+              "gold": "Northwind Traders Inc"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_12_receipt_eur.pdf",
+      "category": "digital_pdf",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.063,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 10,
+        "extract": 7,
+        "validate": 7
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "IN-2025-37230",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_error_total_mismatch.pdf",
+      "category": "digital_pdf_planted_error",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.054,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 8,
+        "extract": 6,
+        "validate": 7
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "BILL-2025-86347",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "customer_name": {
+              "pred": "Invoice Date: February 25, 2024",
+              "gold": "Stark Manufacturing"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD",
+            "TOTAL_MISMATCH"
+          ],
+          "needs_review": true,
+          "planted_errors": [
+            "total_mismatch"
+          ],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_error_line_items_mismatch.pdf",
+      "category": "digital_pdf_planted_error",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.05,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 7,
+        "extract": 7,
+        "validate": 6
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "IN-2024-56511",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "customer_name": {
+              "pred": "Invoice Date: March 06, 2024",
+              "gold": "Contoso Pharmaceuticals"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [
+            "line_items_mismatch"
+          ],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "digital_error_missing_invoice_number.pdf",
+      "category": "digital_pdf_planted_error",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.052,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 7,
+        "extract": 6,
+        "validate": 7
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": null,
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "customer_name": {
+              "pred": "Invoice Date: 08/30/2025",
+              "gold": "Soylent Foods Inc"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [
+            "missing_invoice_number"
+          ],
+          "null_fields_gold": [
+            "invoice_number"
+          ],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "multi_4_invoices_5_pages.pdf",
+      "category": "multi_invoice_pdf",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.082,
+      "pages": 5,
+      "stage_ms": {
+        "parse": 15,
+        "extract": 11,
+        "validate": 23
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 4,
+      "invoices_predicted": 4,
+      "invoices_matched": 4,
+      "comparisons": [
+        {
+          "gold_invoice_number": "SI-2024-17459",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "customer_name": {
+              "pred": "Invoice Date: 15/05/2024",
+              "gold": "Umbrella Retail Group"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD",
+            "TOTAL_MISMATCH"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "IN-2025-94437",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": false,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "supplier_name": {
+              "pred": "M\u00fcller Maschinenbau GmbH                                                               TAX INVOICE",
+              "gold": "M\u00fcller Maschinenbau GmbH"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "IN-2024-58622",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "INV-2024-88955",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "customer_name": {
+              "pred": "Invoice Date: November 04, 2025",
+              "gold": "Vandelay Industries"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "multi_6_invoices.pdf",
+      "category": "multi_invoice_pdf",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.122,
+      "pages": 6,
+      "stage_ms": {
+        "parse": 25,
+        "extract": 25,
+        "validate": 36
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 6,
+      "invoices_predicted": 6,
+      "invoices_matched": 6,
+      "comparisons": [
+        {
+          "gold_invoice_number": "BILL-2025-46255",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "customer_name": {
+              "pred": "Invoice Date: 2025-07-06",
+              "gold": "Umbrella Retail Group"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD",
+            "TOTAL_MISMATCH"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "INV-2025-48229",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "customer_name": {
+              "pred": "Invoice Date: 2025-01-07",
+              "gold": "Soylent Foods Inc"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "BILL-2024-49456",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "customer_name": {
+              "pred": "Invoice Date: March 18, 2024",
+              "gold": "Prime Mart Bangladesh Ltd"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "BILL-2024-21339",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "customer_name": {
+              "pred": "Invoice Date: August 31, 2024",
+              "gold": "Globex Corporation"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "INV-2025-32755",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "customer_name": {
+              "pred": "Invoice Date: September 29, 2024",
+              "gold": "Hooli Cloud Services"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "SI-2024-92925",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "customer_name": {
+              "pred": "Invoice Date: 2024-06-14",
+              "gold": "Stark Manufacturing"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "scanned_01_light.pdf",
+      "category": "scanned_pdf_light",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 14.291,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 3,
+        "ocr": 14226,
+        "extract": 7,
+        "validate": 8
+      },
+      "ocr_mean_conf": 0.9874,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "SI-2025-59302",
+          "matched": true,
+          "fields": {
+            "invoice_number": false,
+            "invoice_date": true,
+            "supplier_name": false,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_number": {
+              "pred": "Sl-2025-59302",
+              "gold": "SI-2025-59302"
+            },
+            "supplier_name": {
+              "pred": "Unit 9, Science Park, Cambridge CB4 OWS, UK",
+              "gold": "TechNova Components Ltd"
+            },
+            "customer_name": {
+              "pred": "Invoice Date: 10/06/2024",
+              "gold": "Contoso Pharmaceuticals"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "scanned_02_light.pdf",
+      "category": "scanned_pdf_light",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 13.544,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 5,
+        "ocr": 13468,
+        "extract": 7,
+        "validate": 9
+      },
+      "ocr_mean_conf": 0.993,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "SI-2025-95448",
+          "matched": true,
+          "fields": {
+            "invoice_number": false,
+            "invoice_date": true,
+            "supplier_name": false,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_number": {
+              "pred": "Sl-2025-95448",
+              "gold": "SI-2025-95448"
+            },
+            "supplier_name": {
+              "pred": "Blue Ocean Seafood Exports    TAX INVOICE",
+              "gold": "Blue Ocean Seafood Exports"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "scanned_03_medium.pdf",
+      "category": "scanned_pdf_medium",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 14.496,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 4,
+        "ocr": 14416,
+        "extract": 15,
+        "validate": 10
+      },
+      "ocr_mean_conf": 0.9904,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "IN-2024-75488",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD",
+            "TOTAL_MISMATCH"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "scanned_04_medium.pdf",
+      "category": "scanned_pdf_medium",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 15.001,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 5,
+        "ocr": 14920,
+        "extract": 16,
+        "validate": 10
+      },
+      "ocr_mean_conf": 0.9871,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "BILL-2024-21093",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": false,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "supplier_name": {
+              "pred": "Unit 9, Science Park, Cambridge CB4 OWS, UK",
+              "gold": "TechNova Components Ltd"
+            },
+            "customer_name": {
+              "pred": "Invoice Date: 2025-05-29",
+              "gold": "Stark Manufacturing"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "scanned_05_medium.pdf",
+      "category": "scanned_pdf_medium",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 15.32,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 5,
+        "ocr": 15237,
+        "extract": 8,
+        "validate": 10
+      },
+      "ocr_mean_conf": 0.9927,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "IN-2024-15189",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": false,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "supplier_name": {
+              "pred": "TechNova Components Ltd    TAX INVOICE",
+              "gold": "TechNova Components Ltd"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "scanned_06_heavy.pdf",
+      "category": "scanned_pdf_heavy",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 11.148,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 6,
+        "ocr": 11072,
+        "extract": 7,
+        "validate": 9
+      },
+      "ocr_mean_conf": 0.9912,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "SI-2024-63532",
+          "matched": true,
+          "fields": {
+            "invoice_number": false,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_number": {
+              "pred": "Sl-2024-63532",
+              "gold": "SI-2024-63532"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "scanned_07_heavy.pdf",
+      "category": "scanned_pdf_heavy",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 11.65,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 5,
+        "ocr": 11571,
+        "extract": 14,
+        "validate": 9
+      },
+      "ocr_mean_conf": 0.9914,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "IN-2025-20526",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": false,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "supplier_name": {
+              "pred": "None",
+              "gold": "Sunrise Office Solutions LLC"
+            },
+            "customer_name": {
+              "pred": "Invoice Date: July 08, 2025",
+              "gold": "Initech Systems Ltd"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "scanned_multi_3_invoices.pdf",
+      "category": "scanned_pdf_medium",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 40.7,
+      "pages": 3,
+      "stage_ms": {
+        "parse": 6,
+        "ocr": 40602,
+        "extract": 17,
+        "validate": 23
+      },
+      "ocr_mean_conf": 0.9888,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 3,
+      "invoices_predicted": 3,
+      "invoices_matched": 3,
+      "comparisons": [
+        {
+          "gold_invoice_number": "INV-2024-66146",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": false,
+            "supplier_name": false,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_date": {
+              "pred": "2024-03-11",
+              "gold": "2024-11-03"
+            },
+            "supplier_name": {
+              "pred": "None",
+              "gold": "M\u00fcller Maschinenbau GmbH"
+            },
+            "customer_name": {
+              "pred": "Invoice Date: 11/03/2024",
+              "gold": "Hooli Cloud Services"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD",
+            "TOTAL_MISMATCH"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "IN-2024-76276",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": false,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "supplier_name": {
+              "pred": "3 Orchard Lane, Cork T12 X8Y2, Ireland",
+              "gold": "Greenleaf Organic Foods"
+            },
+            "customer_name": {
+              "pred": "Invoice Date: 2025-04-02",
+              "gold": "Stark Manufacturing"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "IN-2025-88741",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": false,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "supplier_name": {
+              "pred": "None",
+              "gold": "Delta Engineering Services"
+            },
+            "customer_name": {
+              "pred": "Invoice Date: March 23, 2024",
+              "gold": "Contoso Pharmaceuticals"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "image_01_none.png",
+      "category": "image_none",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 15.237,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 15171,
+        "extract": 7,
+        "validate": 8
+      },
+      "ocr_mean_conf": 0.9931,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "BILL-2024-64009",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": false,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "supplier_name": {
+              "pred": "None",
+              "gold": "M\u00fcller Maschinenbau GmbH"
+            },
+            "customer_name": {
+              "pred": "Invoice Date: May 18, 2024",
+              "gold": "Hooli Cloud Services"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "image_02_light.png",
+      "category": "image_light",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 15.091,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 14957,
+        "extract": 16,
+        "validate": 28
+      },
+      "ocr_mean_conf": 0.9888,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "INV-2024-65101",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": false,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "supplier_name": {
+              "pred": "Greenleaf Organic Foods    TAX INVOICE",
+              "gold": "Greenleaf Organic Foods"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD",
+            "TOTAL_MISMATCH"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "image_03_medium.png",
+      "category": "image_medium",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 10.815,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 10724,
+        "extract": 7,
+        "validate": 9
+      },
+      "ocr_mean_conf": 0.9855,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "SI-2024-8308",
+          "matched": true,
+          "fields": {
+            "invoice_number": false,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_number": {
+              "pred": "Sl-2024-8308",
+              "gold": "SI-2024-8308"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "image_04_light_lowres.png",
+      "category": "image_lowres",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 15.332,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 15264,
+        "extract": 9,
+        "validate": 10
+      },
+      "ocr_mean_conf": 0.9835,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "SI-2024-59283",
+          "matched": true,
+          "fields": {
+            "invoice_number": false,
+            "invoice_date": true,
+            "supplier_name": false,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_number": {
+              "pred": "Sl-2024-59283",
+              "gold": "SI-2024-59283"
+            },
+            "supplier_name": {
+              "pred": "3 Orchard Lane, Cork T12 X8Y2, Ireland",
+              "gold": "Greenleaf Organic Foods"
+            },
+            "customer_name": {
+              "pred": "Invoice Date: 01.11.2024",
+              "gold": "Hooli Cloud Services"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "image_05_light.jpg",
+      "category": "image_light",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 12.027,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 11961,
+        "extract": 11,
+        "validate": 10
+      },
+      "ocr_mean_conf": 0.9899,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "BILL-2024-99215",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": false,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "supplier_name": {
+              "pred": "Acme Industrial Supplies Ltd    TAX INVOICE",
+              "gold": "Acme Industrial Supplies Ltd"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "image_06_medium.jpg",
+      "category": "image_medium",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 11.66,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 11524,
+        "extract": 20,
+        "validate": 29
+      },
+      "ocr_mean_conf": 0.9907,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "IN-2025-57304",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": false,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_date": {
+              "pred": "2024-04-09",
+              "gold": "2024-09-04"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "image_07_heavy.jpg",
+      "category": "image_heavy",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 12.389,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 12301,
+        "extract": 14,
+        "validate": 9
+      },
+      "ocr_mean_conf": 0.9893,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "SI-2025-10712",
+          "matched": true,
+          "fields": {
+            "invoice_number": false,
+            "invoice_date": false,
+            "supplier_name": false,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_number": {
+              "pred": "Sl-2025-10712",
+              "gold": "SI-2025-10712"
+            },
+            "invoice_date": {
+              "pred": "2024-07-02",
+              "gold": "2024-02-07"
+            },
+            "supplier_name": {
+              "pred": "Unit 9, Science Park, Cambridge CB4 OWS, UK",
+              "gold": "TechNova Components Ltd"
+            },
+            "customer_name": {
+              "pred": "Invoice Date: 02/07/2024",
+              "gold": "Hooli Cloud Services"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "image_08_medium_lowres.jpg",
+      "category": "image_lowres",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 14.096,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 14010,
+        "extract": 13,
+        "validate": 13
+      },
+      "ocr_mean_conf": 0.9866,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "INV-2025-94403",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": false,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "supplier_name": {
+              "pred": "Sunrise Office Solutions LLC    TAX INVOICE",
+              "gold": "Sunrise Office Solutions LLC"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "image_09_light.tiff",
+      "category": "image_light",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 15.894,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 15815,
+        "extract": 13,
+        "validate": 12
+      },
+      "ocr_mean_conf": 0.9898,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "SI-2025-90213",
+          "matched": true,
+          "fields": {
+            "invoice_number": false,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_number": {
+              "pred": "Sl-2025-90213",
+              "gold": "SI-2025-90213"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "image_multipage_2.tiff",
+      "category": "image_multipage_tiff",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 25.382,
+      "pages": 2,
+      "stage_ms": {
+        "parse": 25290,
+        "extract": 20,
+        "validate": 18
+      },
+      "ocr_mean_conf": 0.9912,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 2,
+      "invoices_predicted": 2,
+      "invoices_matched": 2,
+      "comparisons": [
+        {
+          "gold_invoice_number": "INV-2025-99325",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": false,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "supplier_name": {
+              "pred": "None",
+              "gold": "Northwind Traders Inc"
+            },
+            "customer_name": {
+              "pred": "Invoice Date: January 02, 2024",
+              "gold": "Globex Corporation"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "SI-2025-33085",
+          "matched": true,
+          "fields": {
+            "invoice_number": false,
+            "invoice_date": true,
+            "supplier_name": false,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_number": {
+              "pred": "Sl-2025-33085",
+              "gold": "SI-2025-33085"
+            },
+            "supplier_name": {
+              "pred": "Acme Industrial Supplies Ltd    TAX INVOICE",
+              "gold": "Acme Industrial Supplies Ltd"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD",
+            "TOTAL_MISMATCH"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "register_lines_2_sheets.xlsx",
+      "category": "xlsx_register",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.188,
+      "pages": 2,
+      "stage_ms": {
+        "parse": 46,
+        "extract": 65,
+        "validate": 33
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "spreadsheet"
+      ],
+      "invoices_expected": 7,
+      "invoices_predicted": 7,
+      "invoices_matched": 7,
+      "comparisons": [
+        {
+          "gold_invoice_number": "BILL-2024-32567",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "BILL-2024-21220",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "SI-2025-3561",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "IN-2024-62451",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "INV-2025-40494",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "INV-2024-25433",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "INV-2025-2296",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "register_headers.xlsx",
+      "category": "xlsx_register",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.116,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 17,
+        "extract": 32,
+        "validate": 26
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "spreadsheet"
+      ],
+      "invoices_expected": 5,
+      "invoices_predicted": 5,
+      "invoices_matched": 5,
+      "comparisons": [
+        {
+          "gold_invoice_number": "BILL-2024-71100",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "INV-2025-35621",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "SI-2025-74343",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "INV-2024-97956",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "IN-2024-90701",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "form_invoice_1.xlsx",
+      "category": "xlsx_form",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.079,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 15,
+        "extract": 21,
+        "validate": 6
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "IN-2024-62811",
+          "matched": true,
+          "fields": {
+            "invoice_number": false,
+            "invoice_date": false,
+            "supplier_name": false,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_number": {
+              "pred": "None",
+              "gold": "IN-2024-62811"
+            },
+            "invoice_date": {
+              "pred": "None",
+              "gold": "2024-12-10"
+            },
+            "supplier_name": {
+              "pred": "Sheet: Invoice (rows 1-9 of 9)",
+              "gold": "Delta Engineering Services"
+            },
+            "customer_name": {
+              "pred": "None",
+              "gold": "Soylent Foods Inc"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "form_invoice_2.xlsx",
+      "category": "xlsx_form",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.077,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 13,
+        "extract": 18,
+        "validate": 7
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "INV-2024-26458",
+          "matched": true,
+          "fields": {
+            "invoice_number": false,
+            "invoice_date": false,
+            "supplier_name": false,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "invoice_number": {
+              "pred": "2024-26458",
+              "gold": "INV-2024-26458"
+            },
+            "invoice_date": {
+              "pred": "None",
+              "gold": "2025-02-13"
+            },
+            "supplier_name": {
+              "pred": "Sheet: Invoice (rows 1-12 of 12)",
+              "gold": "M\u00fcller Maschinenbau GmbH"
+            },
+            "customer_name": {
+              "pred": "None",
+              "gold": "Soylent Foods Inc"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "legacy_register.xls",
+      "category": "xls_register",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 0.127,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 22,
+        "extract": 29,
+        "validate": 27
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "spreadsheet"
+      ],
+      "invoices_expected": 4,
+      "invoices_predicted": 4,
+      "invoices_matched": 4,
+      "comparisons": [
+        {
+          "gold_invoice_number": "IN-2025-88999",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "SI-2024-86437",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "IN-2025-1688",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "SI-2025-59220",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "register_us.csv",
+      "category": "csv",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.15,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 24,
+        "extract": 47,
+        "validate": 28
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "spreadsheet"
+      ],
+      "invoices_expected": 5,
+      "invoices_predicted": 5,
+      "invoices_matched": 5,
+      "comparisons": [
+        {
+          "gold_invoice_number": "BILL-2024-81806",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "SI-2025-51368",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "IN-2024-68640",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [],
+          "null_fields_gold": [
+            "customer_name"
+          ],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "IN-2024-8471",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "SI-2025-16445",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "register_eu_semicolon_latin1.csv",
+      "category": "csv",
+      "expect": "success",
+      "outcome": "completed",
+      "error": null,
+      "seconds": 0.106,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 15,
+        "extract": 30,
+        "validate": 16
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "spreadsheet"
+      ],
+      "invoices_expected": 3,
+      "invoices_predicted": 3,
+      "invoices_matched": 3,
+      "comparisons": [
+        {
+          "gold_invoice_number": "INV-2024-7795",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "SI-2025-6076",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        },
+        {
+          "gold_invoice_number": "BILL-2025-20103",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "line_items_count_ok": true,
+          "line_items_f1": 1.0,
+          "issues": [],
+          "needs_review": false,
+          "planted_errors": [],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "zz_duplicate_of_digital_01.pdf",
+      "category": "duplicate",
+      "expect": "success",
+      "outcome": "needs_review",
+      "error": null,
+      "seconds": 0.079,
+      "pages": 1,
+      "stage_ms": {
+        "parse": 12,
+        "extract": 8,
+        "validate": 9
+      },
+      "ocr_mean_conf": null,
+      "extraction_methods": [
+        "heuristic"
+      ],
+      "invoices_expected": 1,
+      "invoices_predicted": 1,
+      "invoices_matched": 1,
+      "comparisons": [
+        {
+          "gold_invoice_number": "SI-2024-41570",
+          "matched": true,
+          "fields": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": false,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "total": true,
+            "currency": true
+          },
+          "errors": {
+            "supplier_name": {
+              "pred": "TechNova Components Ltd                                                                TAX INVOICE",
+              "gold": "TechNova Components Ltd"
+            }
+          },
+          "line_items_count_ok": false,
+          "line_items_f1": 0.0,
+          "issues": [
+            "LOW_CONFIDENCE",
+            "MISSING_FIELD"
+          ],
+          "needs_review": true,
+          "planted_errors": [
+            "duplicate_invoice"
+          ],
+          "null_fields_gold": [],
+          "hallucinated": []
+        }
+      ]
+    },
+    {
+      "file": "corrupt_truncated.pdf",
+      "category": "corrupted",
+      "expect": "failure_or_partial",
+      "outcome": "failed",
+      "error": "Corrupted or unreadable PDF: Failed to open file '/home/mahbub/task/ai_document_intelligence_system/backend/evaluation/.eval_storage/uploads/044.pdf' as type pdf.",
+      "seconds": 0.025,
+      "pages": null,
+      "stage_ms": {},
+      "ocr_mean_conf": null,
+      "extraction_methods": [],
+      "invoices_expected": 0,
+      "invoices_predicted": 0,
+      "invoices_matched": 0,
+      "comparisons": []
+    },
+    {
+      "file": "corrupt_garbage.pdf",
+      "category": "corrupted",
+      "expect": "failure",
+      "outcome": "failed",
+      "error": "Corrupted or unreadable PDF: Failed to open file '/home/mahbub/task/ai_document_intelligence_system/backend/evaluation/.eval_storage/uploads/045.pdf' as type pdf.",
+      "seconds": 0.018,
+      "pages": null,
+      "stage_ms": {},
+      "ocr_mean_conf": null,
+      "extraction_methods": [],
+      "invoices_expected": 0,
+      "invoices_predicted": 0,
+      "invoices_matched": 0,
+      "comparisons": []
+    },
+    {
+      "file": "corrupt_image.png",
+      "category": "corrupted",
+      "expect": "failure",
+      "outcome": "failed",
+      "error": "Corrupted or unreadable image: Truncated File Read",
+      "seconds": 0.019,
+      "pages": 1,
+      "stage_ms": {},
+      "ocr_mean_conf": null,
+      "extraction_methods": [],
+      "invoices_expected": 0,
+      "invoices_predicted": 0,
+      "invoices_matched": 0,
+      "comparisons": []
+    },
+    {
+      "file": "corrupt_workbook.xlsx",
+      "category": "corrupted",
+      "expect": "rejected",
+      "outcome": "rejected",
+      "reason": "File content does not match a supported xlsx format",
+      "seconds": 0.0
+    },
+    {
+      "file": "empty.csv",
+      "category": "corrupted",
+      "expect": "rejected",
+      "outcome": "rejected",
+      "reason": "File is empty",
+      "seconds": 0.0
+    },
+    {
+      "file": "pdf_renamed_as.png",
+      "category": "corrupted",
+      "expect": "rejected",
+      "outcome": "rejected",
+      "reason": "File content looks like PDF but the extension is '.png'",
+      "seconds": 0.0
+    }
+  ]
+}

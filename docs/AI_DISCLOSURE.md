@@ -17,7 +17,7 @@ Google AI Studio free tier and to many OpenRouter `:free` models). Use paid keys
 confidential documents. With no API key, or with `LLM_PROVIDER=none` and `EMBEDDINGS_ENABLED=false`, the system runs
 fully offline with a rule-based extractor and keyword-only search.
 
-### Extraction prompt (version `invoice-extract-v3`)
+### Extraction prompt (version `invoice-extract-v4`, schema `llm-extraction-2`)
 
 System prompt — verbatim from `backend/app/extraction/prompts.py`:
 
@@ -43,7 +43,11 @@ STRICT RULES — never invent data:
 6. supplier_name is the party issuing the invoice (seller); customer_name is the "Bill To"/"Sold To"
    party. Do not swap them. Use the legal/company name as written, without addresses.
 7. line_items: one entry per product/service row, in order. Do not include subtotal/tax/discount/
-   shipping summary rows as line items. Use null for columns not shown.
+   shipping summary rows as line items. Use null for columns not shown. Report an invoice-level
+   discount in `discount` (as a positive number), shipping/freight in `shipping`, and any other charge
+   printed between the subtotal and the total (handling, fees, rounding) in `other_charges`; null when
+   not printed. If prices already include tax ("incl. VAT"), copy subtotal, tax and total as printed.
+   due_date and payment_terms only when printed.
 8. The text may contain OCR errors (O↔0, l↔1, S↔5, missing decimal points). Correct a character only
    when the context makes it certain (e.g. totals that must be numeric); otherwise lower the confidence
    and add the field to uncertain_fields.
@@ -77,8 +81,8 @@ model knows to be careful. Text longer than 28 000 characters keeps the first 60
 LLMExtraction { invoices: LLMInvoice[], notes: string|null }
 LLMInvoice {
   document_kind: "invoice"|"receipt"|"credit_note"|"proforma"|"other",
-  invoice_number, invoice_date (YYYY-MM-DD), supplier_name, customer_name: string|null,
-  subtotal, tax, total: number|null, currency: string|null (ISO 4217),
+  invoice_number, invoice_date, due_date (YYYY-MM-DD), supplier_name, customer_name, payment_terms: string|null,
+  subtotal, tax, discount, shipping, other_charges, total: number|null, currency: string|null (ISO 4217),
   line_items: { description: string|null, quantity, unit_price, amount: number|null }[],
   confidence: { <each field>: number 0-1 },
   uncertain_fields: string[], evidence: string|null
@@ -92,9 +96,11 @@ LLMInvoice {
 3. **Grounding check** (`backend/app/extraction/grounding.py`): every returned invoice number, name, amount and date
    must be found in the source text (amount matching is format-tolerant: `1.234,56` == `1234.56`). Ungrounded values
    are capped at confidence 0.4 and raise an `UNGROUNDED_VALUE` warning → manual review.
+   If every provider fails, the rule-based extractor is used and the invoice is flagged `EXTRACTION_FALLBACK`.
 4. Validation rules never fill values in; arithmetic checks only *report* inconsistencies.
 5. Measured: the evaluation reports a **no-invention rate** (fields absent in the document that the system returned as
-   null) — see `docs/EVALUATION.md`.
+   null): 100% (19/19) in the 2026-12-26 run — see `docs/EVALUATION.md`.
+6. Each run's raw AI output, model, `PROMPT_VERSION` and `SCHEMA_VERSION` are stored append-only in `extraction_runs`.
 
 ## 2. AI-assisted development (disclosure)
 
@@ -120,5 +126,11 @@ Compose. Create a separate database for the project using the credentials in .en
 
 Follow-up change (summarised): *"Use LangChain with free AI APIs (Gemini, Groq, OpenRouter), switchable from .env;
 use Gemini for embeddings."* The assistant replaced the OpenAI SDK with LangChain providers, added the retry /
-fallback logic, the 768-d embedding migration and reindex command, and updated tests and docs. The measured
-evaluation numbers in `docs/EVALUATION.md` predate this change (GPT-4o) until the evaluation is re-run.
+fallback logic, the 768-d embedding migration and reindex command, and updated tests and docs.
+
+Hardening pass (summarised): *"Audit the system and make it production-grade: processing reliability, grounded and
+versioned extraction, Decimal money rules (discount, shipping, tax-inclusive), preserving human corrections across
+re-processing, optimistic locking, security configuration, observability, Docker, tests and a re-measured AI
+evaluation."* The assistant added run tokens and stale-job recovery, review carry-over with conflict flags,
+`extraction_runs` history, the money rules, a production configuration guard, request ids in logs, one additive
+migration and 37 tests, then re-ran the evaluation with the current providers (`docs/EVALUATION.md`).

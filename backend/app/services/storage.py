@@ -64,3 +64,18 @@ def delete_stored(path: str) -> None:
         resolve_stored(path).unlink(missing_ok=True)
     except PermissionError:
         pass
+
+
+def find_orphans() -> list[Path]:
+    """Upload files that no Document row references (e.g. a crash between saving and committing)."""
+    from sqlalchemy import select
+
+    from app.db.session import sync_session
+    from app.models import Document
+
+    root = settings.storage_dir / "uploads"
+    if not root.exists():
+        return []
+    with sync_session() as s:
+        known = {str(resolve_stored(p)) for p in s.scalars(select(Document.stored_path))}
+    return sorted(f for f in root.rglob("*") if f.is_file() and str(f.resolve()) not in known)

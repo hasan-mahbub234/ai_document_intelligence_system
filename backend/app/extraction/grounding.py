@@ -65,7 +65,7 @@ def apply_grounding(rec: ExtractedInvoice, source_text: str) -> list[str]:
         val = getattr(rec, f)
         if val and not is_text_grounded(val, text_alnum, text_lower):
             ungrounded.append(f)
-    for f in ("subtotal", "tax", "total"):
+    for f in ("subtotal", "tax", "discount", "shipping", "other_charges", "total"):
         val = getattr(rec, f)
         if val is not None and val != 0 and not is_amount_grounded(val, amounts):
             ungrounded.append(f)

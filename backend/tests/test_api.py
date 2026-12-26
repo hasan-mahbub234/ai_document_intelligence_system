@@ -1,5 +1,6 @@
 """API endpoint tests. Celery runs eagerly, so uploads go through the whole pipeline."""
 
+from decimal import Decimal
 import io
 
 import pytest
@@ -229,7 +230,7 @@ async def test_corrections_revalidate_and_approve(client, auth, tmp, rng, fake_l
     hist = (await client.get(f"{API}/invoices/{inv['id']}/corrections", headers=auth)).json()
     assert {h["field"] for h in hist} == {"total", "line_items"}
     t = next(h for h in hist if h["field"] == "total")
-    assert t["old_value"] == spec.total and t["comment"].startswith("Fixed")
+    assert Decimal(t["old_value"]) == Decimal(str(spec.total)) and t["comment"].startswith("Fixed")
 
     r = await client.post(f"{API}/invoices/{inv['id']}/approve", headers=auth)
     assert r.json()["status"] == "approved" and not r.json()["needs_review"]

@@ -37,7 +37,8 @@ def create_access_token(user_id: UUID, role: str) -> str:
 
 def decode_access_token(token: str) -> dict | None:
     try:
-        payload = jwt.decode(token, settings.jwt_secret, algorithms=[settings.jwt_algorithm])
+        payload = jwt.decode(token, settings.jwt_secret, algorithms=[settings.jwt_algorithm],
+                             options={"require": ["exp", "iat", "sub", "type"]})
     except jwt.PyJWTError:
         return None
     if payload.get("type") != "access":

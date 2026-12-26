@@ -31,6 +31,7 @@ from sqlalchemy import (
     Numeric,
     String,
     Text,
+    UniqueConstraint,
     func,
 )
 from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR, UUID
@@ -206,8 +207,14 @@ class Invoice(Base):
     customer_name: Mapped[str | None] = mapped_column(String(512))
     subtotal: Mapped[Decimal | None] = mapped_column(Numeric(18, 2))
     tax: Mapped[Decimal | None] = mapped_column(Numeric(18, 2))
+    # adjustments between subtotal and total (null = not printed on the invoice)
+    discount: Mapped[Decimal | None] = mapped_column(Numeric(18, 2))
+    shipping: Mapped[Decimal | None] = mapped_column(Numeric(18, 2))
+    other_charges: Mapped[Decimal | None] = mapped_column(Numeric(18, 2))
     total: Mapped[Decimal | None] = mapped_column(Numeric(18, 2), index=True)
     currency: Mapped[str | None] = mapped_column(String(3), index=True)
+    due_date: Mapped[date | None] = mapped_column(Date)
+    payment_terms: Mapped[str | None] = mapped_column(String(255))
     line_items: Mapped[list] = mapped_column(JSONB, default=list)
 
     field_confidence: Mapped[dict] = mapped_column(JSONB, default=dict)
@@ -223,10 +230,14 @@ class Invoice(Base):
     is_corrected: Mapped[bool] = mapped_column(Boolean, default=False)
     reviewed_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # optimistic concurrency: incremented on every ORM update; reviewers send the version they edited
+    version: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default="1")
     created_at: Mapped[datetime] = _created()
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now()
     )
+
+    __mapper_args__ = {"version_id_col": version}
 
     document: Mapped[Document] = relationship(back_populates="invoices")
     issues: Mapped[list["ValidationIssue"]] = relationship(
@@ -312,6 +323,31 @@ class DocumentChunk(Base):
     kind: Mapped[str] = mapped_column(String(16))  # page | invoice
     content: Mapped[str] = mapped_column(Text)
     embedding = mapped_column(Vector(settings.embedding_dim))
+    created_at: Mapped[datetime] = _created()
+
+
+class ExtractionRun(Base):
+    """Append-only history: one row per processing run of a document, never updated or replaced.
+
+    The `invoices` table holds the current state (incl. human corrections); this table keeps what
+    each run extracted, with which provider/model/prompt, so earlier results stay auditable."""
+
+    __tablename__ = "extraction_runs"
+    __table_args__ = (UniqueConstraint("document_id", "run", name="uq_extraction_runs_document_run"),)
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    document_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"), index=True)
+    owner_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    run: Mapped[int] = mapped_column(Integer)  # = documents.attempts of that run
+    extractor: Mapped[str | None] = mapped_column(String(255))  # e.g. "llm:groq:openai/gpt-oss-120b"
+    prompt_version: Mapped[str | None] = mapped_column(String(64))
+    schema_version: Mapped[str | None] = mapped_column(String(64))
+    status: Mapped[str] = mapped_column(String(32))  # completed | needs_review
+    invoice_count: Mapped[int] = mapped_column(Integer, default=0)
+    records: Mapped[list] = mapped_column(JSONB, default=list)  # normalized output + raw model output per invoice
+    issues: Mapped[dict] = mapped_column(JSONB, default=dict)  # validation issue counts by code
+    usage: Mapped[dict] = mapped_column(JSONB, default=dict)  # token totals, models used, fallbacks
+    reviews: Mapped[dict] = mapped_column(JSONB, default=dict)  # human corrections re-applied / conflicts
     created_at: Mapped[datetime] = _created()
 
 

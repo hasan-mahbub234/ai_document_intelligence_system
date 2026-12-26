@@ -23,3 +23,6 @@ next-env.d.ts
 # misc
 .DS_Store
 *.log
+
+# backup of the nested frontend/.git (create-next-app history), kept after converting frontend to plain files
+.frontend-git-backup/

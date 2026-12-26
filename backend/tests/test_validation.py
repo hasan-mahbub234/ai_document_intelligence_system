@@ -49,7 +49,49 @@ def test_total_mismatch():
     issues = validate_fields(inv(total=Decimal("125.00")))
     assert "TOTAL_MISMATCH" in codes(issues, Severity.error)
     detail = next(i for i in issues if i.code == "TOTAL_MISMATCH").details
-    assert detail["difference"] == 15.0
+    assert detail["difference"] == "15.00"  # exact decimal string, never a binary float
+
+
+def test_discount_shipping_and_other_charges_reconcile():
+    ok = inv(discount=Decimal("20.00"), shipping=Decimal("7.50"), other_charges=Decimal("2.50"),
+             total=Decimal("100.00"))  # 100 + 10 + 7.50 + 2.50 − 20
+    assert "TOTAL_MISMATCH" not in codes(validate_fields(ok))
+    bad = inv(discount=Decimal("20.00"), shipping=Decimal("7.50"), total=Decimal("110.00"))
+    issue = next(i for i in validate_fields(bad) if i.code == "TOTAL_MISMATCH")
+    assert issue.severity == Severity.error
+    assert "discount" in issue.message and "shipping" in issue.message
+    assert issue.details["expected_total"] == "97.50"
+
+
+def test_negative_printed_discount_is_still_subtracted():
+    assert "TOTAL_MISMATCH" not in codes(validate_fields(inv(discount=Decimal("-10.00"), total=Decimal("100.00"))))
+
+
+def test_tax_inclusive_invoice_is_info_not_error():
+    # Subtotal (incl. VAT) 115 / of which VAT 15 / Total 115
+    items = [{"description": "A", "quantity": 1, "unit_price": 115.0, "amount": 115.0}]
+    issues = validate_fields(inv(subtotal=Decimal("115.00"), tax=Decimal("15.00"), total=Decimal("115.00"),
+                                 line_items=items))
+    assert "TOTAL_MISMATCH" not in codes(issues)
+    assert "TAX_INCLUSIVE" in codes(issues, Severity.info)
+    assert "TAX_RATE_UNUSUAL" not in codes(issues)
+
+
+def test_discount_already_netted_into_subtotal_is_info():
+    items = [{"description": "A", "quantity": 1, "unit_price": 100.0, "amount": 100.0}]
+    issues = validate_fields(inv(subtotal=Decimal("90.00"), discount=Decimal("10.00"), tax=Decimal("9.00"),
+                                 total=Decimal("99.00"), line_items=items))
+    assert "TOTAL_MISMATCH" not in codes(issues)
+    assert "LINE_ITEMS_SUBTOTAL_MISMATCH" not in codes(issues)
+    assert "DISCOUNT_IN_SUBTOTAL" in codes(issues, Severity.info)
+
+
+def test_money_quantizes_half_up_without_float_error():
+    from app.extraction.normalize import money
+    assert money(0.1) == Decimal("0.10")
+    assert money(2.675) == Decimal("2.68")  # float(2.675) is 2.67499…; str() keeps the printed value
+    assert money("1.005") == Decimal("1.01")
+    assert money(float("nan")) is None and money(None) is None
 
 
 def test_rounding_within_tolerance_is_accepted():
@@ -147,3 +189,16 @@ def test_cross_verify_fallback_match_by_supplier_date_total():
     summary, result = cross_verify(a, b)
     assert summary["matched"] == 1
     assert result["matched"][0]["matched_by"] == "supplier_date_total"
+
+
+def test_forced_segment_split_is_flagged():
+    from app.extraction.segmentation import segment_pages
+    from app.pipeline.types import PageText
+
+    pages = [PageText(i + 1, f"continued text page {i + 1}\nlorem ipsum", "digital") for i in range(30)]
+    segs = segment_pages(pages)  # no invoice headings: only the page limit can cut
+    assert len(segs) >= 2 and all(s.forced_split for s in segs)
+    issues = validate_fields(inv(raw_extraction={"forced_split": True}, page_start=1, page_end=12))
+    assert "SEGMENTATION_UNCERTAIN" in codes(issues, Severity.warning)
+    issues = validate_fields(inv(raw_extraction={"llm_error": "timeout"}))
+    assert "EXTRACTION_FALLBACK" in codes(issues, Severity.warning)

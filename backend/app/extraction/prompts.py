@@ -1,6 +1,6 @@
-"""Prompts for LLM information extraction (also documented in docs/AI_PROMPTS.md)."""
+"""Prompts for LLM information extraction (also documented in docs/AI_DISCLOSURE.md)."""
 
-PROMPT_VERSION = "invoice-extract-v3"
+PROMPT_VERSION = "invoice-extract-v4"
 
 SYSTEM_PROMPT = """You are a meticulous financial document extraction engine.
 You receive raw text extracted from a business document (digital PDF text, OCR output of a scan/photo,
@@ -23,7 +23,11 @@ STRICT RULES — never invent data:
 6. supplier_name is the party issuing the invoice (seller); customer_name is the "Bill To"/"Sold To"
    party. Do not swap them. Use the legal/company name as written, without addresses.
 7. line_items: one entry per product/service row, in order. Do not include subtotal/tax/discount/
-   shipping summary rows as line items. Use null for columns not shown.
+   shipping summary rows as line items. Use null for columns not shown. Report an invoice-level
+   discount in `discount` (as a positive number), shipping/freight in `shipping`, and any other charge
+   printed between the subtotal and the total (handling, fees, rounding) in `other_charges`; null when
+   not printed. If prices already include tax ("incl. VAT"), copy subtotal, tax and total as printed.
+   due_date and payment_terms only when printed.
 8. The text may contain OCR errors (O↔0, l↔1, S↔5, missing decimal points). Correct a character only
    when the context makes it certain (e.g. totals that must be numeric); otherwise lower the confidence
    and add the field to uncertain_fields.

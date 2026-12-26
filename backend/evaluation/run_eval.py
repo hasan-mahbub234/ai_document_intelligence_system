@@ -5,8 +5,8 @@
 * Uses a dedicated database (docintel_eval, or EVAL_DATABASE_URL) which is reset on every run.
 * Runs the real pipeline in-process: magic-byte validation (as the upload API does), PyMuPDF,
   PaddleOCR, pandas/openpyxl, LLM structured extraction (LangChain), validation rules and embeddings.
-* Writes evaluation/results/eval_results.json and docs/EVALUATION.md (numbers are generated,
-  never hand-edited).
+* Writes evaluation/results/eval_results.json and evaluation/results/EVALUATION.md (numbers are
+  generated, never hand-edited). docs/EVALUATION.md is the written analysis of these results.
 """
 
 import argparse
@@ -54,7 +54,6 @@ from app.services import processing  # noqa: E402
 HERE = Path(__file__).parent
 DATASET = HERE / "dataset"
 RESULTS = HERE / "results"
-DOCS = HERE.parent.parent / "docs"
 FIELDS = ["invoice_number", "invoice_date", "supplier_name", "customer_name", "subtotal", "tax", "total", "currency"]
 PLANTED_TO_CODES = {
     "total_mismatch": {"TOTAL_MISMATCH"},
@@ -237,9 +236,6 @@ def main() -> None:
     (RESULTS / f"eval_results{tag}.json").write_text(json.dumps({"summary": report, "files": per_file}, indent=2, default=str))
     md = render_markdown(report, per_file)
     (RESULTS / f"EVALUATION{tag}.md").write_text(md)
-    if not tag:
-        DOCS.mkdir(exist_ok=True)
-        (DOCS / "EVALUATION.md").write_text(md)
     print(json.dumps(report["headline"], indent=2))
 
 

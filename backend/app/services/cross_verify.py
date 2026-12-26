@@ -12,6 +12,8 @@ from app.extraction.normalize import normalize_name
 from app.models import Invoice
 
 AMOUNT_FIELDS = ("subtotal", "tax", "total")
+# compared only when both sides carry them: a register without a discount column is not a mismatch
+OPTIONAL_AMOUNT_FIELDS = ("discount", "shipping", "other_charges")
 TEXT_FIELDS = ("supplier_name", "customer_name")
 NAME_SIMILARITY = 0.85
 
@@ -51,6 +53,10 @@ def compare_pair(a: Invoice, b: Invoice) -> list[dict]:
         if va is None or vb is None:
             add(f, float(va) if va is not None else None, float(vb) if vb is not None else None, "missing")
         elif abs(Decimal(va) - Decimal(vb)) > Decimal("0.01"):
+            add(f, float(va), float(vb), "mismatch", f"difference {float(Decimal(va) - Decimal(vb)):+,.2f}")
+    for f in OPTIONAL_AMOUNT_FIELDS:
+        va, vb = getattr(a, f, None), getattr(b, f, None)
+        if va is not None and vb is not None and abs(Decimal(va) - Decimal(vb)) > Decimal("0.01"):
             add(f, float(va), float(vb), "mismatch", f"difference {float(Decimal(va) - Decimal(vb)):+,.2f}")
     if a.invoice_date != b.invoice_date:
         add("invoice_date", a.invoice_date.isoformat() if a.invoice_date else None,

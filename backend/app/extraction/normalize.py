@@ -142,6 +142,22 @@ def normalize_name(value: str | None) -> str | None:
     return s or None
 
 
+CENT = Decimal("0.01")
+
+
+def money(v) -> Decimal | None:
+    """Exact 2-dp Decimal for storage/arithmetic. Floats go through str() so 0.1 stays 0.1, not 0.1000000000000000055."""
+    if v is None or isinstance(v, bool):
+        return None
+    try:
+        d = v if isinstance(v, Decimal) else Decimal(str(v))
+    except (InvalidOperation, ValueError):
+        return None
+    if not d.is_finite():
+        return None
+    return d.quantize(CENT, rounding=ROUND_HALF_UP)
+
+
 def to_float(d: Decimal | None) -> float | None:
     return float(d) if d is not None else None
 

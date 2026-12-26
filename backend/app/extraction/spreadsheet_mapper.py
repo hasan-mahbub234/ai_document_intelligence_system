@@ -41,12 +41,16 @@ SYNONYMS: dict[str, list[str]] = {
                "item total", "net amount"],
     "subtotal": ["subtotal", "sub total", "net total", "total before tax", "total excl tax"],
     "tax": ["tax", "vat", "gst", "tax amount", "vat amount", "sales tax", "total tax"],
+    "discount": ["discount", "discount amount", "total discount", "rebate"],
+    "shipping": ["shipping", "freight", "delivery charge", "shipping cost", "postage"],
+    "due_date": ["due date", "payment due", "due"],
+    "payment_terms": ["payment terms", "terms"],
     "total": ["total", "grand total", "invoice total", "total amount", "amount due", "total due",
               "gross total", "total incl tax"],
     "currency": ["currency", "ccy", "curr", "currency code"],
 }
 _HEADER_FIELDS = ("invoice_number", "invoice_date", "supplier_name", "customer_name",
-                  "subtotal", "tax", "total", "currency")
+                  "subtotal", "tax", "discount", "shipping", "total", "currency", "due_date", "payment_terms")
 
 
 def _norm_header(h: str) -> str:
@@ -72,6 +76,8 @@ def map_columns(columns: list[str]) -> dict[str, str]:
                     if (n == syn) if exact else (len(syn) > 3 and re.search(rf"\b{re.escape(syn)}\b", n)):
                         if field == "invoice_number" and "date" in n:
                             continue
+                        if field == "discount" and ("%" in col or re.search(r"\b(rate|pct|percent)\b", n)):
+                            continue  # a discount rate column, not an amount
                         hit = col
                         break
                 if hit:
@@ -166,6 +172,10 @@ def map_sheet(table: SheetTable) -> list[ExtractedInvoice] | None:
             customer_name=str(get("customer_name")).strip() if get("customer_name") is not None else None,
             subtotal=to_float(parse_amount(get("subtotal"))),
             tax=to_float(parse_amount(get("tax"))),
+            discount=(abs(v) if (v := to_float(parse_amount(get("discount")))) is not None else None),
+            shipping=to_float(parse_amount(get("shipping"))),
+            due_date=(dd.isoformat() if (dd := parse_date(get("due_date"))) else None),
+            payment_terms=str(get("payment_terms")).strip() if get("payment_terms") is not None else None,
             total=None if total_is_per_line else to_float(parse_amount(get("total"))),
             currency=currency,
             line_items=items,

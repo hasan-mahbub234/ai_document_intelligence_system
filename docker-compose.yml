@@ -21,6 +21,12 @@ x-backend-env: &backend-env
   EMBEDDING_MODEL: ${EMBEDDING_MODEL:-gemini-embedding-2}
   EMBEDDING_DIM: ${EMBEDDING_DIM:-768}
   JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env (32+ random chars)}
+  ENVIRONMENT: ${ENVIRONMENT:-development}
+  COOKIE_SECURE: ${COOKIE_SECURE:-false}
+  ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-true}
+  # X-Forwarded-For is honoured only from these hops: the Next.js container proxies /api on the
+  # compose network (private ranges). Narrow this to your reverse proxy's address in production.
+  TRUSTED_PROXIES: ${TRUSTED_PROXIES:-127.0.0.1/32,::1/128,172.16.0.0/12,192.168.0.0/16,10.0.0.0/8}
 
 services:
   postgres:
@@ -45,12 +51,23 @@ services:
       interval: 5s
       retries: 10
 
+  # schema migrations run once, explicitly, before the API starts (not inside every API replica)
+  migrate:
+    build: ./backend
+    command: ["alembic", "upgrade", "head"]
+    environment: *backend-env
+    depends_on:
+      postgres: { condition: service_healthy }
+    restart: "no"
+
   backend:
     build: ./backend
     environment: *backend-env
     volumes: [storage:/app/storage]
     ports: ["127.0.0.1:8000:8000"]
+    mem_limit: ${BACKEND_MEM_LIMIT:-1g}
     depends_on:
+      migrate: { condition: service_completed_successfully }
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
     healthcheck:
@@ -63,6 +80,9 @@ services:
     command: ["celery", "-A", "app.workers.celery_app", "worker", "-Q", "default,ocr", "--concurrency", "2", "--loglevel", "INFO"]
     environment: *backend-env
     volumes: [storage:/app/storage]
+    # PaddleOCR peaks at ~1.5 GB per OCR process; 2 processes + headroom
+    mem_limit: ${WORKER_MEM_LIMIT:-4g}
+    stop_grace_period: 2m  # let a running task finish its stage; acks_late redelivers the rest
     depends_on:
       backend: { condition: service_healthy }
     deploy:
@@ -73,6 +93,7 @@ services:
       context: ./frontend
       args: { BACKEND_URL: "http://backend:8000" }
     ports: ["127.0.0.1:3000:3000"]
+    mem_limit: ${FRONTEND_MEM_LIMIT:-512m}
     depends_on:
       backend: { condition: service_healthy }
 

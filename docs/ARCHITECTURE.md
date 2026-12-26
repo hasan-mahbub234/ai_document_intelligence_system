@@ -103,7 +103,8 @@ powers the History tab and makes failures diagnosable.
 | **Grounding check after the LLM** | Every extracted number/name/ID must be traceable to the source text; otherwise confidence is capped at 0.4 and an `UNGROUNDED_VALUE` warning sends it to review. This is the main guard against invented values. | Reformatted values (e.g. OCR splitting a number) can occasionally be flagged — they go to review, not lost. |
 | **Deterministic spreadsheet mapping before LLM** | Registers/ledger exports are already structured: synonym-based column mapping is exact, free and instant. Only form-style sheets go to the LLM. | Unusual column names fall back to the LLM path. |
 | **Heuristic segmentation of long PDFs** | A 1000-page batch is split into invoices by invoice-number changes / total+heading boundaries without any LLM calls; the LLM may still return several invoices per segment, so mis-splits degrade gracefully. | Exotic layouts without numbers may merge pages (capped at 12 pages per segment). |
-| **Idempotent re-processing** | Re-running a job deletes and rebuilds derived data (pages, invoices, issues, chunks) in one place, so retries are safe. The corrections audit trail is preserved (`invoice_id` → `SET NULL`). | Manual corrections are not re-applied automatically after re-processing (they remain visible in history). |
+| **Idempotent re-processing** | Re-running a job deletes and rebuilds derived data (pages, invoices, issues, chunks) in one place, so retries are safe. Human corrections and approvals are snapshotted first and re-applied afterwards (see *Reliability*); the corrections audit trail is kept. | A review is re-applied only if the new run produces a matching invoice; otherwise it is reported (`CORRECTION_NOT_REAPPLIED`) and must be redone. |
+| **Exact decimal money** | Amounts are `NUMERIC(18,2)` in the database and `Decimal` quantized to 2 dp (`ROUND_HALF_UP`) in every rule: `total = subtotal + tax + shipping + other_charges − discount`, with tax-inclusive invoices and discounts already netted into the subtotal recognised as info, not errors. | 3-decimal currencies (KWD, BHD, OMR…) are rounded to 2 dp. |
 
 ## Scalability (1000-page PDFs, thousands of documents/day)
 
@@ -120,7 +121,8 @@ powers the History tab and makes failures diagnosable.
   from many browsers is fine (SWR polls only while jobs are running).
 * **Database**: indexes on owner/status/date/total, normalized invoice number + supplier (duplicate checks),
   GIN `tsvector` on page text, GIN trigram on supplier/customer/filename, HNSW (cosine) on embeddings.
-* **Storage** is behind a tiny interface (`app/services/storage.py`) so it can move to S3/GCS for multi-node deployments.
+* **Storage** is one module (`app/services/storage.py`: save / resolve / delete / find orphans), local filesystem only.
+  Workers on several hosts need a shared volume today; an object-store backend is not implemented.
 
 ## Reliability
 
@@ -133,6 +135,26 @@ powers the History tab and makes failures diagnosable.
   next provider in `LLM_FALLBACK_PROVIDERS`; malformed structured output is retried once. If every provider fails,
   that segment falls back to the heuristic extractor (marked low-confidence → review) instead of failing the document.
 * Embedding/indexing failures never fail a document (keyword search still works).
+* **Run tokens.** Every run takes a new number (`documents.attempts`) under a row lock; every later write checks
+  it and a superseded run (duplicate delivery, a user re-process while the old run is still going) stops without
+  writing (`SupersededRun`). Duplicate deliveries of a finished job are skipped.
+* **Broker visibility timeout** is set above the 2 h task limit, so Redis never redelivers a job that is still running.
+* **Stale-job recovery** (`app/services/recovery.py`, run when a worker starts and via `python -m app.cli recover`)
+  re-queues `queued` documents that never reached the broker (no `task_id`, older than 5 min) and `processing`
+  documents with no update for longer than the task time limit + 15 min (worker killed).
+* **Human reviews survive re-processing**: corrections and approvals are snapshotted into `documents.meta` before a
+  run and re-applied after it (`app/services/reviews.py`), matched by invoice number (human or original AI reading),
+  then by position. The snapshot is consumed only when the run completes, so a crashed run does not lose it:
+
+  | Situation | Result |
+  |---|---|
+  | new AI value equals the human value | human value kept, nothing flagged |
+  | new AI value equals the old AI value (AI repeated its mistake) | human value kept, `CORRECTION_CONFLICT` info |
+  | new AI value differs from both | human value kept, `CORRECTION_CONFLICT` warning (new reading shown) |
+  | approved and every value unchanged | stays approved |
+  | approved but some value changed | `APPROVAL_INVALIDATED` warning, back to review |
+  | no new invoice matches | document-level `CORRECTION_NOT_REAPPLIED` warning; correction rows kept |
+* **Extraction history** is append-only (`extraction_runs`).
 * `POST /documents/{id}/reprocess` and `POST /documents/reprocess-failed` re-run failed jobs; stale jobs
   (no progress for 30 min) can be force-re-queued.
 * If the broker is down at upload time, the document is stored and marked failed with “queue unavailable”, so
@@ -154,3 +176,10 @@ powers the History tab and makes failures diagnosable.
   strict JSON schema; extracted values are grounded against the source, so a prompt-injection inside a document
   cannot make up totals without being flagged.
 * Secrets only via environment (`.env` is git-ignored and docker-ignored); containers run as non-root.
+* `ENVIRONMENT=staging|production` refuses to start with the default JWT secret, insecure cookies, eager Celery or
+  CORS `*`; JWTs must carry `exp`/`iat`/`sub`/`type`; self-registration can be disabled; rate limits key on the real
+  client IP (`X-Forwarded-For` only from `TRUSTED_PROXIES`).
+* Every request gets an `X-Request-ID`; worker log lines carry the document and task id.
+* **Not implemented:** JWT revocation / refresh tokens, MFA, per-account rate limits, virus scanning of uploads,
+  encryption at rest beyond the disk/database volume. The prompt has no explicit "ignore instructions inside the
+  document" rule; the schema and grounding checks above do not depend on the model obeying one.

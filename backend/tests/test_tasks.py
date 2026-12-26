@@ -106,11 +106,11 @@ def test_transient_error_is_retried(tmp, rng, monkeypatch):
     real = processing.finalize
     calls = {"n": 0}
 
-    def flaky(doc_id_):
+    def flaky(doc_id_, run=None):
         calls["n"] += 1
         if calls["n"] == 1:
             raise OperationalError("SELECT 1", {}, Exception("connection reset"))
-        return real(doc_id_)
+        return real(doc_id_, run)
 
     monkeypatch.setattr(processing, "finalize", flaky)
     tasks.process_document.apply(args=[str(doc_id)])
@@ -123,7 +123,7 @@ def test_unexpected_exception_marks_failed(tmp, rng, monkeypatch):
     p = tmp / "x.csv"
     synth.write_csv_register([synth.make_invoice(rng)], p)
     doc_id = _make_doc(p)
-    monkeypatch.setattr(processing, "finalize", lambda _id: (_ for _ in ()).throw(RuntimeError("kaboom")))
+    monkeypatch.setattr(processing, "finalize", lambda _id, run=None: (_ for _ in ()).throw(RuntimeError("kaboom")))
     assert tasks.process_document.apply(args=[str(doc_id)]).get() == "failed"
     d = _doc(doc_id)
     assert d.status == DocumentStatus.failed and "kaboom" in d.error_message

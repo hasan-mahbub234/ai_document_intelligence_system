@@ -9,9 +9,10 @@ from sqlalchemy import text
 from app.api.deps import get_redis
 from app.api.routes import auth, documents, invoices, search, verify
 from app.core.config import settings
+from app.core.logging import incoming_request_id, request_id_var, setup_logging
 from app.db.session import async_engine
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+setup_logging()
 log = logging.getLogger("docintel")
 
 
@@ -41,8 +42,21 @@ app.add_middleware(
     allow_origins=settings.cors_origins,
     allow_credentials=True,
     allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
-    allow_headers=["Authorization", "Content-Type", "X-Requested-With"],
+    allow_headers=["Authorization", "Content-Type", "X-Requested-With", "X-Request-ID"],
+    expose_headers=["X-Request-ID"],
 )
+
+
+@app.middleware("http")
+async def request_id(request: Request, call_next):
+    rid = incoming_request_id(request.headers.get("x-request-id"))
+    token = request_id_var.set(rid)
+    try:
+        response = await call_next(request)
+    finally:
+        request_id_var.reset(token)
+    response.headers["X-Request-ID"] = rid
+    return response
 
 
 @app.middleware("http")
@@ -60,7 +74,9 @@ async def security_headers(request: Request, call_next):
 @app.exception_handler(Exception)
 async def unhandled(request: Request, exc: Exception):
     log.exception("Unhandled error on %s %s", request.method, request.url.path)
-    return JSONResponse(status_code=500, content={"detail": "Internal server error"})
+    # the id lets a user report the failure without the server leaking any detail
+    return JSONResponse(status_code=500, content={"detail": "Internal server error",
+                                                  "request_id": request_id_var.get()})
 
 
 for r in (auth.router, documents.router, invoices.router, search.router, verify.router):
@@ -81,9 +97,8 @@ async def health():
         checks["redis"] = "ok"
     except Exception as exc:
         checks["redis"] = f"error: {type(exc).__name__}"
-    checks["llm"] = (f"configured ({settings.llm_label})" if settings.llm_available
-                     else "disabled (heuristic extractor): set LLM_PROVIDER and its API key")
-    checks["embeddings"] = (f"configured ({settings.embedding_label})" if settings.embeddings_available
-                            else "disabled (keyword search only): set GOOGLE_API_KEY")
+    # unauthenticated endpoint: say whether AI is on, not which provider/model is behind it
+    checks["llm"] = "configured" if settings.llm_available else "disabled (heuristic extractor)"
+    checks["embeddings"] = "configured" if settings.embeddings_available else "disabled (keyword search only)"
     ok = checks["database"] == "ok" and checks["redis"] == "ok"
     return JSONResponse(status_code=200 if ok else 503, content={"status": "ok" if ok else "degraded", **checks})

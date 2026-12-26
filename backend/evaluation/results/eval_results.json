@@ -15,13 +15,13 @@
       "line_item_amount_f1": 1.0,
       "no_invention_rate": 1.0,
       "planted_error_detection_rate": 1.0,
-      "clean_invoices_flagged_for_review": 0.17391304347826086,
-      "mean_seconds_per_document": 10.141069767441861,
-      "p50_seconds_per_document": 3.806,
-      "p95_seconds_per_document": 27.945999999999998,
-      "seconds_per_page": 7.786892857142857,
-      "total_wall_seconds": 436.80372508500113,
-      "ocr_model_load_seconds": 1.172882775999824
+      "clean_invoices_flagged_for_review": 0.15942028985507245,
+      "mean_seconds_per_document": 14.615186046511628,
+      "p50_seconds_per_document": 12.568,
+      "p95_seconds_per_document": 42.11859999999997,
+      "seconds_per_page": 11.222375,
+      "total_wall_seconds": 628.8667881860001,
+      "ocr_model_load_seconds": 1.9021736710001278
     },
     "field_accuracy": {
       "invoice_number": 0.8904109589041096,
@@ -34,11 +34,11 @@
       "currency": 1.0
     },
     "stage_ms_total": {
-      "parse": 119855,
-      "extract": 106795,
-      "validate": 434,
-      "index": 23610,
-      "ocr": 182380
+      "parse": 127463,
+      "extract": 358273,
+      "validate": 294,
+      "index": 35711,
+      "ocr": 104967
     },
     "by_category": {
       "csv": {
@@ -54,7 +54,7 @@
           8,
           8
         ],
-        "mean_seconds": 0.5974999999999999
+        "mean_seconds": 0.8905000000000001
       },
       "digital_pdf": {
         "files": 12,
@@ -69,7 +69,7 @@
           11,
           12
         ],
-        "mean_seconds": 3.231333333333333
+        "mean_seconds": 11.192416666666666
       },
       "digital_pdf_planted_error": {
         "files": 3,
@@ -84,7 +84,7 @@
           3,
           3
         ],
-        "mean_seconds": 3.4283333333333332
+        "mean_seconds": 15.187333333333333
       },
       "duplicate": {
         "files": 1,
@@ -99,7 +99,7 @@
           1,
           1
         ],
-        "mean_seconds": 4.479
+        "mean_seconds": 2.107
       },
       "image_heavy": {
         "files": 1,
@@ -114,7 +114,7 @@
           0,
           1
         ],
-        "mean_seconds": 12.42
+        "mean_seconds": 12.833
       },
       "image_light": {
         "files": 3,
@@ -129,7 +129,7 @@
           2,
           3
         ],
-        "mean_seconds": 14.640333333333334
+        "mean_seconds": 15.815
       },
       "image_lowres": {
         "files": 2,
@@ -144,7 +144,7 @@
           1,
           2
         ],
-        "mean_seconds": 16.822
+        "mean_seconds": 15.701
       },
       "image_medium": {
         "files": 2,
@@ -159,7 +159,7 @@
           0,
           2
         ],
-        "mean_seconds": 11.161000000000001
+        "mean_seconds": 10.847999999999999
       },
       "image_multipage_tiff": {
         "files": 1,
@@ -174,7 +174,7 @@
           1,
           2
         ],
-        "mean_seconds": 25.783
+        "mean_seconds": 25.672
       },
       "image_none": {
         "files": 1,
@@ -189,7 +189,7 @@
           1,
           1
         ],
-        "mean_seconds": 15.172
+        "mean_seconds": 12.568
       },
       "multi_invoice_pdf": {
         "files": 2,
@@ -204,7 +204,7 @@
           10,
           10
         ],
-        "mean_seconds": 3.8355
+        "mean_seconds": 75.6335
       },
       "scanned_pdf_heavy": {
         "files": 2,
@@ -219,7 +219,7 @@
           1,
           2
         ],
-        "mean_seconds": 17.817
+        "mean_seconds": 10.8915
       },
       "scanned_pdf_light": {
         "files": 2,
@@ -234,7 +234,7 @@
           0,
           2
         ],
-        "mean_seconds": 23.9265
+        "mean_seconds": 13.3975
       },
       "scanned_pdf_medium": {
         "files": 4,
@@ -249,7 +249,7 @@
           5,
           6
         ],
-        "mean_seconds": 32.0405
+        "mean_seconds": 21.35475
       },
       "xls_register": {
         "files": 1,
@@ -264,7 +264,7 @@
           4,
           4
         ],
-        "mean_seconds": 0.514
+        "mean_seconds": 0.769
       },
       "xlsx_form": {
         "files": 2,
@@ -279,7 +279,7 @@
           2,
           2
         ],
-        "mean_seconds": 3.527
+        "mean_seconds": 1.9885
       },
       "xlsx_register": {
         "files": 2,
@@ -294,13 +294,13 @@
           12,
           12
         ],
-        "mean_seconds": 0.5905
+        "mean_seconds": 1.534
       }
     },
     "environment": {
-      "date": "2026-12-22T14:23:40+00:00",
-      "llm": "gpt-4o",
-      "embeddings": "text-embedding-3-small",
+      "date": "2026-12-26T06:46:06+00:00",
+      "llm": "groq:openai/gpt-oss-120b -> gemini:gemini-3.5-flash-lite -> openrouter:nvidia/nemotron-3.5-super-vl:free",
+      "embeddings": "gemini:gemini-embedding-2 (768d)",
       "ocr": "PaddleOCR 3 (PP-OCRv5 mobile det + en rec), CPU",
       "python": "3.12.16",
       "machine": "x86_64 \u00b7 4 CPU threads \u00b7 Linux",
@@ -323,13 +323,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 3.059,
+      "seconds": 3.252,
       "pages": 1,
       "stage_ms": {
-        "parse": 17,
-        "extract": 2401,
-        "validate": 7,
-        "index": 582
+        "parse": 26,
+        "extract": 1662,
+        "validate": 9,
+        "index": 1503
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -368,13 +368,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 3.391,
+      "seconds": 2.136,
       "pages": 1,
       "stage_ms": {
-        "parse": 11,
-        "extract": 2918,
-        "validate": 4,
-        "index": 400
+        "parse": 6,
+        "extract": 1396,
+        "validate": 3,
+        "index": 701
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -413,13 +413,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 3.192,
+      "seconds": 2.246,
       "pages": 1,
       "stage_ms": {
         "parse": 7,
-        "extract": 2748,
-        "validate": 6,
-        "index": 391
+        "extract": 1410,
+        "validate": 11,
+        "index": 790
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -462,13 +462,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 2.448,
+      "seconds": 5.105,
       "pages": 1,
       "stage_ms": {
         "parse": 10,
-        "extract": 1967,
-        "validate": 3,
-        "index": 430
+        "extract": 4284,
+        "validate": 10,
+        "index": 737
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -507,13 +507,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 2.799,
+      "seconds": 8.595,
       "pages": 1,
       "stage_ms": {
-        "parse": 10,
-        "extract": 2207,
-        "validate": 18,
-        "index": 453
+        "parse": 20,
+        "extract": 7694,
+        "validate": 3,
+        "index": 808
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -552,13 +552,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 3.933,
+      "seconds": 18.018,
       "pages": 1,
       "stage_ms": {
-        "parse": 32,
-        "extract": 3027,
-        "validate": 8,
-        "index": 743
+        "parse": 12,
+        "extract": 17245,
+        "validate": 4,
+        "index": 728
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -601,13 +601,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 3.767,
+      "seconds": 19.66,
       "pages": 1,
       "stage_ms": {
-        "parse": 17,
-        "extract": 3116,
-        "validate": 6,
-        "index": 501
+        "parse": 11,
+        "extract": 18813,
+        "validate": 3,
+        "index": 793
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -646,13 +646,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 3.283,
+      "seconds": 19.755,
       "pages": 1,
       "stage_ms": {
-        "parse": 53,
-        "extract": 2687,
-        "validate": 5,
-        "index": 406
+        "parse": 12,
+        "extract": 18937,
+        "validate": 3,
+        "index": 757
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -691,13 +691,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 3.561,
+      "seconds": 20.487,
       "pages": 1,
       "stage_ms": {
         "parse": 11,
-        "extract": 3083,
+        "extract": 19634,
         "validate": 9,
-        "index": 395
+        "index": 769
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -740,13 +740,13 @@
       "expect": "success",
       "outcome": "needs_review",
       "error": null,
-      "seconds": 3.234,
+      "seconds": 10.3,
       "pages": 1,
       "stage_ms": {
-        "parse": 12,
-        "extract": 2648,
-        "validate": 21,
-        "index": 455
+        "parse": 15,
+        "extract": 9397,
+        "validate": 13,
+        "index": 774
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -793,13 +793,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 2.53,
+      "seconds": 9.796,
       "pages": 1,
       "stage_ms": {
-        "parse": 39,
-        "extract": 1948,
-        "validate": 4,
-        "index": 391
+        "index": 682,
+        "parse": 15,
+        "extract": 9029,
+        "validate": 8
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -838,13 +838,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 3.579,
+      "seconds": 14.959,
       "pages": 1,
       "stage_ms": {
-        "parse": 10,
-        "extract": 3132,
-        "validate": 12,
-        "index": 380
+        "parse": 11,
+        "extract": 14220,
+        "validate": 4,
+        "index": 683
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -887,13 +887,13 @@
       "expect": "success",
       "outcome": "needs_review",
       "error": null,
-      "seconds": 3.623,
+      "seconds": 9.536,
       "pages": 1,
       "stage_ms": {
-        "parse": 10,
-        "extract": 3131,
-        "validate": 6,
-        "index": 418
+        "parse": 12,
+        "extract": 8747,
+        "validate": 4,
+        "index": 738
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -936,13 +936,13 @@
       "expect": "success",
       "outcome": "needs_review",
       "error": null,
-      "seconds": 3.593,
+      "seconds": 21.661,
       "pages": 1,
       "stage_ms": {
-        "parse": 17,
-        "extract": 3023,
-        "validate": 14,
-        "index": 459
+        "parse": 8,
+        "extract": 20884,
+        "validate": 4,
+        "index": 740
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -985,13 +985,13 @@
       "expect": "success",
       "outcome": "needs_review",
       "error": null,
-      "seconds": 3.069,
+      "seconds": 14.365,
       "pages": 1,
       "stage_ms": {
-        "parse": 10,
-        "extract": 2577,
-        "validate": 12,
-        "index": 393
+        "parse": 6,
+        "extract": 13633,
+        "validate": 3,
+        "index": 697
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -1034,15 +1034,15 @@
       "file": "multi_4_invoices_5_pages.pdf",
       "category": "multi_invoice_pdf",
       "expect": "success",
-      "outcome": "needs_review",
+      "outcome": "completed",
       "error": null,
-      "seconds": 3.765,
+      "seconds": 71.073,
       "pages": 5,
       "stage_ms": {
-        "parse": 61,
-        "extract": 3099,
-        "validate": 22,
-        "index": 477
+        "parse": 13,
+        "extract": 69588,
+        "validate": 10,
+        "index": 1435
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -1067,10 +1067,8 @@
           },
           "line_items_count_ok": true,
           "line_items_f1": 1.0,
-          "issues": [
-            "LOW_CONFIDENCE"
-          ],
-          "needs_review": true,
+          "issues": [],
+          "needs_review": false,
           "planted_errors": [],
           "null_fields_gold": [],
           "hallucinated": []
@@ -1150,13 +1148,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 3.906,
+      "seconds": 80.194,
       "pages": 6,
       "stage_ms": {
-        "parse": 31,
-        "extract": 3248,
-        "validate": 25,
-        "index": 555
+        "parse": 17,
+        "extract": 78652,
+        "validate": 13,
+        "index": 1484
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -1300,14 +1298,14 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 23.105,
+      "seconds": 15.784,
       "pages": 1,
       "stage_ms": {
-        "parse": 4,
-        "ocr": 20083,
-        "extract": 2463,
-        "validate": 19,
-        "index": 426
+        "parse": 3,
+        "ocr": 9784,
+        "extract": 5112,
+        "validate": 3,
+        "index": 844
       },
       "ocr_mean_conf": 0.9874,
       "extraction_methods": [
@@ -1352,14 +1350,14 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 24.748,
+      "seconds": 11.011,
       "pages": 1,
       "stage_ms": {
-        "parse": 8,
-        "ocr": 20431,
-        "extract": 3534,
-        "validate": 9,
-        "index": 686
+        "parse": 3,
+        "ocr": 9068,
+        "extract": 1133,
+        "validate": 3,
+        "index": 766
       },
       "ocr_mean_conf": 0.993,
       "extraction_methods": [
@@ -1404,14 +1402,14 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 26.83,
+      "seconds": 13.106,
       "pages": 1,
       "stage_ms": {
-        "parse": 6,
-        "ocr": 22927,
-        "extract": 3173,
-        "validate": 8,
-        "index": 610
+        "parse": 3,
+        "ocr": 10750,
+        "extract": 1574,
+        "validate": 4,
+        "index": 740
       },
       "ocr_mean_conf": 0.9904,
       "extraction_methods": [
@@ -1454,14 +1452,14 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 28.07,
+      "seconds": 13.098,
       "pages": 1,
       "stage_ms": {
-        "parse": 6,
-        "ocr": 24749,
-        "extract": 2734,
-        "validate": 16,
-        "index": 448
+        "parse": 9,
+        "ocr": 10781,
+        "extract": 1466,
+        "validate": 3,
+        "index": 806
       },
       "ocr_mean_conf": 0.9871,
       "extraction_methods": [
@@ -1500,14 +1498,14 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 30.261,
+      "seconds": 15.269,
       "pages": 1,
       "stage_ms": {
-        "parse": 27,
-        "ocr": 26766,
-        "extract": 2833,
-        "validate": 8,
-        "index": 530
+        "parse": 3,
+        "ocr": 12678,
+        "extract": 1719,
+        "validate": 3,
+        "index": 825
       },
       "ocr_mean_conf": 0.9927,
       "extraction_methods": [
@@ -1546,14 +1544,14 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 21.389,
+      "seconds": 10.419,
       "pages": 1,
       "stage_ms": {
-        "parse": 11,
-        "ocr": 17538,
-        "extract": 2030,
-        "validate": 9,
-        "index": 1720
+        "parse": 10,
+        "ocr": 8554,
+        "extract": 1129,
+        "validate": 4,
+        "index": 661
       },
       "ocr_mean_conf": 0.9912,
       "extraction_methods": [
@@ -1602,14 +1600,14 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 14.245,
+      "seconds": 11.364,
       "pages": 1,
       "stage_ms": {
-        "index": 462,
-        "parse": 3,
-        "ocr": 11612,
-        "extract": 2108,
-        "validate": 5
+        "parse": 9,
+        "ocr": 9539,
+        "extract": 988,
+        "validate": 4,
+        "index": 789
       },
       "ocr_mean_conf": 0.9914,
       "extraction_methods": [
@@ -1648,14 +1646,14 @@
       "expect": "success",
       "outcome": "needs_review",
       "error": null,
-      "seconds": 43.001,
+      "seconds": 43.946,
       "pages": 3,
       "stage_ms": {
-        "parse": 5,
-        "ocr": 38274,
-        "extract": 4184,
-        "validate": 10,
-        "index": 472
+        "parse": 8,
+        "ocr": 33813,
+        "extract": 8964,
+        "validate": 9,
+        "index": 1110
       },
       "ocr_mean_conf": 0.9888,
       "extraction_methods": [
@@ -1744,13 +1742,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 15.172,
+      "seconds": 12.568,
       "pages": 1,
       "stage_ms": {
-        "parse": 11586,
-        "extract": 3116,
-        "validate": 5,
-        "index": 414
+        "parse": 10390,
+        "extract": 1335,
+        "validate": 3,
+        "index": 792
       },
       "ocr_mean_conf": 0.9931,
       "extraction_methods": [
@@ -1789,13 +1787,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 14.932,
+      "seconds": 14.018,
       "pages": 1,
       "stage_ms": {
-        "parse": 11441,
-        "extract": 2909,
-        "validate": 4,
-        "index": 532
+        "parse": 11650,
+        "extract": 1627,
+        "validate": 3,
+        "index": 702
       },
       "ocr_mean_conf": 0.9888,
       "extraction_methods": [
@@ -1834,13 +1832,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 11.24,
+      "seconds": 9.924,
       "pages": 1,
       "stage_ms": {
-        "parse": 8058,
-        "extract": 2683,
-        "validate": 6,
-        "index": 447
+        "parse": 8007,
+        "extract": 1280,
+        "validate": 3,
+        "index": 596
       },
       "ocr_mean_conf": 0.9855,
       "extraction_methods": [
@@ -1889,13 +1887,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 16.566,
+      "seconds": 16.253,
       "pages": 1,
       "stage_ms": {
-        "parse": 12679,
-        "extract": 3361,
-        "validate": 8,
-        "index": 457
+        "parse": 13892,
+        "extract": 1639,
+        "validate": 3,
+        "index": 678
       },
       "ocr_mean_conf": 0.9835,
       "extraction_methods": [
@@ -1940,13 +1938,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 13.654,
+      "seconds": 17.689,
       "pages": 1,
       "stage_ms": {
-        "parse": 10641,
-        "extract": 2419,
-        "validate": 7,
-        "index": 510
+        "parse": 15344,
+        "extract": 1542,
+        "validate": 3,
+        "index": 756
       },
       "ocr_mean_conf": 0.9899,
       "extraction_methods": [
@@ -1985,13 +1983,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 11.082,
+      "seconds": 11.772,
       "pages": 1,
       "stage_ms": {
-        "parse": 8129,
-        "extract": 2466,
-        "validate": 10,
-        "index": 428
+        "parse": 9733,
+        "extract": 1409,
+        "validate": 4,
+        "index": 591
       },
       "ocr_mean_conf": 0.9907,
       "extraction_methods": [
@@ -2040,13 +2038,13 @@
       "expect": "success",
       "outcome": "needs_review",
       "error": null,
-      "seconds": 12.42,
+      "seconds": 12.833,
       "pages": 1,
       "stage_ms": {
-        "parse": 9418,
-        "extract": 2466,
-        "validate": 8,
-        "index": 480
+        "parse": 10533,
+        "extract": 1514,
+        "validate": 4,
+        "index": 750
       },
       "ocr_mean_conf": 0.9893,
       "extraction_methods": [
@@ -2082,6 +2080,7 @@
           "line_items_count_ok": true,
           "line_items_f1": 1.0,
           "issues": [
+            "INVALID_DATE",
             "LOW_CONFIDENCE"
           ],
           "needs_review": true,
@@ -2097,13 +2096,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 17.078,
+      "seconds": 15.149,
       "pages": 1,
       "stage_ms": {
-        "parse": 12994,
-        "extract": 3544,
-        "validate": 6,
-        "index": 470
+        "parse": 12192,
+        "extract": 2158,
+        "validate": 3,
+        "index": 768
       },
       "ocr_mean_conf": 0.9866,
       "extraction_methods": [
@@ -2142,13 +2141,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 15.335,
+      "seconds": 15.738,
       "pages": 1,
       "stage_ms": {
-        "parse": 11618,
-        "extract": 3129,
+        "parse": 13345,
+        "extract": 1556,
         "validate": 4,
-        "index": 531
+        "index": 792
       },
       "ocr_mean_conf": 0.9898,
       "extraction_methods": [
@@ -2197,13 +2196,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 25.783,
+      "seconds": 25.672,
       "pages": 2,
       "stage_ms": {
-        "parse": 22763,
-        "extract": 2337,
-        "validate": 7,
-        "index": 637
+        "parse": 22005,
+        "extract": 2940,
+        "validate": 8,
+        "index": 684
       },
       "ocr_mean_conf": 0.9912,
       "extraction_methods": [
@@ -2269,13 +2268,13 @@
       "expect": "success",
       "outcome": "needs_review",
       "error": null,
-      "seconds": 0.635,
+      "seconds": 1.554,
       "pages": 2,
       "stage_ms": {
         "parse": 27,
-        "extract": 57,
-        "validate": 27,
-        "index": 488
+        "extract": 50,
+        "validate": 28,
+        "index": 1415
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -2452,13 +2451,13 @@
       "expect": "success",
       "outcome": "needs_review",
       "error": null,
-      "seconds": 0.546,
+      "seconds": 1.514,
       "pages": 1,
       "stage_ms": {
-        "parse": 9,
-        "extract": 19,
+        "parse": 12,
+        "extract": 24,
         "validate": 19,
-        "index": 455
+        "index": 1424
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -2597,13 +2596,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 3.806,
+      "seconds": 1.944,
       "pages": 1,
       "stage_ms": {
         "parse": 9,
-        "extract": 2838,
-        "validate": 4,
-        "index": 905
+        "extract": 1195,
+        "validate": 3,
+        "index": 708
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -2642,13 +2641,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 3.248,
+      "seconds": 2.033,
       "pages": 1,
       "stage_ms": {
         "parse": 10,
-        "extract": 2785,
-        "validate": 6,
-        "index": 393
+        "extract": 1252,
+        "validate": 5,
+        "index": 735
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -2687,13 +2686,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 0.514,
+      "seconds": 0.769,
       "pages": 1,
       "stage_ms": {
-        "parse": 16,
-        "extract": 19,
-        "validate": 14,
-        "index": 422
+        "parse": 13,
+        "extract": 18,
+        "validate": 15,
+        "index": 693
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -2803,13 +2802,13 @@
       "expect": "success",
       "outcome": "needs_review",
       "error": null,
-      "seconds": 0.603,
+      "seconds": 0.878,
       "pages": 1,
       "stage_ms": {
-        "parse": 11,
-        "extract": 21,
-        "validate": 17,
-        "index": 515
+        "parse": 13,
+        "extract": 27,
+        "validate": 20,
+        "index": 787
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -2940,13 +2939,13 @@
       "expect": "success",
       "outcome": "completed",
       "error": null,
-      "seconds": 0.592,
+      "seconds": 0.903,
       "pages": 1,
       "stage_ms": {
-        "parse": 11,
-        "extract": 17,
-        "validate": 8,
-        "index": 518
+        "parse": 13,
+        "extract": 29,
+        "validate": 15,
+        "index": 810
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -3027,13 +3026,13 @@
       "expect": "success",
       "outcome": "needs_review",
       "error": null,
-      "seconds": 4.479,
+      "seconds": 2.107,
       "pages": 1,
       "stage_ms": {
-        "parse": 7,
-        "extract": 2590,
-        "validate": 8,
-        "index": 1825
+        "parse": 15,
+        "extract": 1368,
+        "validate": 4,
+        "index": 670
       },
       "ocr_mean_conf": null,
       "extraction_methods": [
@@ -3076,7 +3075,7 @@
       "expect": "failure_or_partial",
       "outcome": "failed",
       "error": "Corrupted or unreadable PDF: Failed to open file '/home/mahbub/task/ai_document_intelligence_system/backend/evaluation/.eval_storage/uploads/044.pdf' as type pdf.",
-      "seconds": 0.019,
+      "seconds": 0.013,
       "pages": null,
       "stage_ms": {},
       "ocr_mean_conf": null,
@@ -3092,7 +3091,7 @@
       "expect": "failure",
       "outcome": "failed",
       "error": "Corrupted or unreadable PDF: Failed to open file '/home/mahbub/task/ai_document_intelligence_system/backend/evaluation/.eval_storage/uploads/045.pdf' as type pdf.",
-      "seconds": 0.011,
+      "seconds": 0.014,
       "pages": null,
       "stage_ms": {},
       "ocr_mean_conf": null,
@@ -3108,7 +3107,7 @@
       "expect": "failure",
       "outcome": "failed",
       "error": "Corrupted or unreadable image: Truncated File Read",
-      "seconds": 0.014,
+      "seconds": 0.018,
       "pages": 1,
       "stage_ms": {},
       "ocr_mean_conf": null,

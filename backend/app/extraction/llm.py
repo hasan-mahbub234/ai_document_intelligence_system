@@ -14,7 +14,7 @@ from app.extraction.grounding import apply_grounding
 from app.extraction.normalize import normalize_currency, parse_amount, parse_date, to_float
 from app.extraction.prompts import PROMPT_VERSION, SYSTEM_PROMPT, USER_TEMPLATE
 from app.extraction.providers import ProviderSpec, provider_chain, structured_extractor
-from app.extraction.schemas import ExtractedInvoice, LLMExtraction, LLMInvoice
+from app.extraction.schemas import SCHEMA_VERSION, ExtractedInvoice, LLMExtraction, LLMInvoice
 from app.extraction.segmentation import Segment, truncate_for_llm
 
 log = logging.getLogger(__name__)
@@ -76,6 +76,10 @@ def _call_llm(user_content: str) -> tuple[LLMExtraction, dict]:
     raise LLMExtractionError(" | ".join(errors))
 
 
+def _abs(v: float | None) -> float | None:
+    return abs(v) if v is not None else None  # discounts are stored positive and subtracted
+
+
 def _clean_str(v: str | None) -> str | None:
     if v is None:
         return None
@@ -110,8 +114,13 @@ def llm_invoice_to_record(inv: LLMInvoice, seg: Segment, usage: dict, truncated:
         customer_name=_clean_str(inv.customer_name),
         subtotal=to_float(parse_amount(inv.subtotal)),
         tax=to_float(parse_amount(inv.tax)),
+        discount=_abs(to_float(parse_amount(inv.discount))),
+        shipping=to_float(parse_amount(inv.shipping)),
+        other_charges=to_float(parse_amount(inv.other_charges)),
         total=to_float(parse_amount(inv.total)),
         currency=normalize_currency(inv.currency),
+        due_date=(dd.isoformat() if (dd := parse_date(inv.due_date) if inv.due_date else None) else None),
+        payment_terms=_clean_str(inv.payment_terms),
         line_items=items,
         field_confidence=conf,
         uncertain_fields=uncertain,
@@ -122,7 +131,8 @@ def llm_invoice_to_record(inv: LLMInvoice, seg: Segment, usage: dict, truncated:
         page_start=seg.page_start,
         page_end=seg.page_end,
         raw={"llm_output": inv.model_dump(), "usage": usage, "prompt_version": PROMPT_VERSION,
-             "input_truncated": truncated},
+             "schema_version": SCHEMA_VERSION, "input_truncated": truncated,
+             **({"forced_split": True} if seg.forced_split else {})},
     )
 
 

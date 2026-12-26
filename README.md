@@ -8,42 +8,53 @@ searchable (keyword, semantic and hybrid) through a REST API and a Next.js web a
 | | |
 |---|---|
 | **Formats** | PDF (digital, scanned, mixed, multi-page, multi-invoice), JPG, PNG, TIFF (multi-page), XLSX (multi-sheet), XLS, CSV (any delimiter/encoding) |
-| **Extraction** | invoice number, date, supplier, customer, subtotal, tax, total, currency, line items → JSON, with per-field confidence; absent values are `null`, never invented |
-| **Validation** | missing fields, invalid numbers/dates/currencies, line-item math, Σ lines vs subtotal, subtotal + tax vs total, unusual tax rate, duplicates (same number / same supplier+date+total / identical file), low confidence, values not found in the source |
+| **Extraction** | invoice number, date, due date, payment terms, supplier, customer, subtotal, tax, discount, shipping, other charges, total, currency, line items → JSON, with per-field confidence; absent values are `null`, never invented |
+| **Validation** | missing fields, invalid numbers/dates/currencies, line-item math, Σ lines vs subtotal, subtotal + tax + shipping + other − discount vs total (tax-inclusive invoices recognised), unusual tax rate, duplicates (same number / same supplier+date+total / identical file), low confidence, values not found in the source |
 | **API** | uploads, status/progress, results, page text, history, search, corrections + audit, approve, reprocess (single / all failed), cross-verification — OpenAPI at `/docs` |
 | **Search** | Postgres full-text + trigram fuzzy matching + structured filters, pgvector semantic search, hybrid (RRF) |
 | **UI** | dashboard, multi-file upload with progress, document list, document review/correction, review queue, search, cross-verify — light/dark/system theme |
 | **AI** | LangChain structured output on Gemini / Groq / OpenRouter free tiers with automatic provider fallback; Gemini embeddings for semantic search; works offline (heuristic extractor + keyword search) without any key |
-| **Quality** | 122 automated tests (incl. real OCR), 85% line coverage · evaluation on a 49-file labelled dataset — see [docs/EVALUATION.md](docs/EVALUATION.md) |
+| **Review safety** | human corrections and approvals survive re-processing (conflicts flagged), optimistic locking (409 on stale edits), append-only extraction history per run |
+| **Quality** | 150 automated tests (incl. real OCR) · evaluation on a 49-file labelled dataset — see [docs/EVALUATION.md](docs/EVALUATION.md) |
 
-**Measured results** (49-file labelled dataset, 73 invoices, CPU-only OCR; full report in [docs/EVALUATION.md](docs/EVALUATION.md)).
-These numbers were measured with the earlier OpenAI GPT-4o build; re-run `uv run python -m evaluation.run_eval` with a
-`GOOGLE_API_KEY` set to refresh them for the Gemini/Groq/OpenRouter setup (see *Evaluation* below):
+**Measured results** (2026-12-26, prompt `invoice-extract-v4`, 49-file synthetic labelled dataset with 73 invoices, CPU-only OCR).
+The LLM chain was Groq `openai/gpt-oss-120b` for 47 extraction calls, with Gemini `gemini-3.5-flash-lite` as the fallback for 2.
+The analysis and the comparison with the heuristic baseline are in [docs/EVALUATION.md](docs/EVALUATION.md); the
+generated per-file results are in `backend/evaluation/results/`:
 
 | Metric | Value |
 |---|---|
 | Document success rate / failure rate | 100% / 0% |
 | Corrupted or invalid files correctly rejected | 6 / 6 |
 | Invoice detection recall / precision | 100% / 100% |
-| Field-level extraction accuracy (8 header fields) | 97.9% |
+| Field-level extraction accuracy (8 header fields) | 97.9% (heuristic baseline: 88.5%) |
 | Invoices with every field exactly correct | 84.9% |
 | Line-item amount F1 | 100% |
 | No-invention rate (absent fields returned as null) | 100% |
-| Planted validation errors detected | 100% |
-| Mean / p95 time per document | 10.1 s / 28.0 s |
+| Planted validation errors detected | 4 / 4 (heuristic: 2 / 4) |
+| Clean invoices flagged for review | 15.9% (heuristic: 76.8%) |
+| Mean / p95 time per document | 14.6 s / 42.1 s (mostly free-tier rate-limit waits) |
 
 The remaining errors fall into two groups: OCR reading `SI-` as `Sl-` in invoice numbers, and dates where
 both day and month are 12 or less, so the order is ambiguous (e.g. `05/02/2024`). Both are listed in the report.
+One of the four swapped dates was not flagged for review.
 
-## Documentation
+## Deliverables
 
-* [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — architecture & pipeline diagrams, design decisions, scalability, reliability, security
-* [docs/DATABASE.md](docs/DATABASE.md) — ER diagram and schema notes
-* [docs/EVALUATION.md](docs/EVALUATION.md) — measured extraction accuracy, processing time, success/failure rates
-* [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md) — automated test run output and coverage
-* [sample_data/](sample_data/README.md) — 46 ready-made test files (PDF, scans, images, XLSX/XLS/CSV, errors, cross-verification pairs, 1000-page PDF) with expected values
-* [docs/AI_DISCLOSURE.md](docs/AI_DISCLOSURE.md) — LLM prompts used by the system and disclosure of AI-assisted development
-* [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md) — script for the recorded walkthrough
+| # | Deliverable | Where |
+|---|---|---|
+| 1 | Source code | this repository (`backend/`, `frontend/`) |
+| 2 | README and setup instructions | this file — [Running locally](#running-locally-development), [Docker Compose](#running-with-docker-compose) |
+| 3 | Architecture diagram and database schema | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (system and pipeline diagrams, design decisions, scalability, reliability, security) · [docs/DATABASE.md](docs/DATABASE.md) (ER diagram, tables, indexes, migrations) |
+| 4 | Working backend API and frontend | [API overview](#api-overview) · OpenAPI at `http://localhost:8000/docs` · web UI at `http://localhost:3000` |
+| 5 | PDF, image, Excel and CSV pipelines | `backend/app/pipeline/`, `backend/app/extraction/` — flow in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#processing-pipeline) |
+| 6 | Automated tests and test results | `backend/tests/` · [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md) |
+| 7 | Evaluation report with measured metrics | [docs/EVALUATION.md](docs/EVALUATION.md) · raw results in `backend/evaluation/results/` |
+| 8 | Recorded walkthrough | _add the video link here_ |
+| 9 | AI prompts and AI-assistance disclosure | [docs/AI_DISCLOSURE.md](docs/AI_DISCLOSURE.md) |
+
+Sample files to try: [sample_data/](sample_data/README.md) — 46 files (PDFs, scans, images, XLSX/XLS/CSV,
+validation errors, cross-verification pairs, a 1000-page PDF) with expected values.
 
 ## Tech stack
 
@@ -67,14 +78,15 @@ both day and month are 12 or less, so the order is ambiguous (e.g. `05/02/2024`)
 backend/
   app/
     api/routes/        auth, documents, invoices, search, verify (FastAPI routers)
-    core/              settings, security (JWT, Argon2), retry/backoff for AI API calls
+    core/              settings (+ production guard), security (JWT, Argon2), retry/backoff for AI calls, logging
     db/                async + sync engines, vector column resize (vector_admin)
     models/            SQLAlchemy models (schema)
     pipeline/          file-type sniffing, PDF, image, OCR, preprocessing, spreadsheets
     extraction/        LangChain providers (Gemini/Groq/OpenRouter), LLM extractor + prompts + schemas, segmentation, grounding, heuristic, spreadsheet mapper
-    services/          processing orchestrator, validation, search, embeddings, cross-verification, storage
+    services/          processing orchestrator, validation, review carry-over, stale-job recovery, search,
+                       embeddings, cross-verification, storage
     workers/           Celery app and tasks
-    cli.py             `python -m app.cli reindex` (re-embed after changing the embedding model/size)
+    cli.py             maintenance commands: reindex, recover, orphans, create-user
   alembic/             migrations
   tests/               pytest suite
   evaluation/          synthetic labelled-dataset generator, dataset, evaluation harness, results
@@ -82,7 +94,8 @@ frontend/
   src/app/             (auth)/login, register · (app)/dashboard, upload, documents, documents/[id], review, search, verify
   src/components/      app shell, status badges, theme toggle, shadcn/ui components
   src/lib/             API client, types, formatting
-docs/                  architecture, database, evaluation, tests, AI disclosure, walkthrough
+docs/                  architecture, database schema, test results, evaluation, AI prompts and disclosure
+sample_data/           ready-made test files with expected values
 docker-compose.yml
 ```
 
@@ -131,7 +144,8 @@ OPENROUTER_API_KEY=...              # https://openrouter.ai/keys
 * Semantic search uses Gemini embeddings (`EMBEDDING_MODEL=gemini-embedding-2`, `EMBEDDING_DIM=768`) and needs
   `GOOGLE_API_KEY`; without it search is keyword-only. After changing `EMBEDDING_DIM` or the embedding model, run
   `uv run python -m app.cli reindex` (resizes the vector column and re-embeds every document).
-* `GET /api/v1/health` shows the active provider chain and embedding model.
+* `GET /api/v1/health` reports database and Redis status and whether the LLM and embeddings are configured
+  (it does not reveal which provider or model).
 
 ### 2. Database
 
@@ -181,13 +195,39 @@ docker compose up -d --scale worker=4   # more processing capacity
 ```
 
 UI on http://localhost:3000, API docs on http://localhost:8000/docs. Compose runs its own PostgreSQL 17 + pgvector
-(exposed on host port 5435) and Redis, applies migrations on start, and bakes the OCR models into the image.
+(exposed on host port 5435) and Redis, applies migrations in a one-shot `migrate` service before the API starts, and
+bakes the OCR models into the image (a failed download fails the build; `--build-arg BAKE_OCR_MODELS=0` skips it).
+All ports bind to `127.0.0.1`; put a TLS-terminating reverse proxy in front for remote access.
+
+**Production settings.** `ENVIRONMENT=production` makes the API and worker refuse to start with an unsafe
+configuration (default or short `JWT_SECRET`, `COOKIE_SECURE=false`, eager Celery, `CORS_ORIGINS=*`). Also set:
+
+* `JWT_SECRET` — `python -c "import secrets;print(secrets.token_urlsafe(48))"`
+* `COOKIE_SECURE=true`, `CORS_ORIGINS` = the exact UI origin, `TRUSTED_PROXIES` = your reverse proxy only
+* `ALLOW_REGISTRATION=false` once accounts exist (create them with `python -m app.cli create-user`)
+* an LLM provider whose data-use terms are approved for your documents, or `LLM_PROVIDER=none`
+* `STORAGE_DIR` on a persistent volume shared by the API and all workers
+
+**Upgrading.** Back up the database, deploy, and let the `migrate` service run `alembic upgrade head` (all
+migrations in this repository are additive). **Restart the Celery workers** together with the API.
+
+**Maintenance commands** (`cd backend`):
+
+| Command | Purpose |
+|---|---|
+| `uv run python -m app.cli recover` | re-queue documents stuck in `queued` (never sent) or `processing` (worker lost); also runs on worker start |
+| `uv run python -m app.cli reindex [--missing-only]` | rebuild embeddings after a model/dimension change or a quota outage |
+| `uv run python -m app.cli orphans [--delete]` | list (then delete) stored files that no document references |
+| `uv run python -m app.cli create-user EMAIL [--role admin]` | add an account when registration is disabled (password is prompted) |
+
+Logs carry `req=<request id> doc=<document id> task=<task id>`, and every API response has an `X-Request-ID`
+header, so a user-reported error can be found in the logs.
 
 ## Tests
 
 ```bash
 cd backend
-uv run pytest                  # full suite (uses docintel_test; includes real PaddleOCR tests, ~2 min)
+uv run pytest                  # full suite (uses docintel_test; includes real PaddleOCR tests, ~3-4 min on a laptop CPU)
 uv run pytest -m "not ocr"     # fast suite (~30 s)
 uv run pytest --cov=app        # with coverage
 ```
@@ -195,19 +235,21 @@ uv run pytest --cov=app        # with coverage
 Tests never call a real AI API (an autouse fixture fails any test that tries): LLM and embedding calls are
 replaced with deterministic fakes. `tests/test_providers.py` covers provider switching, retries, daily-quota
 handling, provider fallback and the Gemini embedding format; another test covers the heuristic fallback when
-every provider fails. See [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
+every provider fails. Latest run and coverage: [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
 
 ## Evaluation
 
 ```bash
 cd backend
 uv run python -m evaluation.build_dataset     # regenerate the labelled dataset (deterministic)
-uv run python -m evaluation.run_eval          # full pipeline with the configured LLM → docs/EVALUATION.md
+uv run python -m evaluation.run_eval          # full pipeline with the configured LLM → evaluation/results/
 uv run python -m evaluation.run_eval --no-llm # offline baseline (heuristic extractor)
 ```
 
-The full run makes ~75 LLM calls plus embedding calls; on a free tier set `LLM_FALLBACK_PROVIDERS` so a daily
-quota doesn't push invoices into the heuristic fallback (the report lists which model produced each result).
+The evaluation uses its own database (`docintel_eval`, reset on every run). The LLM run needs about 50 extraction
+calls plus embedding calls; on a free tier set `LLM_FALLBACK_PROVIDERS` and `LLM_MAX_CONCURRENCY=1` so rate limits
+and daily quotas don't push invoices into the heuristic fallback. Results are written to
+`backend/evaluation/results/`; the written analysis is [docs/EVALUATION.md](docs/EVALUATION.md).
 
 ## API overview
 
@@ -225,18 +267,19 @@ All endpoints are under `/api/v1` (interactive docs at `/docs`). Authenticate wi
 | `GET /documents/{id}/results` | Structured extraction results (JSON) |
 | `GET /documents/{id}/pages` | Extracted text per page (method, OCR confidence, quality) |
 | `GET /documents/{id}/events` | Processing history |
+| `GET /documents/{id}/extractions` | Append-only extraction history (one entry per run: model, prompt version, AI output, usage) |
 | `GET /documents/{id}/file?inline=` | Original file (download / preview) |
 | `POST /documents/{id}/reprocess?force=` | Re-run processing (failed or finished jobs) |
 | `POST /documents/reprocess-failed` | Re-queue all failed jobs |
 | `DELETE /documents/{id}` | Delete document and derived data |
 | `GET /invoices?q=&supplier=&customer=&invoice_number=&currency=&date_from=&date_to=&min_total=&max_total=&needs_review=&status=&sort=` | Keyword filtering over extracted invoices (review queue = `needs_review=true`) |
 | `GET /invoices/{id}` | One invoice |
-| `PATCH /invoices/{id}` | Manual corrections (audited, re-validated) |
-| `POST /invoices/{id}/approve` · `POST /invoices/{id}/revalidate` | Review actions |
+| `PATCH /invoices/{id}` | Manual corrections (audited, re-validated); send `expected_version` → 409 if changed meanwhile |
+| `POST /invoices/{id}/approve` `{expected_version?}` · `POST /invoices/{id}/revalidate` | Review actions |
 | `GET /invoices/{id}/corrections` | Correction audit trail |
 | `POST /search` `{query, mode: keyword\|semantic\|hybrid, filters, limit}` | Search |
 | `POST /verify` `{document_a_id, document_b_id}` · `GET /verify` · `GET /verify/{id}` | Cross-verification |
-| `GET /health` | DB / Redis / LLM provider chain / embedding model status |
+| `GET /health` | DB / Redis status; whether LLM / embeddings are configured |
 
 Example:
 
@@ -263,6 +306,9 @@ curl -H "Authorization: Bearer $TOKEN" localhost:8000/api/v1/documents/<id>/resu
 | `EMBEDDINGS_ENABLED` / `LLM_ENABLED` | `true` | Turn the AI features off without removing keys |
 | `JWT_SECRET` | — | ≥ 32 random chars |
 | `COOKIE_SECURE` | `false` | Set `true` behind HTTPS |
+| `ENVIRONMENT` | `development` | `staging` / `production` refuse to start with unsafe settings (see [Production settings](#running-with-docker-compose)) |
+| `ALLOW_REGISTRATION` | `true` | `false` disables self sign-up; add users with `python -m app.cli create-user` |
+| `TRUSTED_PROXIES` | `127.0.0.1/32,::1/128` | Proxies whose `X-Forwarded-For` is trusted for rate limiting |
 | `MAX_UPLOAD_MB` / `MAX_FILES_PER_UPLOAD` | 100 / 50 | Upload limits |
 | `LLM_MAX_CONCURRENCY` | 2 | Parallel LLM calls per document (free tiers allow few requests per minute) |
 | `OCR_DPI` / `OCR_FANOUT_THRESHOLD` / `OCR_BATCH_SIZE` | 200 / 40 / 25 | Scanned-PDF OCR rendering and parallelism |
@@ -271,9 +317,27 @@ curl -H "Authorization: Bearer $TOKEN" localhost:8000/api/v1/documents/<id>/resu
 
 ## Known limitations
 
-* The evaluation dataset is synthetic (generated layouts, simulated scan noise). It is labelled exactly and covers
-  every format, but real documents (handwriting, stamps, complex multi-column tables) will score lower.
-* Invoice segmentation of long PDFs is heuristic; layouts without invoice numbers or totals may be merged (capped at 12 pages).
-* Manual corrections are kept in the audit trail but are not re-applied automatically if a document is re-processed.
-* Free-tier LLM quotas are small (some allow ~20 requests/day); large batches need fallbacks or a paid key.
-* Local filesystem storage is for development; use shared/object storage when running workers on several hosts.
+**Extraction**
+* The evaluation dataset is synthetic; real documents (handwriting, stamps, complex tables) will score lower. No
+  real-document benchmark has been run.
+* Ambiguous numeric dates (`05/02/2024`) can be read in the wrong order, and OCR can confuse `I`/`l` in invoice
+  numbers; both are in the evaluation's error analysis.
+* Invoice segmentation of long PDFs is heuristic; segments cut at the 12-page limit are flagged `SEGMENTATION_UNCERTAIN`.
+* The rule-based fallback (no LLM, or every provider failed) reads labelled amounts only, without line items; its
+  invoices are flagged `EXTRACTION_FALLBACK`.
+* 3-decimal currencies (KWD, BHD, OMR…) are stored with 2 decimals; mixed tax rates per line are not modelled.
+
+**Review workflow**
+* A human review is re-applied after re-processing only if the new run produces a matching invoice (by number or
+  position); otherwise it is reported as `CORRECTION_NOT_REAPPLIED` and must be redone (the audit rows are kept).
+* Optimistic locking covers invoice edits and approvals, not document-level actions (re-process, delete).
+* Cross-verification compares one document with one other; there is no many-to-many reconciliation. Duplicate
+  detection does not catch the same invoice re-issued under a different number.
+
+**Platform**
+* Free-tier LLM quotas are small and some free tiers may use submitted data; choose providers accordingly.
+* Storage is local filesystem only (a shared volume is needed for workers on several hosts).
+* Lost queue messages are recovered by the stale-job sweep (worker start or `app.cli recover`), not by an outbox relay.
+* No JWT revocation or refresh tokens, no MFA, rate limits per IP rather than per account, no virus scanning.
+* No metrics endpoint or tracing (structured logs with request/document/task ids only); the UI polls instead of push.
+* The frontend has no automated tests; it is type-checked and linted.

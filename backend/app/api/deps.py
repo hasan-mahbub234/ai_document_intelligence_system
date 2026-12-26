@@ -1,7 +1,9 @@
 """Shared API dependencies: authentication, CSRF guard, rate limiting."""
 
+import ipaddress
 import time
 import uuid
+from functools import lru_cache
 
 import redis.asyncio as aioredis
 from fastapi import Depends, HTTPException, Request, status
@@ -59,12 +61,38 @@ async def get_current_user(
     return user
 
 
+@lru_cache(maxsize=1)
+def _trusted_networks() -> tuple:
+    return tuple(ipaddress.ip_network(p, strict=False) for p in settings.trusted_proxies)
+
+
+def _is_trusted(ip: str) -> bool:
+    try:
+        addr = ipaddress.ip_address(ip)
+    except ValueError:
+        return False
+    return any(addr in net for net in _trusted_networks())
+
+
+def client_ip(request: Request) -> str:
+    """The real client address. X-Forwarded-For is honoured only when the direct peer is a trusted
+    proxy (TRUSTED_PROXIES); the right-most untrusted hop is the client, so a client cannot spoof it."""
+    peer = request.client.host if request.client else "unknown"
+    if not _is_trusted(peer):
+        return peer
+    hops = [h.strip() for h in request.headers.get("x-forwarded-for", "").split(",") if h.strip()]
+    for hop in reversed(hops):
+        if not _is_trusted(hop):
+            return hop
+    return hops[0] if hops else peer
+
+
 def rate_limit(bucket: str, per_minute_setting: str):
     """Fixed-window rate limiter in Redis keyed by client IP (fails open if Redis is down)."""
 
     async def dep(request: Request):
         limit = getattr(settings, per_minute_setting)
-        ip = request.client.host if request.client else "unknown"
+        ip = client_ip(request)
         key = f"rl:{bucket}:{ip}:{int(time.time() // 60)}"
         try:
             r = get_redis()

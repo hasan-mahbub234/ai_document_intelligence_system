@@ -43,6 +43,7 @@ class Segment:
     pages: list[PageText] = field(default_factory=list)
     invoice_number: str | None = None
     has_total: bool = False
+    forced_split: bool = False  # cut at MAX_PAGES_PER_INVOICE_SEGMENT, not at a detected boundary
 
     @property
     def page_start(self) -> int:
@@ -84,6 +85,7 @@ def segment_pages(pages: list[PageText]) -> list[Segment]:
         num_n = normalize_invoice_number(num)
         heading = bool(HEADING_RE.search("\n".join(p.text.splitlines()[:12])))
         start_new = cur is None
+        forced = False
         if cur is not None:
             cur_n = normalize_invoice_number(cur.invoice_number)
             if num_n and cur_n and num_n != cur_n:
@@ -94,8 +96,11 @@ def segment_pages(pages: list[PageText]) -> list[Segment]:
                 start_new = True
             elif len(cur.pages) >= max_pages:
                 start_new = True
+                forced = True
         if start_new:
-            cur = Segment()
+            cur = Segment(forced_split=forced)
+            if segments and forced:
+                segments[-1].forced_split = True  # both sides of an arbitrary cut are uncertain
             segments.append(cur)
         cur.pages.append(p)
         if num and not cur.invoice_number:

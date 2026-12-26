@@ -11,13 +11,20 @@ INVALID_DATE                  unparseable, in the future, or implausibly old
 INVALID_CURRENCY              not an ISO-4217 code
 LINE_ITEM_MATH                quantity × unit_price ≠ line amount
 LINE_ITEMS_SUBTOTAL_MISMATCH  Σ line amounts ≠ subtotal (or ≠ total when no subtotal/tax)
-TOTAL_MISMATCH                subtotal + tax ≠ total
+TOTAL_MISMATCH                subtotal + tax + shipping + other charges − discount ≠ total
+TAX_INCLUSIVE                 (info) totals only reconcile if the subtotal already includes tax
+DISCOUNT_IN_SUBTOTAL          (info) totals only reconcile if the discount is already netted into the subtotal
 TAX_RATE_UNUSUAL              tax / subtotal outside 0-50%
 LOW_CONFIDENCE                model confidence below threshold for a field
 UNGROUNDED_VALUE              value not found in the source text (possible hallucination)
 DUPLICATE_INVOICE             same supplier + invoice number already stored
 POSSIBLE_DUPLICATE            same supplier + date + total under a different number
 NOT_AN_INVOICE                the document does not look like an invoice
+EXTRACTION_FALLBACK           the LLM failed; values come from the regex heuristic (warning)
+SEGMENTATION_UNCERTAIN        the invoice was cut at the page limit, not at a detected boundary (warning)
+INVALID_DATE (due_date)       due date before the invoice date (warning)
+CORRECTION_CONFLICT           re-extraction disagrees with a kept human correction (see services/reviews.py)
+APPROVAL_INVALIDATED          re-extraction changed an approved invoice (see services/reviews.py)
 """
 
 from dataclasses import dataclass
@@ -29,8 +36,9 @@ from sqlalchemy import and_, delete, select
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
-from app.extraction.normalize import ISO_CURRENCIES
+from app.extraction.normalize import ISO_CURRENCIES, money
 from app.models import Document, Invoice, InvoiceStatus, Severity, ValidationIssue
+from app.services.reviews import carried_review_issues
 
 REQUIRED = ("invoice_number", "invoice_date", "supplier_name", "total")
 RECOMMENDED = ("currency", "customer_name", "subtotal", "tax")
@@ -47,9 +55,11 @@ class IssueDraft:
 
 
 def _dec(v) -> Decimal | None:
-    if v is None:
-        return None
-    return v if isinstance(v, Decimal) else Decimal(str(v))
+    """Exact 2-dp Decimal (never a binary float) for every amount used in a rule."""
+    return money(v)
+
+
+ZERO = Decimal("0")
 
 
 def _tol(*values: Decimal | None, n_terms: int = 1) -> Decimal:
@@ -88,7 +98,13 @@ def validate_fields(inv: Invoice) -> list[IssueDraft]:
 
     # --- numeric sanity ---
     subtotal, tax, total = _dec(inv.subtotal), _dec(inv.tax), _dec(inv.total)
-    for f, v in (("subtotal", subtotal), ("tax", tax), ("total", total)):
+    discount = _dec(getattr(inv, "discount", None))
+    shipping = _dec(getattr(inv, "shipping", None))
+    other = _dec(getattr(inv, "other_charges", None))
+    disc = abs(discount) if discount is not None else ZERO  # printed as "-10.00" or "10.00": always subtracted
+    charges = (shipping or ZERO) + (other or ZERO)
+    for f, v in (("subtotal", subtotal), ("tax", tax), ("total", total), ("shipping", shipping),
+                 ("other_charges", other)):
         if v is None:
             continue
         if v < 0 and not is_credit:
@@ -106,6 +122,27 @@ def validate_fields(inv: Invoice) -> list[IssueDraft]:
         elif inv.invoice_date.year < 1990:
             issues.append(IssueDraft("INVALID_DATE", Severity.error,
                                      f"Invoice date {inv.invoice_date} is implausibly old", "invoice_date"))
+
+    due = getattr(inv, "due_date", None)
+    if due and inv.invoice_date and due < inv.invoice_date:
+        issues.append(IssueDraft("INVALID_DATE", Severity.warning,
+                                 f"Due date {due} is before the invoice date {inv.invoice_date}", "due_date"))
+
+    # --- extraction provenance ---
+    raw = inv.raw_extraction or {}
+    if raw.get("llm_error"):
+        issues.append(IssueDraft(
+            "EXTRACTION_FALLBACK", Severity.warning,
+            "The AI extractor failed for this part of the document; values come from the rule-based fallback "
+            "and are less reliable", None, {"error": str(raw["llm_error"])[:300]}))
+    if raw.get("forced_split"):
+        issues.append(IssueDraft(
+            "SEGMENTATION_UNCERTAIN", Severity.warning,
+            f"No invoice boundary was detected; the text was split at the "
+            f"{settings.max_pages_per_invoice_segment}-page limit (pages {inv.page_start}–{inv.page_end}). "
+            "Check that this invoice is complete", None))
+    for code, sev, msg, fld, det in carried_review_issues(inv):
+        issues.append(IssueDraft(code, sev, msg, fld, det))
 
     # --- currency ---
     if inv.currency and inv.currency.upper() not in ISO_CURRENCIES:
@@ -133,28 +170,57 @@ def validate_fields(inv: Invoice) -> list[IssueDraft]:
         s = sum(amounts, Decimal("0"))
         tol = _tol(n_terms=len(amounts))
         if subtotal is not None:
-            if abs(s - subtotal) > tol:
+            # an invoice-level discount may be printed before the subtotal (subtotal is net of it)
+            if abs(s - subtotal) > tol and not (disc and abs(s - disc - subtotal) <= tol):
                 issues.append(IssueDraft(
                     "LINE_ITEMS_SUBTOTAL_MISMATCH", Severity.error,
                     f"Line items sum to {_fmt(s)} but subtotal is {_fmt(subtotal)}", "subtotal",
                     {"line_items_sum": float(s), "subtotal": float(subtotal), "difference": float(s - subtotal)}))
-        elif total is not None and abs(s - total) > tol and not (tax is not None and abs(s + tax - total) <= tol):
+        elif total is not None and not any(
+                abs(s + t + c - d - total) <= tol
+                for t in {ZERO, tax or ZERO} for c in {ZERO, charges} for d in {ZERO, disc}):
             issues.append(IssueDraft(
                 "LINE_ITEMS_SUBTOTAL_MISMATCH", Severity.error,
                 f"Line items sum to {_fmt(s)}, which does not reconcile with total {_fmt(total)}", "total",
                 {"line_items_sum": float(s), "total": float(total)}))
 
-    # --- subtotal + tax = total ---
+    # --- subtotal + tax + shipping + other − discount = total ---
+    tax_inclusive = False
     if subtotal is not None and total is not None:
-        expected = subtotal + (tax or Decimal("0"))
-        if abs(expected - total) > _tol(n_terms=2):
+        t = tax or ZERO
+        n_terms = 2 + sum(v is not None for v in (discount, shipping, other))
+        tol = _tol(n_terms=n_terms)
+        expected = subtotal + t + charges - disc
+        details = {"subtotal": str(subtotal), "tax": str(t), "shipping": str(shipping or ZERO),
+                   "other_charges": str(other or ZERO), "discount": str(disc),
+                   "expected_total": str(expected), "total": str(total), "difference": str(total - expected)}
+        if abs(expected - total) <= tol:
+            pass
+        elif t and abs(subtotal + charges - disc - total) <= tol:
+            # "Subtotal (incl. VAT) 115.00 / of which VAT 15.00 / Total 115.00"
+            tax_inclusive = True
+            issues.append(IssueDraft(
+                "TAX_INCLUSIVE", Severity.info,
+                f"Totals reconcile only if the subtotal already includes tax ({_fmt(t)}); "
+                "treated as a tax-inclusive invoice", "tax", details))
+        elif disc and abs(subtotal + t + charges - total) <= tol:
+            issues.append(IssueDraft(
+                "DISCOUNT_IN_SUBTOTAL", Severity.info,
+                f"Totals reconcile only if the discount ({_fmt(disc)}) is already netted into the subtotal",
+                "discount", details))
+        else:
+            parts = [f"subtotal {_fmt(subtotal)}", f"tax {_fmt(t)}"]
+            if shipping:
+                parts.append(f"shipping {_fmt(shipping)}")
+            if other:
+                parts.append(f"other charges {_fmt(other)}")
+            msg = " + ".join(parts) + (f" − discount {_fmt(disc)}" if disc else "")
             issues.append(IssueDraft(
                 "TOTAL_MISMATCH", Severity.error,
-                f"Subtotal {_fmt(subtotal)} + tax {_fmt(tax or Decimal('0'))} = {_fmt(expected)} "
-                f"but total is {_fmt(total)}", "total",
-                {"expected_total": float(expected), "total": float(total), "difference": float(total - expected)}))
+                f"{msg[0].upper()}{msg[1:]} = {_fmt(expected)} but total is {_fmt(total)}", "total", details))
     if subtotal is not None and tax is not None and subtotal > 0:
-        rate = tax / subtotal
+        base = subtotal - tax if tax_inclusive and subtotal > tax else subtotal
+        rate = tax / base
         if rate < 0 or rate > Decimal("0.5"):
             issues.append(IssueDraft("TAX_RATE_UNUSUAL", Severity.warning,
                                      f"Tax rate {float(rate):.1%} is outside the expected 0–50% range", "tax",

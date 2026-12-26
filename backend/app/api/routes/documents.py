@@ -17,6 +17,7 @@ from app.models import (
     Document,
     DocumentPage,
     DocumentStatus,
+    ExtractionRun,
     FileType,
     Invoice,
     InvoiceStatus,
@@ -30,6 +31,7 @@ from app.schemas.api import (
     DocumentOut,
     DocumentStatusOut,
     EventOut,
+    ExtractionRunOut,
     InvoiceOut,
     IssueOut,
     Page,
@@ -54,6 +56,7 @@ async def enqueue(db: AsyncSession, doc: Document) -> None:
         # .delay() is blocking I/O (and runs the whole pipeline in eager/test mode): keep it off the loop
         res = await asyncio.to_thread(process_document.delay, str(doc.id))
         doc.task_id = res.id
+        log.info("Queued document %s as task %s", doc.id, res.id)  # links this request id to the worker logs
     except Exception as exc:  # broker unavailable
         log.exception("Failed to enqueue %s", doc.id)
         doc.status = DocumentStatus.failed
@@ -252,6 +255,17 @@ async def get_events(doc_id: uuid.UUID, user: User = Depends(get_current_user), 
     await get_owned_document(doc_id, user, db)
     rows = (await db.scalars(select(ProcessingEvent).where(ProcessingEvent.document_id == doc_id)
                              .order_by(ProcessingEvent.created_at))).all()
+    return rows
+
+
+@router.get("/{doc_id}/extractions", response_model=list[ExtractionRunOut],
+            summary="Extraction history: what every processing run produced (newest first)")
+async def get_extractions(doc_id: uuid.UUID, user: User = Depends(get_current_user),
+                          db: AsyncSession = Depends(get_db)):
+    await get_owned_document(doc_id, user, db)
+    rows = (await db.scalars(select(ExtractionRun).where(ExtractionRun.document_id == doc_id,
+                                                         ExtractionRun.owner_id == user.id)
+                             .order_by(ExtractionRun.run.desc()))).all()
     return rows
 
 

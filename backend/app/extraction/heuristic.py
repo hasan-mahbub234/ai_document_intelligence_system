@@ -16,6 +16,8 @@ HEURISTIC_CONFIDENCE = 0.55
 _LABELS = {
     "subtotal": r"(?:sub[\s-]?total|net\s+amount|amount\s+before\s+tax|total\s+excl\.?\s*(?:vat|tax))",
     "tax": r"(?:total\s+tax|tax\s+amount|vat|gst|sales\s+tax|tax)(?:\s*\(?[\d.]+\s*%\)?)?",
+    "discount": r"(?:discount|less\s+discount|rebate)(?:\s*\(?[\d.]+\s*%\)?)?",
+    "shipping": r"(?:shipping(?:\s*(?:&|and)\s*handling)?|freight|delivery\s+(?:charges?|fees?)|postage)",
     "total": r"(?:grand\s+total|total\s+due|amount\s+due|balance\s+due|total\s+amount|invoice\s+total|total)",
 }
 _DATE_LABEL = re.compile(
@@ -77,6 +79,11 @@ def heuristic_extract(seg: Segment) -> list[ExtractedInvoice]:
                 break
     for field in ("subtotal", "tax", "total"):
         setattr(rec, field, _labelled_amount(text, _LABELS[field]))
+    for field in ("discount", "shipping"):
+        v = _labelled_amount(text, _LABELS[field])
+        setattr(rec, field, abs(v) if v is not None else None)
+    if seg.forced_split:
+        rec.raw["forced_split"] = True
     rec.currency = detect_currency(text)
     rec.field_confidence = {
         f: (HEURISTIC_CONFIDENCE if getattr(rec, f) not in (None, []) else 1.0)

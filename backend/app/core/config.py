@@ -4,12 +4,14 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Annotated
 
-from pydantic import AliasChoices, Field, field_validator
+from pydantic import AliasChoices, Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
 REPO_DIR = BACKEND_DIR.parent
 LLM_PROVIDERS = ("gemini", "groq", "openrouter")
+DEFAULT_JWT_SECRET = "change-me-in-production-please-32+chars"
+PRODUCTION_ENVIRONMENTS = ("production", "prod", "staging")
 
 
 class Settings(BaseSettings):
@@ -34,7 +36,7 @@ class Settings(BaseSettings):
     max_files_per_upload: int = 50
 
     # --- Security ---
-    jwt_secret: str = Field(default="change-me-in-production-please-32+chars", min_length=32)
+    jwt_secret: str = Field(default=DEFAULT_JWT_SECRET, min_length=32)
     jwt_algorithm: str = "HS256"
     jwt_expire_minutes: int = 60 * 12
     cookie_name: str = "docintel_session"
@@ -42,6 +44,10 @@ class Settings(BaseSettings):
     cors_origins: Annotated[list[str], NoDecode] = ["http://localhost:3000"]
     login_rate_limit_per_minute: int = 10
     upload_rate_limit_per_minute: int = 30
+    allow_registration: bool = True  # set false to stop self-service sign-up
+    # proxies whose X-Forwarded-For is trusted for the client IP (rate limits); the Next.js server
+    # proxies /api, so without this every user would share the proxy's rate-limit bucket
+    trusted_proxies: Annotated[list[str], NoDecode] = ["127.0.0.1/32", "::1/128"]
 
     # --- LLM (invoice extraction), via LangChain ---
     # provider: gemini | groq | openrouter | none (none = rule-based heuristic extractor only)
@@ -94,6 +100,44 @@ class Settings(BaseSettings):
         if isinstance(v, str) and not v.strip().startswith("["):
             return [o.strip() for o in v.split(",") if o.strip()]
         return v
+
+    @field_validator("trusted_proxies", mode="before")
+    @classmethod
+    def _split_proxies(cls, v):
+        if isinstance(v, str):
+            return [p.strip() for p in v.split(",") if p.strip()]
+        return v
+
+    @field_validator("trusted_proxies", mode="after")
+    @classmethod
+    def _check_proxies(cls, v: list[str]) -> list[str]:
+        import ipaddress
+
+        for p in v:
+            ipaddress.ip_network(p, strict=False)  # raises ValueError with the bad entry
+        return v
+
+    @property
+    def is_production(self) -> bool:
+        return self.environment.strip().lower() in PRODUCTION_ENVIRONMENTS
+
+    @model_validator(mode="after")
+    def _production_safety(self):
+        """Refuse insecure settings outside development, with a message naming each problem."""
+        if not self.is_production:
+            return self
+        problems = []
+        if self.jwt_secret == DEFAULT_JWT_SECRET:
+            problems.append("JWT_SECRET is the public default; set 32+ random characters")
+        if not self.cookie_secure:
+            problems.append("COOKIE_SECURE must be true (HTTPS)")
+        if self.celery_task_always_eager:
+            problems.append("CELERY_TASK_ALWAYS_EAGER must be false")
+        if "*" in self.cors_origins:
+            problems.append("CORS_ORIGINS must not contain '*'")
+        if problems:
+            raise ValueError(f"Unsafe configuration for ENVIRONMENT={self.environment}: " + "; ".join(problems))
+        return self
 
     @field_validator("storage_dir", mode="after")
     @classmethod

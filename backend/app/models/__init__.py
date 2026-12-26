@@ -5,6 +5,7 @@ from app.models.entities import (  # noqa: F401
     DocumentChunk,
     DocumentPage,
     DocumentStatus,
+    ExtractionRun,
     FileType,
     Invoice,
     InvoiceStatus,

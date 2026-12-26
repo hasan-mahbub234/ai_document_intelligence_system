@@ -37,6 +37,8 @@ async def _authenticate(db: AsyncSession, email: str, password: str) -> User:
 @router.post("/register", response_model=TokenOut, status_code=201,
              dependencies=[Depends(rate_limit("register", "login_rate_limit_per_minute"))])
 async def register(body: RegisterRequest, response: Response, db: AsyncSession = Depends(get_db)):
+    if not settings.allow_registration:
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "Registration is disabled on this server")
     exists = await db.scalar(select(User.id).where(func.lower(User.email) == body.email.lower()))
     if exists:
         raise HTTPException(status.HTTP_409_CONFLICT, "An account with this email already exists")

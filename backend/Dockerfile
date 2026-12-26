@@ -18,8 +18,15 @@ COPY alembic.ini ./
 ENV PATH="/app/.venv/bin:$PATH"
 
 USER app
-# bake the OCR models into the image so workers start without network access
-RUN python -c "from app.pipeline.ocr import get_engine; get_engine()" || true
+# Bake the OCR models into the image so workers start without network access. A failure here fails
+# the build (it used to be ignored, leaving an image that downloads models at first OCR or cannot OCR
+# offline). For a build without network access pass --build-arg BAKE_OCR_MODELS=0 deliberately.
+ARG BAKE_OCR_MODELS=1
+RUN if [ "$BAKE_OCR_MODELS" = "1" ]; then python -c "from app.pipeline.ocr import get_engine; get_engine()"; \
+    else echo "Skipping OCR model download (models fetched on first use)"; fi
 RUN mkdir -p /app/storage
 EXPOSE 8000
-CMD ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port 8000 --workers 2 --proxy-headers"]
+# Migrations are a separate step (`alembic upgrade head`; the compose `migrate` service), so several
+# API replicas never race to migrate. Client IPs are resolved from X-Forwarded-For by the app itself
+# (TRUSTED_PROXIES), so uvicorn's own proxy-header rewriting is not used.
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]

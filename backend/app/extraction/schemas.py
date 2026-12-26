@@ -4,6 +4,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+SCHEMA_VERSION = "llm-extraction-2"  # bump when LLMExtraction changes shape
+
 INVOICE_FIELDS = (
     "invoice_number", "invoice_date", "supplier_name", "customer_name",
     "subtotal", "tax", "total", "currency", "line_items",
@@ -37,8 +39,15 @@ class LLMInvoice(BaseModel):
     customer_name: str | None = Field(description="Buyer / bill-to party")
     subtotal: float | None = Field(description="Amount before tax, as printed")
     tax: float | None = Field(description="Total tax amount (VAT/GST/sales tax), as printed")
+    discount: float | None = Field(default=None, description="Invoice-level discount as a positive number, "
+                                                             "only if printed; null otherwise")
+    shipping: float | None = Field(default=None, description="Shipping / freight / delivery charge, only if printed")
+    other_charges: float | None = Field(default=None, description="Other printed charges between subtotal and "
+                                                                  "total (handling, fees, rounding), summed")
     total: float | None = Field(description="Grand total / amount due, as printed")
     currency: str | None = Field(description="ISO 4217 code, e.g. USD, EUR, BDT")
+    due_date: str | None = Field(default=None, description="Payment due date YYYY-MM-DD, only if printed")
+    payment_terms: str | None = Field(default=None, description="Payment terms as written, e.g. 'Net 30'")
     line_items: list[LLMLineItem]
     confidence: LLMFieldConfidence
     uncertain_fields: list[str] = Field(description="Fields that are illegible, ambiguous or guessed")
@@ -60,8 +69,13 @@ class ExtractedInvoice(BaseModel):
     customer_name: str | None = None
     subtotal: float | None = None
     tax: float | None = None
+    discount: float | None = None
+    shipping: float | None = None
+    other_charges: float | None = None
     total: float | None = None
     currency: str | None = None
+    due_date: str | None = None  # ISO date
+    payment_terms: str | None = None
     line_items: list[dict] = Field(default_factory=list)
     field_confidence: dict[str, float] = Field(default_factory=dict)
     uncertain_fields: list[str] = Field(default_factory=list)
