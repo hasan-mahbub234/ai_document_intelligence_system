@@ -27,8 +27,10 @@ many files at once.
 | `08_large_documents/` | 50-page scanned PDF (25 invoices); **1000-page** digital PDF (250 invoices) | Progress bar and stages. The 50-page scan triggers parallel OCR batches (more than 40 pages). The 1000-page PDF splits into 250 invoices. |
 | `09_corrupted_invalid/` | truncated PDF, random bytes, broken PNG, fake XLSX, empty CSV, PDF renamed `.png`, `.txt` | Fake XLSX, empty CSV, disguised PDF and `.txt` are **rejected at upload** with a reason. The other three **fail** with a clear error and can be reprocessed. |
 
-> ⚠️ `digital_1000_pages_250_invoices.pdf` makes about **250 GPT-4o calls** (roughly US$1–2) and
-> takes about 3–6 minutes. Everything else together costs a few cents.
+> ⚠️ `digital_1000_pages_250_invoices.pdf` makes about **250 LLM calls**. That is more than most free daily
+> quotas (some Gemini free tiers allow ~20 requests/day), so set `LLM_FALLBACK_PROVIDERS` (e.g. `groq,openrouter`)
+> or use a paid key; invoices that no provider could process fall back to the heuristic extractor and go to review.
+> With a paid key it takes about 3–6 minutes. Everything else together needs about 60 LLM calls.
 
 ## Feature walkthrough
 
@@ -59,7 +61,7 @@ many files at once.
 
 ## Tested result
 
-The whole pack (except the 1000-page PDF) was run through the live stack (API + Celery + GPT-4o):
+The whole pack (except the 1000-page PDF) was run through the live stack (API + Celery + GPT-4o, the original OpenAI build; re-check with your configured provider):
 **38 / 38 files behaved as expected.**
 - Every accepted file found the right number of invoices, and all totals matched.
 - All corrupted and invalid files were rejected or failed cleanly.

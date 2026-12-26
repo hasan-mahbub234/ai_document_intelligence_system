@@ -27,7 +27,7 @@ app = FastAPI(
     version="1.0.0",
     description=(
         "AI-powered document intelligence: upload invoices/receipts as PDF, images or spreadsheets, "
-        "extract structured data with OCR + GPT-4o, validate it, review/correct it and search it.\n\n"
+        "extract structured data with OCR + an LLM (Gemini, Groq or OpenRouter via LangChain), validate it, review/correct it and search it.\n\n"
         "Authenticate with **POST /api/v1/auth/token** (Authorize button) or send a Bearer token."
     ),
     lifespan=lifespan,
@@ -81,7 +81,9 @@ async def health():
         checks["redis"] = "ok"
     except Exception as exc:
         checks["redis"] = f"error: {type(exc).__name__}"
-    checks["llm"] = f"configured ({settings.openai_model})" if settings.llm_available else "disabled (heuristic fallback)"
-    checks["embeddings"] = "configured" if settings.embeddings_available else "disabled"
+    checks["llm"] = (f"configured ({settings.llm_label})" if settings.llm_available
+                     else "disabled (heuristic extractor): set LLM_PROVIDER and its API key")
+    checks["embeddings"] = (f"configured ({settings.embedding_label})" if settings.embeddings_available
+                            else "disabled (keyword search only): set GOOGLE_API_KEY")
     ok = checks["database"] == "ok" and checks["redis"] == "ok"
     return JSONResponse(status_code=200 if ok else 503, content={"status": "ok" if ok else "degraded", **checks})

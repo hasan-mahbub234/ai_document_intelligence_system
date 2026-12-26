@@ -1,4 +1,4 @@
-"""Pydantic schemas used as OpenAI Structured Outputs (strict JSON schema) and internal records."""
+"""Pydantic schemas: the LLM structured-output contract (LangChain with_structured_output) and internal records."""
 
 from typing import Literal
 

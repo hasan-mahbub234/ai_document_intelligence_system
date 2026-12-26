@@ -1,7 +1,7 @@
 # DocIntel — AI-Powered Document Intelligence System
 
 Upload invoices, receipts, scanned PDFs, photos and spreadsheets; DocIntel extracts the text (PyMuPDF / PaddleOCR /
-pandas), pulls out structured invoice data with GPT-4o, validates it, flags what needs a human, lets reviewers
+pandas), pulls out structured invoice data with an LLM (Gemini, Groq or OpenRouter through LangChain, switchable in `.env`), validates it, flags what needs a human, lets reviewers
 correct and approve it, cross-verifies documents against each other (PDF↔PDF, PDF↔Excel) and makes everything
 searchable (keyword, semantic and hybrid) through a REST API and a Next.js web app with light and dark themes.
 
@@ -13,9 +13,12 @@ searchable (keyword, semantic and hybrid) through a REST API and a Next.js web a
 | **API** | uploads, status/progress, results, page text, history, search, corrections + audit, approve, reprocess (single / all failed), cross-verification — OpenAPI at `/docs` |
 | **Search** | Postgres full-text + trigram fuzzy matching + structured filters, pgvector semantic search, hybrid (RRF) |
 | **UI** | dashboard, multi-file upload with progress, document list, document review/correction, review queue, search, cross-verify — light/dark/system theme |
-| **Quality** | 99 automated tests (incl. real OCR), 86% line coverage · evaluation on a 49-file labelled dataset — see [docs/EVALUATION.md](docs/EVALUATION.md) |
+| **AI** | LangChain structured output on Gemini / Groq / OpenRouter free tiers with automatic provider fallback; Gemini embeddings for semantic search; works offline (heuristic extractor + keyword search) without any key |
+| **Quality** | 122 automated tests (incl. real OCR), 85% line coverage · evaluation on a 49-file labelled dataset — see [docs/EVALUATION.md](docs/EVALUATION.md) |
 
-**Measured results** (49-file labelled dataset, 73 invoices, GPT-4o, CPU-only OCR; full report in [docs/EVALUATION.md](docs/EVALUATION.md)):
+**Measured results** (49-file labelled dataset, 73 invoices, CPU-only OCR; full report in [docs/EVALUATION.md](docs/EVALUATION.md)).
+These numbers were measured with the earlier OpenAI GPT-4o build; re-run `uv run python -m evaluation.run_eval` with a
+`GOOGLE_API_KEY` set to refresh them for the Gemini/Groq/OpenRouter setup (see *Evaluation* below):
 
 | Metric | Value |
 |---|---|
@@ -53,7 +56,7 @@ both day and month are 12 or less, so the order is ambiguous (e.g. `05/02/2024`)
 | Digital PDFs | PyMuPDF |
 | OCR | PaddleOCR 3 (PP-OCRv5 mobile) + OpenCV/Pillow preprocessing |
 | Spreadsheets | pandas + openpyxl / xlrd |
-| AI | OpenAI GPT-4o (Structured Outputs) + text-embedding-3-small |
+| AI | LangChain (`langchain-google-genai`, `langchain-groq`, `langchain-openai` for OpenRouter) · default LLM `gemini-3.5-flash`, fallbacks `openai/gpt-oss-120b` (Groq), `nvidia/nemotron-3.5-super-vl:free` (OpenRouter) · embeddings `gemini-embedding-2` (768-d) |
 | Auth | JWT (PyJWT) in HttpOnly cookie / Bearer + Argon2id |
 | Testing | pytest, pytest-asyncio, httpx (ASGI), real PaddleOCR |
 | Deployment | Docker + Docker Compose |
@@ -64,13 +67,14 @@ both day and month are 12 or less, so the order is ambiguous (e.g. `05/02/2024`)
 backend/
   app/
     api/routes/        auth, documents, invoices, search, verify (FastAPI routers)
-    core/              settings, security (JWT, Argon2)
-    db/                async + sync engines
+    core/              settings, security (JWT, Argon2), retry/backoff for AI API calls
+    db/                async + sync engines, vector column resize (vector_admin)
     models/            SQLAlchemy models (schema)
     pipeline/          file-type sniffing, PDF, image, OCR, preprocessing, spreadsheets
-    extraction/        LLM extractor + prompts + schemas, segmentation, grounding, heuristic, spreadsheet mapper
+    extraction/        LangChain providers (Gemini/Groq/OpenRouter), LLM extractor + prompts + schemas, segmentation, grounding, heuristic, spreadsheet mapper
     services/          processing orchestrator, validation, search, embeddings, cross-verification, storage
     workers/           Celery app and tasks
+    cli.py             `python -m app.cli reindex` (re-embed after changing the embedding model/size)
   alembic/             migrations
   tests/               pytest suite
   evaluation/          synthetic labelled-dataset generator, dataset, evaluation harness, results
@@ -92,8 +96,42 @@ pgvector, Redis 7. (Or skip to *Docker Compose* below.)
 Settings are read from `.env` in the repository root **or** `backend/.env` (see [.env.example](.env.example)):
 
 ```bash
-cp .env.example .env      # then set OPENAI_API_KEY, DATABASE_URL, REDIS_URL, JWT_SECRET
+cp .env.example .env      # then set DATABASE_URL, REDIS_URL, JWT_SECRET and GOOGLE_API_KEY
 ```
+
+#### Choosing the AI provider
+
+Extraction runs through LangChain; pick the provider in `.env`, no code change:
+
+```bash
+LLM_PROVIDER=gemini                 # gemini | groq | openrouter | none
+GEMINI_MODEL=                       # model per provider; blank = default (table below)
+GROQ_MODEL=
+OPENROUTER_MODEL=                   # OpenRouter ids are vendor/model, e.g. google/gemma-4-31b-it:free
+LLM_FALLBACK_PROVIDERS=groq,openrouter   # optional: tried in order when the main provider fails
+GOOGLE_API_KEY=...                  # https://aistudio.google.com/apikey  (also used for embeddings)
+GROQ_API_KEY=...                    # https://console.groq.com/keys
+OPENROUTER_API_KEY=...              # https://openrouter.ai/keys
+```
+
+| Provider | Default model | Structured output |
+|---|---|---|
+| `gemini` | `gemini-3.5-flash` | native JSON schema |
+| `groq` | `openai/gpt-oss-120b` | tool calling |
+| `openrouter` | `nvidia/nemotron-3.5-super-vl:free` | tool calling (OpenAI-compatible API) |
+
+* Providers without an API key are skipped, so you can list fallbacks before you have every key.
+* Rate limits (HTTP 429) and timeouts are retried with backoff, honouring the server's "retry in N s" hint; a
+  **daily** quota error is not retried and moves straight to the next provider. If every provider fails, that
+  invoice segment falls back to the rule-based heuristic extractor and is flagged for review.
+* Free tiers allow only a few requests per minute, so `LLM_MAX_CONCURRENCY` defaults to 2. A 1000-page PDF with
+  250 invoices needs ~250 LLM calls: more than most free daily quotas, so configure fallbacks for it.
+* Free tiers may use your prompts to improve the provider's models (Google AI Studio free tier, many OpenRouter
+  `:free` models). Don't send confidential documents through a free key; use a paid key for real data.
+* Semantic search uses Gemini embeddings (`EMBEDDING_MODEL=gemini-embedding-2`, `EMBEDDING_DIM=768`) and needs
+  `GOOGLE_API_KEY`; without it search is keyword-only. After changing `EMBEDDING_DIM` or the embedding model, run
+  `uv run python -m app.cli reindex` (resizes the vector column and re-embeds every document).
+* `GET /api/v1/health` shows the active provider chain and embedding model.
 
 ### 2. Database
 
@@ -109,6 +147,10 @@ cd backend
 uv sync
 uv run alembic upgrade head
 ```
+
+Upgrading an existing database from the OpenAI build: migration `5b1e9d2a7c40` changes the vector column
+from 1536 to 768 dimensions and clears the old chunks; with `GOOGLE_API_KEY` set, run
+`uv run python -m app.cli reindex` to re-embed existing documents (or `--missing-only` to resume).
 
 A Redis for development: `docker run -d --name docintel-redis -p 127.0.0.1:6380:6379 redis:7-alpine`.
 
@@ -133,7 +175,7 @@ The first OCR job downloads the PaddleOCR models (~20 MB) into `~/.paddlex`.
 ## Running with Docker Compose
 
 ```bash
-cp .env.example .env    # set OPENAI_API_KEY and JWT_SECRET
+cp .env.example .env    # set JWT_SECRET and GOOGLE_API_KEY (optionally GROQ_API_KEY / OPENROUTER_API_KEY)
 docker compose up --build
 docker compose up -d --scale worker=4   # more processing capacity
 ```
@@ -150,17 +192,22 @@ uv run pytest -m "not ocr"     # fast suite (~30 s)
 uv run pytest --cov=app        # with coverage
 ```
 
-Tests never call OpenAI: LLM and embedding calls are replaced with deterministic fakes; one test suite
-exercises the fallback path when the API fails. See [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
+Tests never call a real AI API (an autouse fixture fails any test that tries): LLM and embedding calls are
+replaced with deterministic fakes. `tests/test_providers.py` covers provider switching, retries, daily-quota
+handling, provider fallback and the Gemini embedding format; another test covers the heuristic fallback when
+every provider fails. See [docs/TEST_RESULTS.md](docs/TEST_RESULTS.md).
 
 ## Evaluation
 
 ```bash
 cd backend
 uv run python -m evaluation.build_dataset     # regenerate the labelled dataset (deterministic)
-uv run python -m evaluation.run_eval          # full pipeline with GPT-4o → docs/EVALUATION.md
+uv run python -m evaluation.run_eval          # full pipeline with the configured LLM → docs/EVALUATION.md
 uv run python -m evaluation.run_eval --no-llm # offline baseline (heuristic extractor)
 ```
+
+The full run makes ~75 LLM calls plus embedding calls; on a free tier set `LLM_FALLBACK_PROVIDERS` so a daily
+quota doesn't push invoices into the heuristic fallback (the report lists which model produced each result).
 
 ## API overview
 
@@ -189,7 +236,7 @@ All endpoints are under `/api/v1` (interactive docs at `/docs`). Authenticate wi
 | `GET /invoices/{id}/corrections` | Correction audit trail |
 | `POST /search` `{query, mode: keyword\|semantic\|hybrid, filters, limit}` | Search |
 | `POST /verify` `{document_a_id, document_b_id}` · `GET /verify` · `GET /verify/{id}` | Cross-verification |
-| `GET /health` | DB / Redis / LLM status |
+| `GET /health` | DB / Redis / LLM provider chain / embedding model status |
 
 Example:
 
@@ -206,12 +253,18 @@ curl -H "Authorization: Bearer $TOKEN" localhost:8000/api/v1/documents/<id>/resu
 |---|---|---|
 | `DATABASE_URL` | — | `postgresql+asyncpg://…/docintel_db` |
 | `REDIS_URL` | `redis://localhost:6380/0` | Celery broker/result backend, rate limits |
-| `OPENAI_API_KEY` | empty | Enables GPT-4o extraction + embeddings; empty → heuristic extractor, keyword search |
-| `OPENAI_MODEL` / `OPENAI_EMBEDDING_MODEL` | `gpt-4o` / `text-embedding-3-small` | Models |
+| `LLM_PROVIDER` | `gemini` | `gemini` \| `groq` \| `openrouter` \| `none` (heuristic extractor only) |
+| `GEMINI_MODEL` / `GROQ_MODEL` / `OPENROUTER_MODEL` | empty | Model for each provider (main or fallback); empty = provider default. `LLM_MODEL` is still read as a legacy override for the main provider only |
+| `LLM_FALLBACK_PROVIDERS` | empty | Comma-separated providers tried in order after the main one |
+| `GOOGLE_API_KEY` (alias `GEMINI_API_KEY`) / `GROQ_API_KEY` / `OPENROUTER_API_KEY` | empty | Provider keys; a provider without a key is skipped. No key at all → heuristic extractor |
+| `LLM_STRUCTURED_METHOD` / `LLM_TEMPERATURE` | empty | Override structured-output method (`json_schema`, `function_calling`, `json_mode`) / temperature |
+| `LLM_MAX_RETRIES` / `LLM_RETRY_MAX_WAIT_SECONDS` / `LLM_TIMEOUT_SECONDS` | 6 / 60 / 120 | Retries per provider on 429/5xx/timeouts |
+| `EMBEDDING_MODEL` / `EMBEDDING_DIM` | `gemini-embedding-2` / 768 | Gemini embeddings (needs `GOOGLE_API_KEY`); dim ≤ 2000 for the HNSW index |
+| `EMBEDDINGS_ENABLED` / `LLM_ENABLED` | `true` | Turn the AI features off without removing keys |
 | `JWT_SECRET` | — | ≥ 32 random chars |
 | `COOKIE_SECURE` | `false` | Set `true` behind HTTPS |
 | `MAX_UPLOAD_MB` / `MAX_FILES_PER_UPLOAD` | 100 / 50 | Upload limits |
-| `LLM_MAX_CONCURRENCY` | 6 | Parallel LLM calls per document |
+| `LLM_MAX_CONCURRENCY` | 2 | Parallel LLM calls per document (free tiers allow few requests per minute) |
 | `OCR_DPI` / `OCR_FANOUT_THRESHOLD` / `OCR_BATCH_SIZE` | 200 / 40 / 25 | Scanned-PDF OCR rendering and parallelism |
 | `LOW_CONFIDENCE_THRESHOLD` / `AMOUNT_TOLERANCE` | 0.7 / 0.02 | Validation tuning |
 | `SEMANTIC_MIN_SIMILARITY` | 0.3 | Cosine-similarity floor for semantic hits |
@@ -222,4 +275,5 @@ curl -H "Authorization: Bearer $TOKEN" localhost:8000/api/v1/documents/<id>/resu
   every format, but real documents (handwriting, stamps, complex multi-column tables) will score lower.
 * Invoice segmentation of long PDFs is heuristic; layouts without invoice numbers or totals may be merged (capped at 12 pages).
 * Manual corrections are kept in the audit trail but are not re-applied automatically if a document is re-processed.
+* Free-tier LLM quotas are small (some allow ~20 requests/day); large batches need fallbacks or a paid key.
 * Local filesystem storage is for development; use shared/object storage when running workers on several hosts.

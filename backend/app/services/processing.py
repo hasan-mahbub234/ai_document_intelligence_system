@@ -11,6 +11,7 @@ Every stage writes a ProcessingEvent so the full history is auditable.
 import logging
 import time
 import uuid
+from collections import Counter
 from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
@@ -229,8 +230,15 @@ def _extract(doc: Document, pages: list[PageText], info: dict) -> list[Extracted
                 set_state(doc.id, progress=PARSE_END + int((EXTRACT_END - PARSE_END) * done["n"] / len(segments)))
 
         if settings.llm_available:
-            records.extend(extract_segments(segments, doc.original_filename, on_done=tick))
-            info["extractor"] = f"llm:{settings.openai_model}"
+            llm_records = extract_segments(segments, doc.original_filename, on_done=tick)
+            records.extend(llm_records)
+            info["extractor"] = f"llm:{settings.llm_label}"
+            used = Counter(r.model_name or r.method for r in llm_records)
+            if used:
+                info["models_used"] = dict(used)
+            fallbacks = sum(1 for r in llm_records if r.method == "heuristic")
+            if fallbacks:
+                info["heuristic_fallbacks"] = fallbacks
         else:
             for seg in segments:
                 records.extend(heuristic_extract(seg))
@@ -310,7 +318,7 @@ def _validate(doc: Document, invoice_ids: list[uuid.UUID], pages: list[PageText]
 
 def _index(doc: Document, invoice_ids: list[uuid.UUID], pages: list[PageText], info: dict) -> None:
     if not settings.embeddings_available:
-        info["message"] = "Embeddings disabled (no OpenAI key) — keyword search only"
+        info["message"] = "Embeddings disabled (EMBEDDING_PROVIDER=none or no GOOGLE_API_KEY) — keyword search only"
         return
     chunks: list[DocumentChunk] = []
     for p in pages:
@@ -331,12 +339,12 @@ def _index(doc: Document, invoice_ids: list[uuid.UUID], pages: list[PageText], i
                                         content=summary))
     if not chunks:
         return
-    vectors = embeddings.embed_texts([c.content for c in chunks])
+    vectors = embeddings.embed_texts([c.content for c in chunks], title=doc.original_filename)
     for c, v in zip(chunks, vectors):
         c.embedding = v
     with sync_session() as s:
         s.add_all(chunks)
-    info.update(chunks=len(chunks), message=f"{len(chunks)} chunks embedded")
+    info.update(chunks=len(chunks), model=settings.embedding_label, message=f"{len(chunks)} chunks embedded")
 
 
 def finalize(doc_id: uuid.UUID) -> DocumentStatus:

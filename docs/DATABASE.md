@@ -134,7 +134,7 @@ erDiagram
         int chunk_index
         varchar kind "page | invoice"
         text content
-        vector embedding "1536-d, HNSW cosine"
+        vector embedding "768-d (EMBEDDING_DIM), HNSW cosine"
     }
     verification_runs {
         uuid id PK
@@ -157,7 +157,7 @@ erDiagram
 | `validation_issues` | Output of the validation rules (`MISSING_FIELD`, `TOTAL_MISMATCH`, `LINE_ITEMS_SUBTOTAL_MISMATCH`, `LINE_ITEM_MATH`, `INVALID_NUMBER`, `INVALID_DATE`, `INVALID_CURRENCY`, `TAX_RATE_UNUSUAL`, `LOW_CONFIDENCE`, `UNGROUNDED_VALUE`, `DUPLICATE_INVOICE`, `POSSIBLE_DUPLICATE`, `NOT_AN_INVOICE`) and document-level checks (`DUPLICATE_FILE`, `PAGE_PROCESSING_FAILED`, `LOW_OCR_QUALITY`, `NO_INVOICE_FOUND`). Re-run after every correction. |
 | `corrections` | Field-level audit trail of manual edits (old → new, who, when, note). |
 | `processing_events` | Append-only processing history (timeline in the UI). Uses `clock_timestamp()` so events inside one transaction are ordered. |
-| `document_chunks` | ~1800-char page chunks plus one natural-language summary per invoice, embedded with `text-embedding-3-small` (1536-d), HNSW index (`m=16, ef_construction=64`, cosine). `owner_id` is denormalised so vector search is tenant-filtered without a join. |
+| `document_chunks` | ~1800-char page chunks plus one natural-language summary per invoice, embedded with Gemini `gemini-embedding-2` at 768 dimensions (`EMBEDDING_DIM`, L2-normalised), HNSW index (`m=16, ef_construction=64`, cosine). The dimension is set by migration `5b1e9d2a7c40` (was 1536 for the original OpenAI build); to change it, run `python -m app.cli reindex`, which resizes the column, rebuilds the index and re-embeds every document (`app/db/vector_admin.py`). `owner_id` is denormalised so vector search is tenant-filtered without a join. |
 | `verification_runs` | Saved PDF↔PDF / PDF↔Excel cross-verification reports. |
 
 ### Indexes

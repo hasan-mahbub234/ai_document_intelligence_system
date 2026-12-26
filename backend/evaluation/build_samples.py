@@ -206,7 +206,7 @@ def main() -> None:
     out.close()
     doc.close()
     tmp.replace(p)
-    record(p, big, "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls")
+    record(p, big, "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)")
 
     # 09 — corrupted / invalid
     d = folder("09_corrupted_invalid")

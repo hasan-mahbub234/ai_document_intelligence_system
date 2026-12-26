@@ -25,8 +25,8 @@ flowchart LR
     R[(Redis<br/>broker · results · rate limits)]
     FS[(File storage<br/>local FS / S3 in prod)]
     OCR[[PaddleOCR PP-OCRv5<br/>+ OpenCV preprocessing]]
-    LLM[[OpenAI GPT-4o<br/>Structured Outputs]]
-    EMB[[text-embedding-3-small]]
+    LLM[[LLM via LangChain<br/>Gemini · Groq · OpenRouter<br/>structured output + fallback chain]]
+    EMB[[Gemini embeddings<br/>gemini-embedding-2, 768-d]]
 
     B -- HTTPS, HttpOnly cookie --> N --> API
     A2 --> FS
@@ -73,8 +73,8 @@ flowchart TD
     SS --> MAP{columns map to<br/>invoice fields?}
     MAP -- yes --> DET[deterministic extraction<br/>group rows by invoice number]
     MAP -- no, e.g. form layout --> SEG
-    SEG[segment pages into invoices<br/>invoice-number changes, total + new heading] --> LLM[GPT-4o structured output<br/>bounded concurrency, retries]
-    LLM -- API failure --> HEU[heuristic fallback]
+    SEG[segment pages into invoices<br/>invoice-number changes, total + new heading] --> LLM[LLM structured output via LangChain<br/>provider chain from .env<br/>bounded concurrency, retries, fallback]
+    LLM -- every provider failed --> HEU[heuristic fallback]
     LLM --> GR[grounding check:<br/>every value must appear in source text]
     HEU --> GR
     DET --> VAL
@@ -92,13 +92,14 @@ powers the History tab and makes failures diagnosable.
 
 | Decision | Why | Trade-off |
 |---|---|---|
-| **Python end-to-end (FastAPI + Celery)** instead of NestJS + BullMQ | OCR, PDF, pandas and the OpenAI SDK are best in Python; one language for API and pipeline means shared models/validation and one test suite. | Two runtimes in the repo (Python API, Node only for the UI). |
+| **Python end-to-end (FastAPI + Celery)** instead of NestJS + BullMQ | OCR, PDF, pandas and LangChain are best in Python; one language for API and pipeline means shared models/validation and one test suite. | Two runtimes in the repo (Python API, Node only for the UI). |
 | **PostgreSQL + pgvector** instead of a separate vector DB | One transactional store; semantic hits can be filtered by owner, status, supplier, date, amount in the *same SQL query*; HNSW index; no sync job between databases. | A dedicated vector DB scales further past ~10⁷ vectors; the `DocumentChunk` table is the only thing to migrate. |
 | **Postgres full-text + pg_trgm** for keyword search | Generated `tsvector` column (always in sync), `websearch_to_tsquery` syntax, `ts_headline` snippets, fuzzy supplier matching via trigram similarity. | Not as tunable as Elasticsearch; adequate for this scale. |
 | **Hybrid search via Reciprocal Rank Fusion** | Exact invoice numbers need keyword search; “fuel surcharges from logistics vendors” needs semantics. RRF needs no score calibration. | Two queries per search (~50-500 ms incl. one embedding call). |
 | **PaddleOCR PP-OCRv5 (mobile)** | Much better than Tesseract on noisy/skewed scans and photos; runs on CPU (~1-3 s/page). | ~700 MB RAM per worker process; Paddle 3.3’s oneDNN path is disabled due to a known crash. |
 | **OpenCV preprocessing with self-check** | Deskew, denoise/sharpen and CLAHE help bad scans but can hurt clean ones, so if OCR confidence is < 0.85 the original image is OCR’d too and the better result wins. | Up to 2× OCR time on poor images. |
-| **GPT-4o Structured Outputs** | The JSON schema is enforced by the API (no parsing failures); nullable fields + per-field confidence + `uncertain_fields` let the model say “I don’t know”. | Cost/latency per segment (~2-4 s). |
+| **LangChain with switchable free-tier providers** (Gemini, Groq, OpenRouter) | `with_structured_output(LLMExtraction)` gives every provider the same Pydantic schema, so the pipeline never knows which model answered; the provider, model and fallback chain are set in `.env`. Each provider uses the structured-output mode it supports best (Gemini: native JSON schema; Groq/OpenRouter: tool calling). Nullable fields + per-field confidence + `uncertain_fields` let the model say “I don’t know”. | Free tiers have low rate limits and daily quotas (handled by retries + fallback chain) and may use prompts for training; free models get retired, so defaults may need `GEMINI_MODEL` / `GROQ_MODEL` / `OPENROUTER_MODEL` overrides. Accuracy varies by model — re-run the evaluation after switching. |
+| **Gemini embeddings at 768 dimensions** | `gemini-embedding-2` is free and multilingual; 768-d (Matryoshka truncation) keeps the HNSW index small and under pgvector's 2000-dim index limit with little quality loss. Documents and queries use the model's asymmetric retrieval text format. | Changing model or size needs a column resize + re-embed (`python -m app.cli reindex`). |
 | **Grounding check after the LLM** | Every extracted number/name/ID must be traceable to the source text; otherwise confidence is capped at 0.4 and an `UNGROUNDED_VALUE` warning sends it to review. This is the main guard against invented values. | Reformatted values (e.g. OCR splitting a number) can occasionally be flagged — they go to review, not lost. |
 | **Deterministic spreadsheet mapping before LLM** | Registers/ledger exports are already structured: synonym-based column mapping is exact, free and instant. Only form-style sheets go to the LLM. | Unusual column names fall back to the LLM path. |
 | **Heuristic segmentation of long PDFs** | A 1000-page batch is split into invoices by invoice-number changes / total+heading boundaries without any LLM calls; the LLM may still return several invoices per segment, so mis-splits degrade gracefully. | Exotic layouts without numbers may merge pages (capped at 12 pages per segment). |
@@ -110,8 +111,8 @@ powers the History tab and makes failures diagnosable.
 * **Scanned PDFs**: pages needing OCR are fanned out as a Celery **chord** of 25-page batches on the `ocr` queue
   (threshold: > 40 pages). With N OCR worker processes, OCR time is ~`pages × 2 s / N`. Progress is updated
   per page from the database, so the UI shows real progress across parallel batches.
-* **LLM extraction** runs with bounded concurrency (`LLM_MAX_CONCURRENCY`, default 6) per document, with
-  exponential-backoff retries on rate limits; very long segments are truncated head + tail (totals live at the end).
+* **LLM extraction** runs with bounded concurrency (`LLM_MAX_CONCURRENCY`, default 2 for free tiers) per document,
+  with backoff retries on rate limits that honour the server's retry hint, and a provider fallback chain; very long segments are truncated head + tail (totals live at the end).
 * **Workers** are stateless; scale with `docker compose up --scale worker=N`. `acks_late` +
   `reject_on_worker_lost` mean a crashed worker’s job is redelivered, `prefetch_multiplier=1` prevents one worker
   hoarding long jobs, `max_tasks_per_child` bounds memory growth.
@@ -127,8 +128,10 @@ powers the History tab and makes failures diagnosable.
   never retried pointlessly; one unreadable page in a long PDF is recorded as a page-level failure and the rest
   of the document is processed.
 * Transient errors (DB connection, broker) → Celery retries with backoff, recorded as `retry` events.
-  OpenAI rate limits/timeouts → tenacity retries; if the LLM still fails, that segment falls back to the heuristic
-  extractor (marked low-confidence → review) instead of failing the document.
+  LLM rate limits/timeouts/5xx → retried with backoff on the same provider (`app/core/retry.py`, classified by HTTP
+  status and message since every SDK raises its own exceptions); daily-quota and auth errors skip straight to the
+  next provider in `LLM_FALLBACK_PROVIDERS`; malformed structured output is retried once. If every provider fails,
+  that segment falls back to the heuristic extractor (marked low-confidence → review) instead of failing the document.
 * Embedding/indexing failures never fail a document (keyword search still works).
 * `POST /documents/{id}/reprocess` and `POST /documents/reprocess-failed` re-run failed jobs; stale jobs
   (no progress for 30 min) can be force-re-queued.

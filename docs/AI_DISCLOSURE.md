@@ -4,12 +4,18 @@
 
 | Purpose | Model | Where |
 |---|---|---|
-| Invoice / receipt information extraction | OpenAI **GPT-4o** via Structured Outputs (`client.chat.completions.parse(response_format=LLMExtraction)`), `temperature=0` | `backend/app/extraction/llm.py` |
-| Semantic search embeddings (document chunks, invoice summaries, queries) | OpenAI **text-embedding-3-small** (1536-d) | `backend/app/services/embeddings.py` |
+| Invoice / receipt information extraction | Switchable in `.env` through **LangChain** `with_structured_output(LLMExtraction, include_raw=True)`: **Gemini** `gemini-3.5-flash` (native JSON schema, default), **Groq** `openai/gpt-oss-120b` (tool calling), **OpenRouter** `nvidia/nemotron-3.5-super-vl:free` (tool calling). Optional fallback chain (`LLM_FALLBACK_PROVIDERS`); temperature 0 except Gemini 3 (provider default, as Google recommends) | `backend/app/extraction/providers.py`, `backend/app/extraction/llm.py` |
+| Semantic search embeddings (document chunks, invoice summaries, queries) | Google **gemini-embedding-2**, 768-d (`output_dimensionality`), asymmetric retrieval format: documents `title: … \| text: …`, queries `task: search result \| query: …` | `backend/app/services/embeddings.py` |
 | OCR | PaddleOCR PP-OCRv5 (local model, not an LLM) | `backend/app/pipeline/ocr.py` |
 
-No document data is used for training (OpenAI API data policy). When `OPENAI_API_KEY` is empty the system runs fully
-offline with a rule-based extractor and keyword-only search.
+Each extracted invoice records which provider and model produced it (`model_name`, e.g. `gemini:gemini-3.5-flash`)
+plus token usage and any providers it fell back from (`raw.usage`). The same prompt and schema are used with
+every provider.
+
+**Data use.** Free API tiers may use submitted content to improve the provider's products (this applies to the
+Google AI Studio free tier and to many OpenRouter `:free` models). Use paid keys (or `LLM_PROVIDER=none`) for
+confidential documents. With no API key, or with `LLM_PROVIDER=none` and `EMBEDDINGS_ENABLED=false`, the system runs
+fully offline with a rule-based extractor and keyword-only search.
 
 ### Extraction prompt (version `invoice-extract-v3`)
 
@@ -65,7 +71,7 @@ Extract all invoices/receipts from the document text above following the rules.
 `{method}` is `digital`, `ocr` or `spreadsheet`; `{quality}` adds the minimum OCR confidence for scanned pages so the
 model knows to be careful. Text longer than 28 000 characters keeps the first 60 % and the last 40 % (totals are at the end).
 
-### Response schema (enforced by Structured Outputs)
+### Response schema (enforced by each provider's structured-output mode and validated with Pydantic)
 
 ```text
 LLMExtraction { invoices: LLMInvoice[], notes: string|null }
@@ -111,3 +117,8 @@ tests and evaluation) using this stack: Next.js 16 + TypeScript, Tailwind + shad
 PostgreSQL 17, SQLAlchemy 2 async, Alembic, Celery + Redis, PyMuPDF, PaddleOCR, OpenCV + Pillow, pandas + openpyxl,
 GPT-4o with structured outputs, text-embedding-3-small, pgvector, JWT + Argon2, local file storage, pytest, Docker
 Compose. Create a separate database for the project using the credentials in .env, and support both dark and light UI."*
+
+Follow-up change (summarised): *"Use LangChain with free AI APIs (Gemini, Groq, OpenRouter), switchable from .env;
+use Gemini for embeddings."* The assistant replaced the OpenAI SDK with LangChain providers, added the retry /
+fallback logic, the 768-d embedding migration and reindex command, and updated tests and docs. The measured
+evaluation numbers in `docs/EVALUATION.md` predate this change (GPT-4o) until the evaluation is re-run.

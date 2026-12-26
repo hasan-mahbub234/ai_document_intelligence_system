@@ -1,67 +1,79 @@
-"""LLM information extraction with OpenAI GPT-4o Structured Outputs."""
+"""LLM information extraction through LangChain (Gemini, Groq or OpenRouter).
+
+The provider chain comes from .env (see app/extraction/providers.py). Each provider is tried
+with retries on rate limits / transient errors, then the next provider; if all fail, the
+caller falls back to the rule-based heuristic extractor.
+"""
 
 import logging
 from concurrent.futures import ThreadPoolExecutor
-from functools import lru_cache
-
-import openai
-from openai import OpenAI
-from tenacity import (
-    retry,
-    retry_if_exception_type,
-    stop_after_attempt,
-    wait_random_exponential,
-)
 
 from app.core.config import settings
+from app.core.retry import call_with_retry
 from app.extraction.grounding import apply_grounding
 from app.extraction.normalize import normalize_currency, parse_amount, parse_date, to_float
 from app.extraction.prompts import PROMPT_VERSION, SYSTEM_PROMPT, USER_TEMPLATE
+from app.extraction.providers import ProviderSpec, provider_chain, structured_extractor
 from app.extraction.schemas import ExtractedInvoice, LLMExtraction, LLMInvoice
 from app.extraction.segmentation import Segment, truncate_for_llm
 
 log = logging.getLogger(__name__)
 
-TRANSIENT_ERRORS = (
-    openai.RateLimitError,
-    openai.APITimeoutError,
-    openai.APIConnectionError,
-    openai.InternalServerError,
-)
+BAD_OUTPUT_ATTEMPTS = 2  # a malformed answer is retried once before moving to the next provider
 
 
 class LLMExtractionError(Exception):
     pass
 
 
-@lru_cache
-def get_client() -> OpenAI:
-    return OpenAI(api_key=settings.openai_api_key, timeout=settings.llm_timeout_seconds, max_retries=0)
+class LLMOutputError(LLMExtractionError):
+    """The model answered, but not with valid structured output."""
 
 
-@retry(
-    retry=retry_if_exception_type(TRANSIENT_ERRORS),
-    wait=wait_random_exponential(multiplier=1, max=30),
-    stop=stop_after_attempt(5),
-    reraise=True,
-)
+def _usage(msg, spec: ProviderSpec) -> dict:
+    u = dict(getattr(msg, "usage_metadata", None) or {})
+    return {"provider": spec.name, "model": spec.model, "input_tokens": u.get("input_tokens"),
+            "output_tokens": u.get("output_tokens"), "total_tokens": u.get("total_tokens")}
+
+
+def _invoke(spec: ProviderSpec, user_content: str) -> tuple[LLMExtraction, dict]:
+    out = structured_extractor(spec).invoke([("system", SYSTEM_PROMPT), ("human", user_content)])
+    parsed = out.get("parsed")
+    if parsed is None:
+        err = out.get("parsing_error")
+        raise LLMOutputError(f"{spec.label} returned no valid structured output"
+                             + (f": {str(err)[:300]}" if err else ""))
+    return parsed, _usage(out.get("raw"), spec)
+
+
+def _invoke_provider(spec: ProviderSpec, user_content: str) -> tuple[LLMExtraction, dict]:
+    for attempt in range(1, BAD_OUTPUT_ATTEMPTS + 1):
+        try:
+            return call_with_retry(lambda: _invoke(spec, user_content), what=f"LLM {spec.label}")
+        except LLMOutputError:
+            if attempt >= BAD_OUTPUT_ATTEMPTS:
+                raise
+            log.warning("%s gave malformed output, retrying once", spec.label)
+    raise AssertionError("unreachable")
+
+
 def _call_llm(user_content: str) -> tuple[LLMExtraction, dict]:
-    resp = get_client().chat.completions.parse(
-        model=settings.openai_model,
-        temperature=0,
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user_content},
-        ],
-        response_format=LLMExtraction,
-    )
-    msg = resp.choices[0].message
-    if msg.refusal:
-        raise LLMExtractionError(f"Model refused: {msg.refusal}")
-    if msg.parsed is None:
-        raise LLMExtractionError("Model returned no parseable output")
-    usage = resp.usage.model_dump() if resp.usage else {}
-    return msg.parsed, usage
+    """Run the extraction prompt on the provider chain; returns (result, usage incl. provider/model)."""
+    chain = provider_chain()
+    if not chain:
+        raise LLMExtractionError("No LLM provider configured (set LLM_PROVIDER and its API key)")
+    errors = []
+    for i, spec in enumerate(chain):
+        try:
+            parsed, usage = _invoke_provider(spec, user_content)
+            if i:
+                usage["fallback_from"] = [c.label for c in chain[:i]]
+            return parsed, usage
+        except Exception as exc:
+            errors.append(f"{spec.label}: {type(exc).__name__}: {str(exc)[:300]}")
+            if i + 1 < len(chain):
+                log.warning("LLM %s failed (%s); trying %s", spec.label, type(exc).__name__, chain[i + 1].label)
+    raise LLMExtractionError(" | ".join(errors))
 
 
 def _clean_str(v: str | None) -> str | None:
@@ -105,7 +117,7 @@ def llm_invoice_to_record(inv: LLMInvoice, seg: Segment, usage: dict, truncated:
         uncertain_fields=uncertain,
         evidence=inv.evidence,
         method="llm",
-        model_name=settings.openai_model,
+        model_name=(f"{usage['provider']}:{usage['model']}" if usage.get("provider") else None),
         source_ref=seg.source_ref,
         page_start=seg.page_start,
         page_end=seg.page_end,

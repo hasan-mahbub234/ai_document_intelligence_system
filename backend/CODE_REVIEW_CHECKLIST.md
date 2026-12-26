@@ -9,20 +9,20 @@ Each phase ends with **checkpoint questions**. If you can answer them without lo
 > Tip: keep [`../docs/ARCHITECTURE.md`](../docs/ARCHITECTURE.md) open beside the code. Its diagram
 > is the map for this checklist.
 
-**Progress:** 0 / 56 items
+**Progress:** 0 / 62 items
 
 | Phase | Area | Items | Lines |
 |---|---|---:|---:|
 | 1 | Project setup | 5 | ~270 |
-| 2 | Core: config, security, DB session | 3 | 187 |
-| 3 | Data model & migrations | 5 | ~650 |
+| 2 | Core: config, retry, security, DB session | 4 | 370 |
+| 3 | Data model & migrations | 7 | ~715 |
 | 4 | API contract (Pydantic schemas) | 1 | 293 |
 | 5 | Parsing pipeline (files → text) | 8 | ~800 |
-| 6 | AI extraction (text → invoice fields) | 8 | ~930 |
-| 7 | Services: validation, processing, search, … | 5 | ~1020 |
+| 6 | AI extraction (text → invoice fields) | 9 | ~1050 |
+| 7 | Services: validation, processing, search, … | 5 | ~1085 |
 | 8 | Background workers | 2 | 114 |
-| 9 | HTTP API | 7 | ~850 |
-| 10 | Tests | 8 | ~1310 |
+| 9 | HTTP API & CLI | 8 | ~940 |
+| 10 | Tests | 9 | ~1650 |
 | 11 | Evaluation harness | 4 | ~1280 |
 
 The empty `__init__.py` files under `app/`, `app/*/` and `tests/` only mark packages. You don't need
@@ -32,7 +32,9 @@ to read them.
 
 ## Phase 1 — Project setup
 
-- [ ] [`pyproject.toml`](pyproject.toml) (57). Dependencies and pytest config. Note `package = false`,
+- [ ] [`pyproject.toml`](pyproject.toml) (59). Dependencies and pytest config. The AI libraries are
+  LangChain: `langchain-core`, `langchain-google-genai` (Gemini chat + embeddings), `langchain-groq`,
+  `langchain-openai` (used only as the client for OpenRouter's OpenAI-compatible API). Note `package = false`,
   `asyncio_mode = "auto"`, and the `ocr` / `live_llm` markers used to select tests.
 - [ ] [`.python-version`](.python-version) (1). Pins Python 3.12 for `uv`.
 - [ ] `uv.lock` (skim only). Exact versions that `uv sync` installs. Don't read it line by line.
@@ -47,14 +49,29 @@ to read them.
 
 ## Phase 2 — Core
 
-- [ ] [`app/core/config.py`](app/core/config.py) (104). Every setting comes from env vars / `.env`
+- [ ] [`app/core/config.py`](app/core/config.py) (182). Every setting comes from env vars / `.env`
   (pydantic-settings). Note:
   - both `.env` locations are read;
-  - `cors_origins` uses `NoDecode`;
+  - `cors_origins` and `llm_fallback_providers` use `NoDecode` (comma-separated strings);
   - `sync_database_url` swaps asyncpg for psycopg2, for Celery;
-  - `llm_available` / `embeddings_available`;
+  - the AI switch: `llm_provider` (`gemini` | `groq` | `openrouter` | `none`), one model setting per
+    provider (`gemini_model`, `groq_model`, `openrouter_model`; OpenRouter ids must be `vendor/model`),
+    `llm_fallback_providers`, one API key per provider (`GEMINI_API_KEY` is accepted as an alias of
+    `GOOGLE_API_KEY`), and the validators that reject unknown provider names at startup;
+  - `provider_key()`, `llm_available` / `llm_label` (the provider chain), `embeddings_available` /
+    `embedding_label` (Gemini needs `GOOGLE_API_KEY`);
+  - free-tier knobs: `llm_max_concurrency` (2), `llm_max_retries`, `llm_retry_max_wait_seconds`;
+  - `embedding_model` / `embedding_dim` (768, must match the DB column);
   - the processing knobs: `ocr_fanout_threshold`, `ocr_batch_size`, `amount_tolerance`,
     `low_confidence_threshold`.
+- [ ] [`app/core/retry.py`](app/core/retry.py) (105). Retry for any AI API call (LLM and embeddings).
+  Every SDK raises its own exception types, so errors are classified by HTTP status, class name and
+  message:
+  - `is_transient`: 429 / 5xx / timeouts / connection errors → retry on the same provider;
+  - `is_daily_quota`: "per day" quota errors are **not** retried (waiting can't help);
+  - `retry_delay`: uses the server's `retry-after` / "retry in N s" hint, else exponential backoff with
+    jitter, capped at `llm_retry_max_wait_seconds`;
+  - `call_with_retry`: the loop; auth errors (400/401/403) are raised at once.
 - [ ] [`app/core/security.py`](app/core/security.py) (45). Argon2 password hashing and JWT creation
   and decoding. Note the `type: "access"` claim check.
 - [ ] [`app/db/session.py`](app/db/session.py) (38). There are **two** engines: async (used by FastAPI)
@@ -62,7 +79,8 @@ to read them.
   `sync_session()` is a context manager that commits or rolls back.
 
 **Checkpoint:** Why does the project need both a sync and an async database engine? Where does the
-JWT secret come from?
+JWT secret come from? Which `.env` lines switch extraction from Gemini to Groq with OpenRouter as a
+fallback? Which errors are retried, and which skip straight to the next provider?
 
 ---
 
@@ -79,7 +97,7 @@ JWT secret come from?
   - `ValidationIssue`
   - `Correction`: audit trail of manual edits
   - `ProcessingEvent`: stage history
-  - `DocumentChunk`: `Vector(1536)` embeddings with an HNSW index
+  - `DocumentChunk`: `Vector(settings.embedding_dim)` (768) embeddings with an HNSW index
   - `VerificationRun`
 
   Look at each table's indexes and its `ondelete` rules.
@@ -88,7 +106,14 @@ JWT secret come from?
   metadata.
 - [ ] [`alembic/versions/20261222_c344f77936f8_initial_schema.py`](alembic/versions/20261222_c344f77936f8_initial_schema.py)
   (258). The real DDL: `CREATE EXTENSION vector / pg_trgm`, enums, tables, GIN/HNSW indexes.
-  Compare it with `entities.py`.
+  Compare it with `entities.py`. (It creates `vector(1536)`, the size used by the first OpenAI build.)
+- [ ] [`alembic/versions/20261223_5b1e9d2a7c40_gemini_embedding_dim.py`](alembic/versions/20261223_5b1e9d2a7c40_gemini_embedding_dim.py)
+  (31). Resizes the column to `vector(EMBEDDING_DIM)` for Gemini. Vectors of another size can't be
+  converted, so the old chunks are deleted (re-create them with `python -m app.cli reindex`).
+- [ ] [`app/db/vector_admin.py`](app/db/vector_admin.py) (34). The SQL behind that migration and the
+  reindex command: drop the HNSW index, clear chunks, `ALTER COLUMN … TYPE vector(n)`, recreate the
+  index. `resize_statements` refuses sizes above 2000 (pgvector's HNSW limit). `current_dim` reads the
+  size from `pg_attribute`.
 - [ ] [`alembic/script.py.mako`](alembic/script.py.mako) (28). Template for new migrations. Skim it.
 
 **Checkpoint:**
@@ -96,6 +121,7 @@ JWT secret come from?
 - How is keyword search made fast (which column, which index)?
 - Why are amounts stored as `Numeric` and not `float`?
 - What happens to a `Correction` when its invoice is deleted?
+- Why is the embedding size 768 and not Gemini's default 3072?
 
 ---
 
@@ -154,18 +180,32 @@ refuses?
   day-first vs month-first; `detect_currency`, `normalize_invoice_number`, `normalize_name` (strips
   Ltd/Inc/GmbH), and `json_safe` (NaN → null).
 - [ ] [`app/extraction/schemas.py`](app/extraction/schemas.py) (74). `LLMExtraction`/`LLMInvoice` is
-  the schema GPT-4o must return (structured outputs). `ExtractedInvoice` is the internal record
+  the schema every LLM provider must return (LangChain structured output). `ExtractedInvoice` is the internal record
   that every extractor produces.
 - [ ] [`app/extraction/segmentation.py`](app/extraction/segmentation.py) (115). Splits a long PDF into
   per-invoice `Segment`s using the invoice number, headings and totals. Continuation pages attach
   to the previous invoice. `truncate_for_llm` caps the input size.
 - [ ] [`app/extraction/prompts.py`](app/extraction/prompts.py) (45). The system prompt; it is versioned
   (`PROMPT_VERSION`). Read every rule, especially "never invent values: use null".
-- [ ] [`app/extraction/llm.py`](app/extraction/llm.py) (156).
-  - `_call_llm` calls `client.chat.completions.parse(response_format=...)` with tenacity retries on
-    transient errors.
-  - `extract_segments` runs segments in parallel on a bounded thread pool and **falls back to the
-    heuristic extractor** when the LLM fails.
+- [ ] [`app/extraction/providers.py`](app/extraction/providers.py) (104). **Where the provider switch
+  lives.**
+  - `DEFAULT_MODEL` / `DEFAULT_METHOD`: per provider, the default model and the structured-output
+    mode (Gemini: `json_schema`; Groq and OpenRouter: `function_calling`).
+  - `ProviderSpec` (name, model, method) and `provider_chain()`: main provider then fallbacks,
+    skipping duplicates and providers without a key. Model: `<PROVIDER>_MODEL`, else the legacy
+    `LLM_MODEL` (main provider only), else the default.
+  - `build_chat_model`: `ChatGoogleGenerativeAI` / `ChatGroq` / `ChatOpenAI` with OpenRouter's
+    `base_url`. SDK retries are off (`max_retries=0`) because `app/core/retry.py` does it.
+  - `structured_extractor` (cached): `with_structured_output(LLMExtraction, include_raw=True)` →
+    `{"raw", "parsed", "parsing_error"}`.
+- [ ] [`app/extraction/llm.py`](app/extraction/llm.py) (168).
+  - `_invoke`: one call; reads `parsed` and token usage from `raw.usage_metadata`; raises
+    `LLMOutputError` when the model answered with invalid structure.
+  - `_invoke_provider`: `call_with_retry`, and one extra try for malformed output.
+  - `_call_llm`: walks the provider chain; records `fallback_from` in the usage.
+  - `llm_invoice_to_record` stores `model_name` as `provider:model`.
+  - `extract_segments` runs segments in parallel on a bounded thread pool (`LLM_MAX_CONCURRENCY`) and
+    **falls back to the heuristic extractor** when every provider fails.
 - [ ] [`app/extraction/grounding.py`](app/extraction/grounding.py) (80). Anti-hallucination check. Every
   extracted value must appear in the source text; if it doesn't, its confidence is capped at 0.4 and
   it is listed in `raw.ungrounded_fields`.
@@ -178,9 +218,10 @@ refuses?
 
 **Checkpoint:**
 - Name the three ways an invoice can be extracted, and when each is used.
-- How does the system stop GPT-4o from making up a customer name?
+- How does the system stop the LLM from making up a customer name?
 - Why are spreadsheets not simply sent to the LLM?
-- What happens if OpenAI is down?
+- What happens if Gemini is rate-limited for a minute? What if its daily quota is used up?
+- Why can the rest of the pipeline ignore which provider produced a result?
 
 ---
 
@@ -192,15 +233,23 @@ refuses?
     confidence.
   - `find_duplicates`: same invoice number and supplier across documents.
   - `validate_and_store`: replaces old issues and sets `needs_review`.
-- [ ] [`app/services/embeddings.py`](app/services/embeddings.py) (53). `chunk_text` (overlapping
-  chunks), then batched `text-embedding-3-small` calls.
-- [ ] [`app/services/processing.py`](app/services/processing.py) (395). **The orchestrator. Read it
+- [ ] [`app/services/embeddings.py`](app/services/embeddings.py) (110). Gemini embeddings through
+  `GoogleGenerativeAIEmbeddings`.
+  - `chunk_text` (overlapping chunks).
+  - `format_document` / `format_query`: `gemini-embedding-2` takes the retrieval task as text
+    (`title: … | text: …` for documents, `task: search result | query: …` for queries); older models
+    (`gemini-embedding-001`) get `task_type` instead (`_uses_task_type`).
+  - `_embed_batch` asks for `output_dimensionality=EMBEDDING_DIM`; `_normalize` checks the size and
+    L2-normalises (needed when a model returns truncated vectors).
+  - `embed_texts` batches (`embedding_batch_size`) to save free-tier requests; `embed_query`.
+- [ ] [`app/services/processing.py`](app/services/processing.py) (403). **The orchestrator. Read it
   twice.**
   - `stage()` is a context manager that writes `ProcessingEvent`s and progress.
   - `start_and_parse` (0–60%), with `ocr_pages` for scanned pages.
-  - `finalize`: `_extract` (60–85%), `_save_invoices`, `_validate` (85–92%) including the
+  - `finalize`: `_extract` (60–85%; records the provider chain, `models_used` and
+    `heuristic_fallbacks` in the event info), `_save_invoices`, `_validate` (85–92%) including the
     document-level issues `DUPLICATE_FILE` / `PAGE_PROCESSING_FAILED` / `LOW_OCR_QUALITY` /
-    `NO_INVOICE_FOUND`, then `_index` (92–100%).
+    `NO_INVOICE_FOUND`, then `_index` (92–100%; best-effort, skipped without `GOOGLE_API_KEY`).
   - `mark_failed`; `run_inline` (used by tests and evaluation).
 - [ ] [`app/services/search.py`](app/services/search.py) (207).
   - `keyword_search`: `websearch_to_tsquery` on page `tsv` plus trigram matching on invoice fields.
@@ -240,8 +289,9 @@ happens if the worker is killed in the middle of a job?
 
 ## Phase 9 — HTTP API
 
-- [ ] [`app/main.py`](app/main.py) (87). App factory: CORS, the security-headers middleware, the
-  catch-all 500 handler, router registration and `/api/v1/health`.
+- [ ] [`app/main.py`](app/main.py) (89). App factory: CORS, the security-headers middleware, the
+  catch-all 500 handler, router registration and `/api/v1/health` (reports the LLM provider chain and
+  the embedding model, or how to enable them).
 - [ ] [`app/api/deps.py`](app/api/deps.py) (80).
   - `get_current_user` accepts a Bearer token **or** the HttpOnly cookie. A cookie-authenticated
     write must send the `X-Requested-With` header (CSRF protection).
@@ -262,6 +312,10 @@ happens if the worker is killed in the middle of a job?
   `services/search.py`.
 - [ ] [`app/api/routes/verify.py`](app/api/routes/verify.py) (68). Runs and stores a cross-verification
   between two finished documents.
+- [ ] [`app/cli.py`](app/cli.py) (85). `python -m app.cli reindex [--document ID] [--missing-only]`.
+  Resizes the vector column when it doesn't match `EMBEDDING_DIM` (`_ensure_dim`), then rebuilds the
+  chunks of every finished document with `processing._index`. Run it after changing the embedding
+  model or size.
 
 **Checkpoint:**
 - What stops one user from opening another user's document by guessing its UUID?
@@ -272,19 +326,24 @@ happens if the worker is killed in the middle of a job?
 
 ## Phase 10 — Tests (read them as executable documentation)
 
-- [ ] [`tests/conftest.py`](tests/conftest.py) (195).
-  - Test settings: the `docintel_test` DB, eager Celery, temp storage, OpenAI disabled.
+- [ ] [`tests/conftest.py`](tests/conftest.py) (222).
+  - Test settings: the `docintel_test` DB, eager Celery, temp storage, all provider keys empty.
+  - The autouse fixture `_no_real_ai_calls` makes any accidental real LLM or embedding call fail.
   - The schema is rebuilt per session and tables are truncated per test.
   - Fixtures `fake_llm`, `fake_embeddings`, `make_files`, and the `register` helper.
 - [ ] [`tests/test_normalize_filetypes.py`](tests/test_normalize_filetypes.py) (85)
 - [ ] [`tests/test_pdf_spreadsheet.py`](tests/test_pdf_spreadsheet.py) (152)
 - [ ] [`tests/test_ocr.py`](tests/test_ocr.py) (94). Real PaddleOCR (`-m ocr`).
-- [ ] [`tests/test_extraction.py`](tests/test_extraction.py) (145)
+- [ ] [`tests/test_extraction.py`](tests/test_extraction.py) (143)
 - [ ] [`tests/test_validation.py`](tests/test_validation.py) (149)
 - [ ] [`tests/test_tasks.py`](tests/test_tasks.py) (141). Includes the chord fan-out and retry.
 - [ ] [`tests/test_api.py`](tests/test_api.py) (351). The end-to-end flows through HTTP.
+- [ ] [`tests/test_providers.py`](tests/test_providers.py) (313). Provider switching and the
+  fallback chain, settings validation, building each LangChain model, retry classification and server
+  retry hints, malformed-output retry, the Gemini embedding text format and dimension checks. No
+  network: models are only constructed, and calls go to fakes.
 
-**Checkpoint:** How do the tests run the whole pipeline without Redis workers or OpenAI? Pick any
+**Checkpoint:** How do the tests run the whole pipeline without Redis workers or a real LLM API? Pick any
 validation rule from Phase 7 and find the test that proves it.
 
 ---
@@ -310,7 +369,8 @@ sample pack?
 ## Final self-test
 
 Explain out loud, without notes, what happens from the moment a user drops `scanned_3_invoices.pdf`
-on the upload page until it appears in search results. Name each file and function involved. If
+on the upload page until it appears in search results. Name each file and function involved,
+including which provider is called and what happens if it is rate-limited. If
 you can, you understand the backend.
 
 ## Notes / questions while reading

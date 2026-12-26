@@ -12,7 +12,6 @@ __pycache__/
 htmlcov/
 backend/storage/
 backend/evaluation/.eval_storage/
-backend/CODE_REVIEW_CHECKLIST.md
 
 # node
 node_modules/

@@ -4,7 +4,7 @@
 
 * Uses a dedicated database (docintel_eval, or EVAL_DATABASE_URL) which is reset on every run.
 * Runs the real pipeline in-process: magic-byte validation (as the upload API does), PyMuPDF,
-  PaddleOCR, pandas/openpyxl, GPT-4o structured extraction, validation rules and embeddings.
+  PaddleOCR, pandas/openpyxl, LLM structured extraction (LangChain), validation rules and embeddings.
 * Writes evaluation/results/eval_results.json and docs/EVALUATION.md (numbers are generated,
   never hand-edited).
 """
@@ -24,7 +24,7 @@ from pathlib import Path
 from app.core import config as cfg
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--no-llm", action="store_true", help="disable GPT-4o (heuristic extractor only)")
+parser.add_argument("--no-llm", action="store_true", help="disable the LLM (heuristic extractor only)")
 parser.add_argument("--limit", type=int, default=None)
 parser.add_argument("--tag", default=None, help="suffix for output files")
 args = parser.parse_args()
@@ -150,7 +150,7 @@ def main() -> None:
         s.flush()
         user_id = user.id
 
-    print(f"Evaluating {len(labels)} files — LLM {'on (' + settings.openai_model + ')' if settings.llm_available else 'off'}")
+    print(f"Evaluating {len(labels)} files — LLM {'on (' + settings.llm_label + ')' if settings.llm_available else 'off'}")
     # warm up OCR so model loading isn't attributed to the first document
     t0 = time.perf_counter()
     from app.pipeline.ocr import get_engine
@@ -336,8 +336,8 @@ def summarize(per_file: list[dict], wall: float, ocr_load_s: float) -> dict:
                         for k, v in sorted(by_cat.items())},
         "environment": {
             "date": datetime.now(UTC).isoformat(timespec="seconds"),
-            "llm": settings.openai_model if settings.llm_available else "disabled (heuristic)",
-            "embeddings": settings.openai_embedding_model if settings.embeddings_available else "disabled",
+            "llm": settings.llm_label if settings.llm_available else "disabled (heuristic)",
+            "embeddings": settings.embedding_label if settings.embeddings_available else "disabled",
             "ocr": "PaddleOCR 3 (PP-OCRv5 mobile det + en rec), CPU",
             "python": sys.version.split()[0],
             "machine": f"{platform.machine()} · {os.cpu_count()} CPU threads · {platform.system()}",
@@ -402,7 +402,7 @@ def render_markdown(rep: dict, files: list[dict]) -> str:
             if k in st:
                 L.append(f"| {k} | {st[k] / 1000:.1f} s | {st[k] / tot:.0%} |")
         L.append("\n`parse` includes OCR for images (single pass); `ocr` is OCR of scanned PDF pages; "
-                 "`extract` is dominated by GPT-4o latency; `index` is embedding generation.")
+                 "`extract` is dominated by LLM latency (and free-tier rate-limit waits); `index` is embedding generation.")
     L.append("\n## Errors observed\n")
     errs = []
     for r in files:

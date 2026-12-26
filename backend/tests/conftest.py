@@ -2,8 +2,9 @@
 
 * Uses a separate database (docintel_test, or TEST_DATABASE_URL) — schema re-created per session.
 * Celery runs eagerly (in-process) so API tests exercise the full pipeline.
-* OpenAI is disabled by default (heuristic extractor); tests that need the LLM / embeddings path
-  patch the client functions with deterministic fakes (see `fake_llm`, `fake_embeddings`).
+* No AI provider is ever called: all API keys are blanked (heuristic extractor, no embeddings),
+  and tests that need the LLM / embeddings path patch the call sites with deterministic fakes
+  (see `fake_llm`, `fake_embeddings`), so real Gemini/Groq/OpenRouter keys in .env are ignored.
 """
 
 import hashlib
@@ -25,7 +26,20 @@ os.environ.update(
     DATABASE_URL=TEST_DB,
     CELERY_TASK_ALWAYS_EAGER="true",
     STORAGE_DIR=_tmp_storage,
-    OPENAI_API_KEY="",
+    LLM_PROVIDER="gemini",
+    LLM_MODEL="",
+    GEMINI_MODEL="",
+    GROQ_MODEL="",
+    OPENROUTER_MODEL="",
+    LLM_FALLBACK_PROVIDERS="",
+    LLM_STRUCTURED_METHOD="",
+    GOOGLE_API_KEY="",
+    GEMINI_API_KEY="",
+    GROQ_API_KEY="",
+    OPENROUTER_API_KEY="",
+    EMBEDDING_PROVIDER="gemini",
+    EMBEDDING_MODEL="gemini-embedding-2",
+    EMBEDDING_DIM="768",
     REDIS_URL=os.environ.get("TEST_REDIS_URL", "redis://localhost:6380/15"),
     LOGIN_RATE_LIMIT_PER_MINUTE="1000",
     UPLOAD_RATE_LIMIT_PER_MINUTE="1000",
@@ -106,7 +120,7 @@ async def auth(client) -> dict:
     return await register(client)
 
 
-# ---------------------------------------------------------------- fakes for OpenAI
+# ---------------------------------------------------------------- fakes for the AI providers
 def _fake_vector(text_: str) -> list[float]:
     """Deterministic bag-of-words embedding: texts sharing words are close in cosine space."""
     dim = cfg.settings.embedding_dim
@@ -119,20 +133,35 @@ def _fake_vector(text_: str) -> list[float]:
     return (v / n if n else v + 1e-3).tolist()
 
 
+@pytest.fixture(autouse=True)
+def _no_real_ai_calls(monkeypatch):
+    """Safety net: any code path that reaches a real Gemini/Groq/OpenRouter client fails loudly."""
+    from app.extraction import llm
+    from app.services import embeddings
+
+    def blocked(*_a, **_k):
+        raise AssertionError("A test tried to call a real AI provider; use the fake_llm / fake_embeddings fixtures")
+
+    monkeypatch.setattr(llm, "structured_extractor", blocked)
+    monkeypatch.setattr(embeddings, "get_embedder", blocked)
+
+
 @pytest.fixture
 def fake_embeddings(monkeypatch):
     from app.services import embeddings
 
-    monkeypatch.setattr(cfg.settings, "openai_api_key", "sk-test")
+    monkeypatch.setattr(cfg.settings, "google_api_key", "test-key")
     monkeypatch.setattr(cfg.settings, "embeddings_enabled", True)
     monkeypatch.setattr(cfg.settings, "semantic_min_similarity", 0.0)
-    monkeypatch.setattr(embeddings, "_embed_batch", lambda texts: [_fake_vector(t) for t in texts])
+    # strip the Gemini task/title prefixes so the bag-of-words fake compares the content itself
+    monkeypatch.setattr(embeddings, "_embed_batch", lambda texts, task="document": [
+        _fake_vector(t.split(" | text: ", 1)[-1].split(" | query: ", 1)[-1]) for t in texts])
     return _fake_vector
 
 
 @pytest.fixture
 def fake_llm(monkeypatch):
-    """Patch the OpenAI call with an extractor that reads labelled values from the text.
+    """Patch the LLM call with an extractor that reads labelled values from the text.
 
     Returns a list that records every prompt sent, so tests can assert on calls.
     """
@@ -159,9 +188,10 @@ def fake_llm(monkeypatch):
                                               customer_name=0.9, subtotal=0.97, tax=0.97, total=0.99,
                                               currency=0.9, line_items=0.8),
                 uncertain_fields=[], evidence=None))
-        return LLMExtraction(invoices=invoices, notes=None), {"total_tokens": 100}
+        return LLMExtraction(invoices=invoices, notes=None), {
+            "provider": "gemini", "model": "fake-model", "total_tokens": 100}
 
-    monkeypatch.setattr(cfg.settings, "openai_api_key", "sk-test")
+    monkeypatch.setattr(cfg.settings, "google_api_key", "test-key")
     # never hit the real API in tests; request `fake_embeddings` *after* `fake_llm` to re-enable
     monkeypatch.setattr(cfg.settings, "embeddings_enabled", False)
     monkeypatch.setattr(llm, "_call_llm", fake_call)

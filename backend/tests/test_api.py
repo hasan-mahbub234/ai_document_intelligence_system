@@ -80,7 +80,7 @@ async def test_upload_digital_pdf_end_to_end(client, auth, make_files):
     for s in specs:
         inv = got[s.invoice_number]
         assert float(inv["total"]) == s.total
-        assert inv["extraction_method"] == "heuristic"  # no OpenAI key in tests
+        assert inv["extraction_method"] == "heuristic"  # no LLM API key in tests
         assert inv["needs_review"]  # heuristic results always go to review (low confidence)
 
     results = (await client.get(f"{API}/documents/{doc_id}/results", headers=auth)).json()

@@ -1,4 +1,3 @@
-import openai
 import pytest
 
 from app.core.config import settings
@@ -69,7 +68,7 @@ def test_truncation_keeps_head_and_tail():
     assert truncated and out.startswith("HEAD") and out.endswith("TOTAL 99.00") and len(out) < 1100
 
 
-# ------------------------------------------------------------------ LLM extraction (OpenAI mocked)
+# ------------------------------------------------------------------ LLM extraction (provider mocked)
 def test_llm_extraction_maps_structured_output(monkeypatch):
     out = LLMExtraction(invoices=[LLMInvoice(
         document_kind="invoice", invoice_number="INV-2024-0042", invoice_date="2024-03-15",
@@ -113,9 +112,8 @@ def test_ocr_confidence_caps_field_confidence(monkeypatch):
 
 def test_llm_failure_falls_back_to_heuristic(monkeypatch):
     def boom(_):
-        raise openai.APIConnectionError(request=None)
+        raise llm.LLMExtractionError("gemini:x: ConnectionError: connection refused")
 
-    monkeypatch.setattr(llm._call_llm, "retry", llm._call_llm.retry.copy(stop=lambda rs: True))
     monkeypatch.setattr(llm, "_call_llm", boom)
     recs = llm.extract_segments([Segment(pages=[PageText(1, SAMPLE, "digital")])], "s.pdf")
     assert len(recs) == 1 and recs[0].method == "heuristic"

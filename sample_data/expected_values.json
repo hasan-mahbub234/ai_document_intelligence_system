@@ -3311,7 +3311,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -3368,7 +3368,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -3425,7 +3425,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -3470,7 +3470,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -3521,7 +3521,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -3578,7 +3578,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -3605,7 +3605,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -3644,7 +3644,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -3689,7 +3689,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -3722,7 +3722,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -3743,7 +3743,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -3776,7 +3776,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -3827,7 +3827,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -3866,7 +3866,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -3917,7 +3917,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -3950,7 +3950,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -3977,7 +3977,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4004,7 +4004,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4025,7 +4025,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4058,7 +4058,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4091,7 +4091,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4142,7 +4142,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4193,7 +4193,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4250,7 +4250,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4283,7 +4283,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4334,7 +4334,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4355,7 +4355,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4376,7 +4376,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4397,7 +4397,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4442,7 +4442,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4469,7 +4469,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4520,7 +4520,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4565,7 +4565,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4598,7 +4598,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4643,7 +4643,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4682,7 +4682,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4721,7 +4721,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4754,7 +4754,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4787,7 +4787,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4832,7 +4832,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4865,7 +4865,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4886,7 +4886,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4919,7 +4919,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4940,7 +4940,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -4973,7 +4973,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5024,7 +5024,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5075,7 +5075,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5108,7 +5108,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5159,7 +5159,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5210,7 +5210,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5231,7 +5231,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5264,7 +5264,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5291,7 +5291,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5318,7 +5318,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5351,7 +5351,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5408,7 +5408,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5435,7 +5435,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5456,7 +5456,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5489,7 +5489,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5540,7 +5540,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5561,7 +5561,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5606,7 +5606,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5645,7 +5645,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5684,7 +5684,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5729,7 +5729,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5756,7 +5756,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5807,7 +5807,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5840,7 +5840,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5861,7 +5861,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5906,7 +5906,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -5963,7 +5963,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6002,7 +6002,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6053,7 +6053,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6098,7 +6098,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6119,7 +6119,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6176,7 +6176,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6203,7 +6203,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6248,7 +6248,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6293,7 +6293,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6320,7 +6320,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6353,7 +6353,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6392,7 +6392,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6431,7 +6431,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6488,7 +6488,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6545,7 +6545,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6596,7 +6596,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6629,7 +6629,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6686,7 +6686,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6731,7 +6731,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6758,7 +6758,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6791,7 +6791,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6824,7 +6824,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6851,7 +6851,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6896,7 +6896,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6917,7 +6917,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6962,7 +6962,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -6995,7 +6995,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7028,7 +7028,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7049,7 +7049,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7076,7 +7076,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7103,7 +7103,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7148,7 +7148,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7193,7 +7193,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7220,7 +7220,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7253,7 +7253,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7310,7 +7310,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7361,7 +7361,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7406,7 +7406,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7433,7 +7433,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7460,7 +7460,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7493,7 +7493,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7526,7 +7526,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7547,7 +7547,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7598,7 +7598,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7643,7 +7643,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7664,7 +7664,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7709,7 +7709,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7754,7 +7754,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7775,7 +7775,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7802,7 +7802,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7841,7 +7841,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7892,7 +7892,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7913,7 +7913,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7934,7 +7934,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -7991,7 +7991,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8036,7 +8036,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8057,7 +8057,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8096,7 +8096,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8117,7 +8117,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8150,7 +8150,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8195,7 +8195,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8246,7 +8246,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8297,7 +8297,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8342,7 +8342,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8375,7 +8375,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8408,7 +8408,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8453,7 +8453,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8492,7 +8492,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8549,7 +8549,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8576,7 +8576,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8633,7 +8633,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8678,7 +8678,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8729,7 +8729,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8786,7 +8786,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8807,7 +8807,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8852,7 +8852,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8903,7 +8903,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8948,7 +8948,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -8987,7 +8987,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9038,7 +9038,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9071,7 +9071,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9098,7 +9098,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9143,7 +9143,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9194,7 +9194,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9221,7 +9221,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9266,7 +9266,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9287,7 +9287,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9326,7 +9326,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9365,7 +9365,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9422,7 +9422,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9449,7 +9449,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9506,7 +9506,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9557,7 +9557,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9602,7 +9602,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9653,7 +9653,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9698,7 +9698,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9719,7 +9719,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9752,7 +9752,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9809,7 +9809,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9848,7 +9848,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9905,7 +9905,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9926,7 +9926,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9947,7 +9947,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -9968,7 +9968,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10013,7 +10013,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10052,7 +10052,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10085,7 +10085,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10130,7 +10130,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10157,7 +10157,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10214,7 +10214,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10241,7 +10241,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10298,7 +10298,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10319,7 +10319,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10346,7 +10346,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10373,7 +10373,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10406,7 +10406,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10445,7 +10445,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10496,7 +10496,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10517,7 +10517,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10550,7 +10550,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10601,7 +10601,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10658,7 +10658,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10709,7 +10709,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10754,7 +10754,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10775,7 +10775,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10814,7 +10814,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10871,7 +10871,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10922,7 +10922,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -10967,7 +10967,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11006,7 +11006,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11039,7 +11039,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11084,7 +11084,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11129,7 +11129,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11174,7 +11174,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11225,7 +11225,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11258,7 +11258,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11279,7 +11279,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11318,7 +11318,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11345,7 +11345,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11396,7 +11396,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11453,7 +11453,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11504,7 +11504,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11525,7 +11525,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11570,7 +11570,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11621,7 +11621,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11666,7 +11666,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11705,7 +11705,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11756,7 +11756,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11777,7 +11777,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11816,7 +11816,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11849,7 +11849,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11888,7 +11888,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11915,7 +11915,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11954,7 +11954,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -11975,7 +11975,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12032,7 +12032,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12077,7 +12077,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12128,7 +12128,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12173,7 +12173,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12218,7 +12218,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12263,7 +12263,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12284,7 +12284,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12317,7 +12317,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12356,7 +12356,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12401,7 +12401,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12446,7 +12446,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12491,7 +12491,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12536,7 +12536,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12581,7 +12581,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12626,7 +12626,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12659,7 +12659,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12704,7 +12704,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12725,7 +12725,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12782,7 +12782,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12827,7 +12827,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12860,7 +12860,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12881,7 +12881,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12920,7 +12920,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12953,7 +12953,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "08_large_documents/digital_1000_pages_250_invoices.pdf",
@@ -12974,7 +12974,7 @@
       }
     ],
     "planted_errors": [],
-    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 GPT-4o calls"
+    "note": "1000 pages: 250 invoices x (1 invoice page + 3 T&C pages). Makes ~250 LLM calls (exceeds most free daily quotas)"
   },
   {
     "file": "09_corrupted_invalid/truncated.pdf",
